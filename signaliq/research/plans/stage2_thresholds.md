@@ -234,6 +234,13 @@ the reviewer which alerts already have the defect signature.
 >   that names recorded evidence: a provider revision held in a response store, or stored
 >   intraday data showing the missing trades. A label, a tier, a pattern or a session-wide rule
 >   never confirms a bar.
+>   Every confirmation names its **evidence class**:
+>   - *provider-internal*: the same provider's later revision or another of its products;
+>   - *independent*: another vendor or consolidated-tape records.
+>
+>   Provider-internal evidence shows that the provider's record is defective. It does not show
+>   what actually traded. (Added after Phase 1i: all 503 confirmations so far are
+>   provider-internal.)
 > - `reviewed_normal`: only through a reviewed row for that one bar giving the reason (for example
 >   decay after a volume spike).
 >

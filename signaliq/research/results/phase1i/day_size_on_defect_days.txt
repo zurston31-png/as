@@ -1,0 +1,12 @@
+r = volume on the defect date / the security's average daily volume over that calendar month (daily bars)
+intact bars only (trades >= 50% of the 20-session median, median >= 1,000)
+
+2021-04-19: 882 intact bars; r median 0.87, p90 1.26, p99 2.24, max 8.77 (LSCC)
+  share with r > 2: 1.6%; r > 3: 0.5%; top 5: [('OPEN', 2.69), ('BBEU', 3.52), ('CLOV', 5.43), ('CLNE', 8.13), ('LSCC', 8.77)]
+  energy-related issuers: 37; r median 0.74, max 1.89 (PBR); r > 3: 0; top 5: [('OAS', 1.03), ('CVE', 1.03), ('COG', 1.11), ('ZIM', 1.17), ('PBR', 1.89)]
+2021-10-25: 442 intact bars; r median 0.81, p90 1.35, p99 3.38, max 7.67 (INPX)
+  share with r > 2: 3.4%; r > 3: 1.1%; top 5: [('CARV', 3.38), ('PHUN', 3.56), ('XELA', 5.46), ('GNUS', 5.64), ('INPX', 7.67)]
+  energy-related issuers: 6; r median 1.48, max 2.28 (CHK); r > 3: 0; top 5: [('EOG', 0.93), ('FANG', 1.11), ('ENB', 1.48), ('OAS', 1.7), ('CHK', 2.28)]
+2022-03-08: 403 intact bars; r median 1.19, p90 1.95, p99 3.36, max 5.33 (CEI)
+  share with r > 2: 9.2%; r > 3: 1.5%; top 5: [('IAU', 3.36), ('SPWR', 3.76), ('SPI', 4.29), ('MNDT', 5.28), ('CEI', 5.33)]
+  energy-related issuers: 6; r median 1.36, max 5.33 (CEI); r > 3: 1; top 5: [('OAS', 1.04), ('FANG', 1.26), ('CHK', 1.36), ('APA', 1.51), ('CEI', 5.33)]

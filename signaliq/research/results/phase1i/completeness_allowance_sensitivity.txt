@@ -1,0 +1,28 @@
+== allowance 9
+2022-06-30 (defect month 2022-03-08): still reaching 1 ['DRIP (needs a missing day > 3.1 average days)']
+tickers still reaching after the strict eligibility tests, all affected decisions: 1
+== allowance 10.8
+2021-10-29 (defect month 2021-10-25): still reaching 1 ['AVIR (needs a missing day > 10.8 average days)']
+2022-06-30 (defect month 2022-03-08): still reaching 1 ['DRIP (needs a missing day > 3.1 average days)']
+tickers still reaching after the strict eligibility tests, all affected decisions: 2
+== allowance 11
+2021-10-29 (defect month 2021-10-25): still reaching 1 ['AVIR (needs a missing day > 10.8 average days)']
+2022-06-30 (defect month 2022-03-08): still reaching 1 ['DRIP (needs a missing day > 3.1 average days)']
+tickers still reaching after the strict eligibility tests, all affected decisions: 2
+== allowance 15
+2021-10-29 (defect month 2021-10-25): still reaching 1 ['AVIR (needs a missing day > 10.8 average days)']
+2021-11-30 (defect month 2021-10-25): still reaching 1 ['AVIR (needs a missing day > 12.9 average days)']
+2022-04-29 (defect month 2022-03-08): still reaching 2 ['CHKP (needs a missing day > 14.8 average days)', 'DRIP (needs a missing day > 12.9 average days)']
+2022-05-31 (defect month 2022-03-08): still reaching 1 ['DRIP (needs a missing day > 11.3 average days)']
+2022-06-30 (defect month 2022-03-08): still reaching 3 ['CHKP (needs a missing day > 12.3 average days)', 'DRIP (needs a missing day > 3.1 average days)', 'YUMC (needs a missing day > 14.7 average days)']
+tickers still reaching after the strict eligibility tests, all affected decisions: 8
+== allowance 20
+2021-04-30 (defect month 2021-04-19): still reaching 2 ['TRIP (needs a missing day > 15.0 average days)', 'VUZI (needs a missing day > 19.7 average days)']
+2021-10-29 (defect month 2021-10-25): still reaching 1 ['AVIR (needs a missing day > 10.8 average days)']
+2021-11-30 (defect month 2021-10-25): still reaching 2 ['AVIR (needs a missing day > 12.9 average days)', 'XLRN (needs a missing day > 20.0 average days)']
+2021-12-31 (defect month 2021-10-25): still reaching 2 ['AVIR (needs a missing day > 16.9 average days)', 'MQ (needs a missing day > 16.6 average days)']
+2022-03-31 (defect month 2022-03-08): still reaching 2 ['CFLT (needs a missing day > 17.6 average days)', 'DRIP (needs a missing day > 18.7 average days)']
+2022-04-29 (defect month 2022-03-08): still reaching 2 ['CHKP (needs a missing day > 14.8 average days)', 'DRIP (needs a missing day > 12.9 average days)']
+2022-05-31 (defect month 2022-03-08): still reaching 1 ['DRIP (needs a missing day > 11.3 average days)']
+2022-06-30 (defect month 2022-03-08): still reaching 7 ['CHKP (needs a missing day > 12.3 average days)', 'DBC (needs a missing day > 17.6 average days)', 'DRIP (needs a missing day > 3.1 average days)', 'MNDT (needs a missing day > 16.0 average days)', 'TPR (needs a missing day > 16.5 average days)', 'YANG (needs a missing day > 19.1 average days)', 'YUMC (needs a missing day > 14.7 average days)']
+tickers still reaching after the strict eligibility tests, all affected decisions: 19

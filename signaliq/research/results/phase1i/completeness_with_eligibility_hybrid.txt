@@ -1,0 +1,14 @@
+Allowance 9 average days per defect month; strict eligibility tests: monthly close >= $5, >= 126 sessions in months with trades
+
+2021-04-30 (defect month 2021-04-19): reach with the allowance 1; ineligible by price 0 []; by history 1 ['TIRX (at most 82 sessions with a bar, needs 8.8 days)']; STILL REACHING 0 []
+2021-05-28 (defect month 2021-04-19): reach with the allowance 0; ineligible by price 0 []; by history 0 []; STILL REACHING 0 []
+2021-06-30 (defect month 2021-04-19): reach with the allowance 1; ineligible by price 0 []; by history 1 ['TIRX (at most 124 sessions with a bar, needs 8.3 days)']; STILL REACHING 0 []
+2021-10-29 (defect month 2021-10-25): reach with the allowance 2; ineligible by price 0 []; by history 2 ['DATS (at most 64 sessions with a bar, needs 8.3 days)', 'DWACW (at most 42 sessions with a bar, needs 4.5 days)']; STILL REACHING 0 []
+2021-11-30 (defect month 2021-10-25): reach with the allowance 1; ineligible by price 0 []; by history 1 ['DWACW (at most 63 sessions with a bar, needs 5.0 days)']; STILL REACHING 0 []
+2021-12-31 (defect month 2021-10-25): reach with the allowance 1; ineligible by price 0 []; by history 1 ['DWACW (at most 85 sessions with a bar, needs 5.4 days)']; STILL REACHING 0 []
+2022-03-31 (defect month 2022-03-08): reach with the allowance 1; ineligible by price 1 ['IMPP (close 1.45, needs 8.0 days)']; by history 0 []; STILL REACHING 0 []
+2022-04-29 (defect month 2022-03-08): reach with the allowance 0; ineligible by price 0 []; by history 0 []; STILL REACHING 0 []
+2022-05-31 (defect month 2022-03-08): reach with the allowance 0; ineligible by price 0 []; by history 0 []; STILL REACHING 0 []
+2022-06-30 (defect month 2022-03-08): reach with the allowance 1; ineligible by price 0 []; by history 0 []; STILL REACHING 1 ['DRIP (needs a missing day > 3.1 average days)']
+
+tickers still reaching after the strict eligibility tests, all affected decisions: 1

@@ -1,5 +1,7 @@
 # Request awaiting your explicit approval (not sent)
 
+> **Superseded by the review in `research/results/phase1i/k_request_review.md`:** minute bars from the same provider are not independent evidence, and the status names have changed accordingly. Still not sent.
+
 Purpose: settle whether K (Kellogg) on 2018-03-26 is a provider data defect
 (`research/results/phase1g/k_2018-03-26.txt`). Nothing has been fetched.
 

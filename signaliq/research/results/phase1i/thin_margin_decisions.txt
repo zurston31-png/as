@@ -1,0 +1,7 @@
+decision    ticker  proof ratio  tight ratio  days to reach (tight)  close  sessions<=decision  indicative mean/N-th
+2020-01-31  VRSN          0.997        0.997                    0.3  208.14                1027  0.35
+2021-05-28  TRIP          0.995        0.798                   16.2  43.45                1361  0.34
+2021-09-30  CLVT          0.995        0.414                   90.6  21.90                 169  0.19
+2022-02-28  CFLT          0.998        0.998                    0.2  42.79                 189  0.31
+2023-08-31  WAT           0.992        0.686                   29.3  280.80                1929  0.32
+2024-05-31  RL            0.999        0.727                   24.1  186.88                2117  0.33

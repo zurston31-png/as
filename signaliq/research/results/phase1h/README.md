@@ -6,6 +6,8 @@ expansion, no Strategy A rerun, no parameter freeze, no 2025+ data. No database 
 
 ## 1. Completeness-proof margins at all 59 decisions
 
+> **Corrected in Phase 1i** (`research/results/phase1i/README.md`): real full days on the defect dates reached 8.77 average days, so the 3-day allowance below is not defensible and the "0 tickers reach" result is withdrawn. Phase 1i replaces it with a 9-day allowance plus strict eligibility tests.
+
 Script: `scripts/completeness_margins.py`. Output: `completeness_margins_hybrid.txt`,
 `completeness_margins_stage_1_1.txt` (same monthly bars; the only difference is the 100th member
 on 2021-04-30). Self-check: the overall closest case is RL on 2024-05-31 at 1.001, the same as
