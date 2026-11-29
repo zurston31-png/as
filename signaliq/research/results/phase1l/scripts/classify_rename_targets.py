@@ -35,8 +35,7 @@ from rename_targets import targets
 
 ROOT = Path(__file__).resolve().parents[4]
 NONCOMMON = re.compile(
-    r"preferred|depositary|warrant|\bright[s]?\b|\bunits?\b|notes? due|debenture|trust preferred|series [a-z] |%",
-    re.I,
+    r"(?i:\bpreferred\b|\bdepositary\b|\bwarrants?\b|\brights?\b|\bunits?\b|\bnotes? due\b|\bdebentures?\b)|\bADRs?\b|\bADS\b"
 )
 
 
@@ -92,7 +91,8 @@ def main() -> int:
         listed = next(
             ((s, sec[s]) for x in (t["new"], t["old"]) for s in sec_forms(x) if s in sec), None
         )
-        docs = [h for c in t["cusips"] for h in hits.get(c, [])]
+        # the pool's own Alpaca records hold every CUSIP; only other stored answers count as evidence
+        docs = [h for c in t["cusips"] for h in hits.get(c, []) if h["source"] != "alpaca_pool"]
         named = [h for h in docs if NONCOMMON.search(h["context"])]
         scale = best.get(t["old"], (0.0, None))
         if named:

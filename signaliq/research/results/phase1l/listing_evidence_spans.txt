@@ -1,0 +1,41 @@
+decisions: 59 (2020-01-31 .. 2024-11-29)
+ticker  earliest dated evidence  latest dated evidence  dated points  decisions spanned
+AGM.A   2019-12-31               2026-11-24                        2  59
+AKO.A   2026-11-24               2026-11-24                        1  0
+AKO.B   2026-11-24               2026-11-24                        1  0
+ATH.A   none (undated sources only)
+BF.A    2016-08-19               2026-11-24                        2  59
+BF.B    2016-08-19               2026-11-24                        3  59
+BH.A    2022-12-31               2026-11-24                        2  23
+BIO.B   2026-11-24               2026-11-24                        1  0
+BNRE.A  2024-08-30               2024-08-30                        1  1
+BRK.A   2018-12-31               2026-11-24                        3  59
+BRK.B   2019-12-31               2026-11-24                        2  59
+BWL.A   2021-08-16               2021-08-16                        1  0
+CBS.A   2019-12-31               2020-01-10                        2  0
+CIG.C   2019-12-31               2026-11-24                        6  59
+CRD.A   2026-11-24               2026-11-24                        1  0
+CRD.B   2026-11-24               2026-11-24                        1  0
+FCE.A   2020-12-31               2020-01-01                        1  0
+FCE.B   none (undated sources only)
+GEF.B   2026-11-24               2026-11-24                        1  0
+GTN.A   2019-12-31               2026-11-24                        7  59
+HEI.A   2017-04-19               2026-11-24                        4  59
+HVT.A   2026-11-24               2026-11-24                        1  0
+JW.A    2016-12-31               2022-04-01                        6  27
+JW.B    2019-12-31               2022-04-01                        4  27
+LEN.B   2016-12-31               2026-11-24                        7  59
+MKC.V   2019-12-31               2026-11-24                        4  59
+MOG.A   2023-12-31               2026-11-24                        2  11
+MOG.B   2026-11-24               2026-11-24                        1  0
+OAK.A   none (undated sources only)
+OAK.B   none (undated sources only)
+OIBR.C  2016-02-01               2016-02-01                        1  0
+PBR.A   2021-12-31               2026-11-24                        4  36
+RDS.A   2017-12-31               2017-01-01                        1  0
+RDS.B   none (undated sources only)
+TAP.A   2022-12-31               2026-11-24                        2  23
+UHAL.B  2022-12-19               2026-11-24                        5  24
+WSO.B   2026-11-24               2026-11-24                        1  0
+
+decisions spanned by at least one share class's dated evidence: 59 of 59

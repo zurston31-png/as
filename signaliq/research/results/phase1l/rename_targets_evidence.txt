@@ -1,0 +1,324 @@
+renames whose new ticker is outside the pool: 316 distinct (old, new) pairs
+by evidence class: {'plain-form, unresolved': 2, 'symbol form only': 307, 'plain-form, same instrument as a pool ticker': 6, 'verified non-common (stored SEC document)': 1}
+by symbol form: {'plain': 9, 'called (.CL)': 10, 'preferred (.PR)': 83, 'warrant (.WS)': 155, 'right (.RT)': 33, 'unit (.U)': 8, 'CUSIP-style identifier': 18}
+with other Alpaca actions on the same CUSIP: 36 {'cash_merger': 8, 'stock_merger': 17, 'worthless_removal': 9, 'reverse_split': 8, 'forward_split': 1, 'stock_and_cash_merger': 5}
+old or new ticker in SEC's current ticker list: 41
+CUSIP found in stored SEC documents: 2 ; naming it non-common: 1
+
+class | form | date | old -> new | CUSIP | old ticker in pool | other Alpaca actions | SEC list | SEC docs (naming non-common) | old ticker's largest month high x volume
+plain-form, same instrument as a pool ticker | plain | 2020-10-14 | TSU -> TIMB.WI | 88706T108 | True | {'stock_merger': 1} | - | 0 (0) | 767,029,226 (2018-05)
+plain-form, same instrument as a pool ticker | plain | 2020-11-24 | VIV -> VIV.WI | 87936R205 | True | - | VIV (CIK 1066119, TELEFONICA BRASIL S.A., NYSE) | 0 (0) | 828,475,117 (2020-03)
+plain-form, same instrument as a pool ticker | plain | 2022-08-31 | NWG -> NWG.WI | 639057108,639057207 | True | {'reverse_split': 2} | NWG (CIK 844150, NatWest Group plc, NYSE) | 0 (0) | 576,657,089 (2024-10)
+plain-form, same instrument as a pool ticker | plain | 2022-12-19 | UHALB -> UHAL.B | 023586506 | True | - | UHAL-B (CIK 4457, U-Haul Holding Co /NV/, NYSE) | 0 (0) | 727,987,380 (2022-12)
+plain-form, same instrument as a pool ticker | plain | 2023-12-21 | HCDIP -> HCDIPQ | 41150T207 | True | - | - | 0 (0) | 30,174,154 (2021-11)
+plain-form, same instrument as a pool ticker | plain | 2024-02-27 | CORRL -> CORRLQ | 21870U304 | True | {'stock_merger': 1} | - | 0 (0) | none stored
+plain-form, unresolved | plain | 2018-07-16 | AT1 -> AT1P | G491BH237 | False | - | - | 0 (0) | none stored
+plain-form, unresolved | plain | 2023-01-10 | BRMK.WS -> VTS.WI | 92852X103 | False | - | - | 0 (0) | none stored
+symbol form only | CUSIP-style identifier | 2023-09-14 | OBSEF -> H58CNT017 | H5861P111,H58CNT017 | True | - | - | 0 (0) | none stored
+symbol form only | CUSIP-style identifier | 2023-10-17 | 640NON018 -> 640CVR015 | 640CVR015,640NON018 | False | {'stock_and_cash_merger': 1} | - | 0 (0) | none stored
+symbol form only | CUSIP-style identifier | 2024-01-03 | VYNT -> 929ESC010 | 92942V208,929ESC010 | True | {'reverse_split': 1} | - | 0 (0) | 110,592,292 (2021-04)
+symbol form only | CUSIP-style identifier | 2024-03-28 | BLCM -> 079ESC026 | 079481404,079ESC026 | True | - | - | 0 (0) | 378,396,642 (2017-06)
+symbol form only | CUSIP-style identifier | 2024-04-04 | MCAF -> G2071T109 | 62403K108,G2071T109 | True | {'stock_merger': 4} | - | 0 (0) | 28,587,162 (2023-11)
+symbol form only | CUSIP-style identifier | 2024-05-13 | AMRSQ -> 032ESC014 | 03236M200,032ESC014 | True | {'cash_merger': 1} | - | 0 (0) | none stored
+symbol form only | CUSIP-style identifier | 2024-05-28 | GMDAQ -> M47CVR028 | M47364100,M47CVR028 | True | - | - | 0 (0) | none stored
+symbol form only | CUSIP-style identifier | 2024-06-05 | FUSN -> 361CVR012 | 36118A100,361CVR012 | True | {'stock_and_cash_merger': 2} | - | 0 (0) | 1,761,053,342 (2024-03)
+symbol form only | CUSIP-style identifier | 2024-06-18 | BCEL -> 049ESC015 | 04965G109,049ESC015 | True | {'cash_merger': 1} | - | 0 (0) | 539,165,536 (2022-03)
+symbol form only | CUSIP-style identifier | 2024-06-27 | NSTGQ -> 630ESC010 | 63009R109,630ESC010 | True | - | - | 0 (0) | none stored
+symbol form only | CUSIP-style identifier | 2024-07-22 | CUROQ -> 231CVR010 | 23131L107,231CVR010 | True | {'stock_merger': 2} | - | 0 (0) | none stored
+symbol form only | CUSIP-style identifier | 2024-08-06 | 92859L102 -> 92859L201 | 92859L102,92859L201 | False | {'reverse_split': 2} | - | 0 (0) | none stored
+symbol form only | CUSIP-style identifier | 2024-08-07 | MCACW -> 207944117 | 207944117,61244M117 | True | - | - | 0 (0) | 276,087 (2022-07)
+symbol form only | CUSIP-style identifier | 2024-08-12 | 007975113 -> 22112H119 | 007975113,22112H119 | False | - | - | 0 (0) | none stored
+symbol form only | CUSIP-style identifier | 2024-09-13 | GERM -> 032ESC022 | 032108581,032ESC022 | True | {'stock_and_cash_merger': 2} | - | 0 (0) | 148,323,791 (2020-07)
+symbol form only | CUSIP-style identifier | 2024-09-23 | 482CVR024 -> 482CNT011 | 482CNT011,482CVR024 | False | - | - | 0 (0) | none stored
+symbol form only | CUSIP-style identifier | 2024-11-08 | SIVPQ -> 78500B403 | 78486Q200,78500B403 | True | - | - | 0 (0) | none stored
+symbol form only | CUSIP-style identifier | 2024-12-04 | TCON -> 892ESC0A3 | 89237H308,892ESC0A3 | True | {'reverse_split': 1} | - | 0 (0) | 352,987,976 (2020-09)
+symbol form only | called (.CL) | 2019-11-14 | SWJ -> SWJ.CL | 854502705 | True | - | - | 0 (0) | 57,138,770 (2019-01)
+symbol form only | called (.CL) | 2019-11-27 | AFGE -> AFGE.CL | 025932609 | True | - | AFGE (CIK 1042046, AMERICAN FINANCIAL GROUP INC, NYSE) | 0 (0) | 58,400,435 (2020-09)
+symbol form only | called (.CL) | 2019-11-27 | GYB -> GYB.CL | 12679N203 | True | - | - | 0 (0) | 25,988,984 (2017-08)
+symbol form only | called (.CL) | 2019-11-29 | DKT -> DKT.CL | 25150L108 | True | - | - | 0 (0) | 411,201,439 (2016-02)
+symbol form only | called (.CL) | 2019-12-02 | GJV -> GJV.CL | 863117206 | True | - | - | 0 (0) | 3,625,934 (2016-06)
+symbol form only | called (.CL) | 2019-12-19 | ECCA -> ECCA.CL | 269809109 | True | - | - | 0 (0) | 8,169,052 (2018-12)
+symbol form only | called (.CL) | 2020-01-09 | SAB -> SAB.CL | 80349A406 | True | - | - | 0 (0) | 9,354,419 (2018-05)
+symbol form only | called (.CL) | 2020-02-03 | OSLE -> OSLE.CL | 67401P207 | True | - | - | 0 (0) | 3,455,379 (2018-05)
+symbol form only | called (.CL) | 2020-03-17 | ISG -> ISG.CL | 456837509 | True | - | - | 0 (0) | 69,366,228 (2017-02)
+symbol form only | called (.CL) | 2020-04-08 | DXB -> DXB.CL | 25153X208 | True | - | - | 0 (0) | 213,144,017 (2016-02)
+symbol form only | preferred (.PR) | 2019-10-28 | SITC.PRJ -> SITC.PRJCL | 82981J604 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-11-04 | PSB.PRU -> PSB.PRUCL | 69360J669 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-11-04 | PSB.PRV -> PSB.PRVCL | 69360J644 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-11-07 | STT.PRE -> STT.PRECL | 857477889 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-11-19 | GAB.PRD -> GAB.PRDCL | 362397705 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-11-19 | GDV.PRD -> GDV.PRDCL | 36242H500 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-11-19 | GGT.PRB -> GGT.PRBCL | 36239Q307 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-11-26 | MS.PRG -> MS.PRGCL | 61762V507 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-11-27 | PSA.PRA -> PSA.PRACL | 74460W792 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-12-02 | KIM.PRJ -> KIM.PRJCL | 49446R778 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-12-10 | ALL.PRA -> ALL.PRACL | 020002408 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-12-10 | BBT.PRF -> TFC.PRF | 89832Q851 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-12-10 | BBT.PRG -> TFC.PRG | 89832Q844 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-12-10 | BBT.PRH -> TFC.PRH | 89832Q836 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-12-12 | CLNY.PRB -> CLNY.PRBCL | 19626G207 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-12-12 | CLNY.PRE -> CLNY.PRECL | 19626G306 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-12-18 | AXS.PRD -> AXS.PRDCL | G0692U117 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2019-12-19 | BAC.PRY -> BAC.PRYCL | 060505310 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-01-15 | KYN.PRF -> KYN.PRFCL | 486606601 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-02-03 | COF.PRP -> COF.PRPCL | 14040H402 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-02-03 | JPM.PRF -> JPM.PRFCL | 48127R461 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-02-07 | ARR.PRB -> ARR.PRBCL | 042315408 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-02-13 | STT.PRC -> STT.PRCCL | 857477509 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-02-14 | DX.PRA -> DX.PRACL | 26817Q704 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-02-18 | CFR.PRA -> CFR.PRACL | 229899208 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-02-26 | RNR.PRC -> RNR.PRCCL | G7498P309 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-03-02 | SSW.PRD -> ATCO.PRD | Y0436Q117 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-03-02 | SSW.PRE -> ATCO.PRE | Y0436Q125 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-03-02 | SSW.PRG -> ATCO.PRG | Y0436Q133 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-03-02 | SSW.PRH -> ATCO.PRH | Y0436Q141 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-03-02 | SSW.PRI -> ATCO.PRI | Y0436Q158 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-03-11 | GRX.PRA -> GRX.PRACL | 36246K202 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-03-25 | TOO.PRA -> ALIN.PRA | Y1001E109 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-03-25 | TOO.PRB -> ALIN.PRB | Y1001E117 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-03-25 | TOO.PRE -> ALIN.PRE | Y1001E125 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-04-02 | ARNC.PR -> HWM.PR | 443201207 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-06-10 | PSA.PRV -> PSA.PRVCL | 74460W800 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-10-26 | AI.PRB -> AAIC.PRB | 041356601 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-10-26 | AI.PRC -> AAIC.PRC | 041356700 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2020-12-22 | IRET.PRC -> CSR.PRC | 15202L206 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2021-03-23 | XAN.PRC -> ACR.PRC | 00489Q201 | False | - | ACR-PC (CIK 1332551, ACRES Commercial Realty Corp., NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2021-03-24 | ANH.PRA -> RC.PRB | 75574U507 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2021-03-24 | ANH.PRB -> RC.PRC | 75574U705 | False | - | RC-PC (CIK 1527590, Ready Capital Corp, NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2021-03-24 | ANH.PRC -> RC.PRD | 75574U804 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2021-04-06 | ETP.PRC -> ET.PRC | 29273V407 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2021-04-06 | ETP.PRD -> ET.PRD | 29273V506 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2021-04-06 | ETP.PRE -> ET.PRE | 29273V605 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2021-06-23 | CLNY.PRJ -> DBRG.PRJ | 25401T306 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2021-06-28 | CLNY.PRH -> DBRG.PRH | 25401T504 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2021-07-30 | CLNY.PRG -> DBRG.PRG | 25401T207 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2021-07-30 | CLNY.PRI -> DBRG.PRI | 25401T405 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2021-10-21 | CMO.PRE -> FBRT.PRE | 35243J200 | False | - | FBRT-PE (CIK 1562528, Franklin BSP Realty Trust, Inc., NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2021-11-08 | NHF.PRA -> NXDT.PRA | 65340G304 | False | - | NXDT-PA (CIK 1356115, NEXPOINT DIVERSIFIED REAL ESTATE TRUST, NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2021-12-10 | BXS.PRA -> CADE.PRA | 12740C202 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2022-02-11 | APO.PRA -> AAM.PRA | 03769W203 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2022-02-11 | APO.PRB -> AAM.PRB | 03769W302 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2022-02-11 | MDVA -> MDV.PRA | 60784B200 | True | - | - | 0 (0) | 12,447,034 (2021-09)
+symbol form only | preferred (.PR) | 2022-02-28 | TGP.PRA -> SEAL.PRA | Y8564M113 | False | - | SEAL-PA (CIK 1308106, Seapeak LLC, NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2022-02-28 | TGP.PRB -> SEAL.PRB | Y8564M204 | False | - | SEAL-PB (CIK 1308106, Seapeak LLC, NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2022-03-11 | STL.PRA -> WBS.PRG | 947890703 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2022-06-02 | TSCAP -> RJF.PRA | 754730307,89678F209 | True | - | - | 0 (0) | 5,431,970 (2018-04)
+symbol form only | preferred (.PR) | 2022-06-02 | TSCBP -> RJF.PRB | 754730406,89678F506 | True | - | - | 0 (0) | 16,794,038 (2019-06)
+symbol form only | preferred (.PR) | 2022-08-02 | NRZ.PRA -> RITM.PRA | 64828T300 | False | - | RITM-PA (CIK 1556593, Rithm Capital Corp., NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2022-08-02 | NRZ.PRB -> RITM.PRB | 64828T409 | False | - | RITM-PB (CIK 1556593, Rithm Capital Corp., NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2022-08-02 | NRZ.PRC -> RITM.PRC | 64828T508 | False | - | RITM-PC (CIK 1556593, Rithm Capital Corp., NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2022-08-02 | NRZ.PRD -> RITM.PRD | 64828T706 | False | - | RITM-PD (CIK 1556593, Rithm Capital Corp., NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2023-01-03 | NILE.PRD -> AULT.PRD | 09175M200 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2023-01-18 | AUBAP -> AUB.PRA | 04911A206 | True | - | AUB-PA (CIK 883948, Atlantic Union Bankshares Corp, NYSE) | 0 (0) | 63,210,002 (2020-06)
+symbol form only | preferred (.PR) | 2023-09-25 | RTLPO -> GNL.PRE | 02607T505,379378607 | True | {'stock_merger': 2} | GNL-PE (CIK 1526113, Global Net Lease, Inc., NYSE) | 0 (0) | 8,806,658 (2022-11)
+symbol form only | preferred (.PR) | 2023-09-25 | RTLPP -> GNL.PRD | 02607T406,379378508 | True | {'stock_merger': 2} | GNL-PD (CIK 1526113, Global Net Lease, Inc., NYSE) | 0 (0) | 16,279,715 (2022-06)
+symbol form only | preferred (.PR) | 2024-01-02 | PACWP -> BANC.PRF | 05990K841,695263202 | True | - | BANC-PF (CIK 1169770, BANC OF CALIFORNIA, INC., NYSE) | 0 (0) | 623,489,817 (2023-03)
+symbol form only | preferred (.PR) | 2024-01-04 | RPT.PRD -> KIM.PRN | 49446R687,74971D200 | False | - | KIM-PN (CIK 879101, KIMCO REALTY CORP, NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2024-01-19 | AAIC.PRB -> EFC.PRD | 041356601,28852N505 | False | - | EFC-PD (CIK 1411342, Ellington Financial Inc., NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2024-01-19 | AAIC.PRC -> EFC.PRE | 041356700,28852N604 | False | {'cash_merger': 1} | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2024-02-13 | SRC.PRA -> O.PR | 756109880,84860W201 | False | {'cash_merger': 1} | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2024-05-13 | AEL.PRA -> ANG.PRA | 025676875 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2024-05-13 | AEL.PRB -> ANG.PRB | 025676867 | False | - | - | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2024-07-01 | TNP.PRE -> TEN.PRE | G9108L157 | False | - | TEN-PE (CIK 1166663, TSAKOS ENERGY NAVIGATION LTD, NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2024-07-01 | TNP.PRF -> TEN.PRF | G9108L165 | False | - | TEN-PF (CIK 1166663, TSAKOS ENERGY NAVIGATION LTD, NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2024-08-06 | UCBIO -> UCB.PRI | 90985F205 | True | - | - | 0 (0) | 35,808,500 (2020-06)
+symbol form only | preferred (.PR) | 2024-09-10 | AULT.PRD -> GPUS.PRD | 09175M200 | False | - | GPUS-PD (CIK 896493, Hyperscale Data, Inc., NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2024-10-28 | NYCB.PRA -> FLG.PRA | 649445202 | False | - | FLG-PA (CIK 910073, FLAGSTAR BANK, NATIONAL ASSOCIATION, NYSE) | 0 (0) | none stored
+symbol form only | preferred (.PR) | 2024-10-28 | NYCB.PRU -> FLG.PRU | 64944P307 | False | - | FLG-PU (CIK 910073, FLAGSTAR BANK, NATIONAL ASSOCIATION, NYSE) | 0 (0) | none stored
+symbol form only | right (.RT) | 2019-11-18 | OPP.RTWI -> OPP.RT | 76882G115 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2020-01-10 | CELGZ -> CELG.RT | 110122140 | True | - | - | 0 (0) | 6,508,562 (2018-08)
+symbol form only | right (.RT) | 2020-01-21 | RQI.RTWI -> RQI.RT | 19247L114 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2020-05-15 | BCSF.RTWI -> BCSF.RT | 05684B115 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2020-10-06 | RIV.RTWI -> RIV.RT | 76881Y141 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2021-03-16 | GUT.RTWI -> GUT.RT | 36240A168 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2021-04-01 | SQM.RTWI -> SQM.RT | 833636111 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2021-05-24 | ACP.RTWI -> ACP.RT | 003057122 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2021-05-28 | GLO.RTWI -> GLO.RT | 18914E122 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2021-05-28 | GLQ.RTWI -> GLQ.RT | 18914C126 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2021-05-28 | GLV.RTWI -> GLV.RT | 18913Y129 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2021-06-07 | GAB.RTWI -> GAB.RT | 362397218 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2021-06-22 | BST.RTWI -> BST.RT | 09258G112 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2021-07-16 | GGT.RTWI -> GGT.RT | 36239Q158 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2021-09-21 | FINS.RTWI -> FINS.RT | 03464A118 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2021-10-06 | ITCB.RTWI -> ITCB.RT | 45033E113 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2021-12-23 | SPE.RTWI -> SPE.RT | 84741T138 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2022-01-19 | LFT.RTWI -> LFT.RT | 55025L116 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2022-01-24 | FTF.RTWI -> FTF.RT | 353793128 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2022-04-11 | HIX.RTWI -> HIX.RT | 95766J110 | False | {'worthless_removal': 1} | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2022-04-21 | NHS.RTWI -> NHS.RT | 64128C114 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2022-05-17 | GLU.RTWI -> GLU.RT | 36242L139 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2022-09-22 | HYT.RTWI -> HYT.RT | 09255L114 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2023-01-12 | RSF.RTWI -> RSF.RT | 76882B116 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2023-01-24 | KIO.RTWI -> KIO.RT | 48249T122 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2023-03-14 | IGR.RTWI -> IGR.RT | 12504G118 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2023-03-15 | PLM.RTWI -> PLM.RT | 731916144 | False | - | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2023-11-22 | SRV.RTWI -> SRV.RT | 231631110 | False | {'worthless_removal': 1} | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2024-04-22 | IFN.RTWI -> IFN.RT | 454089111 | False | {'worthless_removal': 1} | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2024-06-21 | NXG.RTWI -> NXG.RT | 231647132 | False | {'worthless_removal': 1} | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2024-09-12 | EHI.RTWI -> EHI.RT | 95766B117 | False | {'worthless_removal': 1} | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2024-09-23 | AVK.RTWI -> AVK.RT | 00764C117 | False | {'worthless_removal': 1} | - | 0 (0) | none stored
+symbol form only | right (.RT) | 2024-09-24 | SEG.RTWI -> SEG.RT | 812215101 | False | {'worthless_removal': 1} | - | 0 (0) | none stored
+symbol form only | unit (.U) | 2020-02-11 | GSAH.U -> VERT.U | 92537N207 | False | - | - | 0 (0) | none stored
+symbol form only | unit (.U) | 2020-03-09 | DFNSU -> DFNS.U | 50201G205 | True | - | - | 0 (0) | 43,803,154 (2019-11)
+symbol form only | unit (.U) | 2020-09-18 | CSRA.U -> CRHC.U | G23726121 | False | - | - | 0 (0) | none stored
+symbol form only | unit (.U) | 2021-01-08 | SWBK.U -> EPWR.U | G8633T123 | False | - | - | 0 (0) | none stored
+symbol form only | unit (.U) | 2021-01-15 | CLAS.U -> CLA.U | 18274B205 | False | - | - | 0 (0) | none stored
+symbol form only | unit (.U) | 2021-11-11 | RCF.U -> RCFA.U | G7330C128 | False | - | - | 0 (0) | none stored
+symbol form only | unit (.U) | 2022-01-04 | YSACU -> YSAC.U | 98566K204 | True | - | - | 0 (0) | 45,649,128 (2020-10)
+symbol form only | unit (.U) | 2024-10-03 | GRP.U -> GRP.U | 387437114,387437205 | False | - | - | 6 (0) | none stored
+symbol form only | warrant (.WS) | 2019-12-02 | GIG.WS -> KLR.WS | 483379111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2019-12-19 | TPGH.WS -> ACEL.WS | 00436Q114 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2020-01-24 | NFC.WS -> NFH.WS | G6461G114 | False | {'cash_merger': 1} | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2020-02-03 | AMBCW -> AMBC.WS | 023139116 | True | - | - | 0 (0) | 4,787,812 (2018-06)
+symbol form only | warrant (.WS) | 2020-02-11 | GSAH.WS -> VRT.WS | 92537N116 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2020-02-20 | MOSC.WS -> VVNT.WS | 928542117 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2020-03-11 | BRPM.WS -> ALTG.WS | 02128L114 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2020-07-16 | LHC.WS -> DMS.WS | G5463L113 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2020-08-04 | OXY.WSWI -> OXY.WS | 674599162 | False | - | OXY-WT (CIK 797468, OCCIDENTAL PETROLEUM CORP /DE/, NYSE) | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2020-09-15 | CCH.WS -> UTZ.WS | 918090119 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2020-10-09 | FPAC.WS -> GB.WS | H33700115 | False | {'stock_merger': 1} | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2020-11-03 | CCXX.WS -> MPLN.WS | 62548M118 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2020-11-13 | SHLL.WS -> HYLN.WS | 449109115 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2020-11-17 | LGL.WSWI -> LGL.WS | 50186A132 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2020-12-03 | FVAC.WS -> MP.WS | 553368119 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2020-12-11 | SPAQ.WS -> FSR.WS | 33813J114 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2020-12-17 | FEAC.WS -> SKLZ.WS | 34407Y111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2020-12-17 | KCAC.WS -> QS.WS | 74767V117 | False | - | KCAC-WT (CIK 2102713, Kensington Capital Acquisition Corp. VI, NYSE) | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-01-04 | DMYT.WS -> RSI.WS | 782011118 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-01-04 | LOAK.WS -> DNMR.WS | 236272118 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-01-05 | RMG.WS -> RMO.WS | 776153116 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-01-07 | MFAC.WS -> BMTX.WS | 05591L115 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-01-15 | TRNE.WS -> DM.WS | 25058X113 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-01-19 | PIC.WS -> XL.WS | 9837FR118 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-01-27 | GHIVW -> UWMC.WS | 91823B117 | True | - | - | 0 (0) | 54,324,904 (2020-12)
+symbol form only | warrant (.WS) | 2021-02-08 | PCPL.WS -> ETWO.WS | 29788T111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-02-26 | OAC.WS -> HIMS.WS | 433000114 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-03-01 | PANA.WS -> NUVB.WS | 67080N119 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-03-10 | LGVW.WS -> BFLY.WS | 124155110 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-04-06 | BFT.WS -> PSFE.WS | G6964L115 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-04-09 | SBE.WS -> CHPT.WS | 15961R113 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-04-23 | CLA.WS -> OUST.WS | 68989M111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-04-23 | IPV.WS -> AEVA.WS | 00835Q111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-04-27 | DMYD.WS -> GENI.WS | G3934V117 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-04-29 | RPLA.WS -> FOA.WS | 31738L115 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-05-14 | NSCO.WS -> CTOS.WS | 23204X111 | False | {'worthless_removal': 1} | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-05-19 | NGA.WS -> LEV.WS | 536221112 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-06-04 | STPK.WS -> STEM.WS | 85859N110 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-06-15 | JWS.WS -> CANO.WS | 13781Y111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-06-18 | GIK.WS -> ZEV.WS | 53228T119 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-06-21 | ATAC.WS -> OWL.WS | 09581B111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-06-21 | FAII.WS -> ATIP.WS | 00216W117 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-06-23 | JIH.WS -> JBI.WS | 47103N114 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-06-29 | STIC.WS -> BARK.WS | 68622E112 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-07-08 | WPF.WS -> ALIT.WS | 01626W119 | False | {'stock_merger': 1} | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-07-16 | GIX.WS -> UPH.WS | 91532B119 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-07-23 | CCX.WS -> SKIL.WS | 83066P119 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-08-06 | FRX.WS -> BODY.WS | 073463119 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-08-09 | CAP.WS -> DOMA.WS | 25703A112 | False | {'worthless_removal': 1} | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-08-10 | RTPZ.WS -> HIPO.WS | 433539111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-08-12 | AONE.WS -> MKFG.WS | 57064N110 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-08-13 | ALUS.WS -> FREY.WS | L4135L118 | False | {'stock_merger': 1} | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-08-16 | SBG.WS -> OWLT.WS | 69120X115 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-08-16 | SPRQ.WS -> SUNL.WS | 86738J114 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-08-17 | RTP.WS -> JOBY.WS | G65163118 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-08-18 | DGNR.WS -> CCCS.WS | 12510Q118 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-08-18 | GRSVW -> AMBP.WS | L02235114 | True | - | - | 0 (0) | 13,062,388 (2021-02)
+symbol form only | warrant (.WS) | 2021-08-18 | NBA.WS -> MIMO.WS | 00951K112 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-08-19 | PDAC.WS -> LICY.WS | 50202P113 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-08-20 | ASPL.WS -> UP.WS | 96328L114 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-08-26 | SCPE.WS -> RKLY.WS | G7614L117 | False | {'stock_merger': 1} | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-08-27 | EMPW.WS -> HLLY.WS | 43538H111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-08-27 | FGNA.WS -> OPFI.WS | 68386H111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-09-08 | AJAX.WS -> CZOO.WS | G2007L113 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-09-08 | DFNS.WS -> IRNT.WS | 46323Q113 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-09-21 | SFTW.WS -> BKSY.WS | 09263B116 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-09-22 | RICE.WS -> LFG.WS | 03940F111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-09-23 | ACIC.WS -> ACHR.WS | 03945R110 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-09-23 | SRNGW -> DNA.WS | 37611X118 | True | - | - | 0 (0) | 46,769,673 (2021-05)
+symbol form only | warrant (.WS) | 2021-09-24 | NSH.WS -> SPIR.WS | 848560116 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-09-27 | PACE.WS -> NRDY.WS | 64081V117 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-09-29 | SNPR.WS -> VLTA.WS | 92873V110 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-10-07 | CTAC.WS -> KORE.WS | 50066V115 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-10-08 | SPNV.WS -> OPAD.WS | 67623L117 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-10-15 | CHAQ.WS -> RCOR.WS | 75989E114 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-10-15 | GNPK.WS -> RDW.WS | 75776W111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-10-19 | DEH.WS -> RBOT.WS | 92561V117 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-10-19 | PTK.WS -> VLN.WS | M9607U107 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-10-28 | SPFR.WS -> VLD.WS | 92259N112 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-10-29 | FUSE.WS -> ML.WS | 60938K114 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-11-01 | BOWXW -> WE.WS | 96209A112 | True | - | - | 0 (0) | 28,296,333 (2021-04)
+symbol form only | warrant (.WS) | 2021-11-05 | GLEO.WS -> SHPW.WS | 81947T110 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-11-05 | STPC.WS -> BHIL.WS | 082490111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-11-09 | STWOW -> GWH.WS | 26916J114 | True | - | - | 0 (0) | 3,595,302 (2021-02)
+symbol form only | warrant (.WS) | 2021-11-12 | DMYI.WS -> IONQ.WS | 46222L116 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-11-12 | KCAC.WS -> WBX.WS | N94209116 | False | - | KCAC-WT (CIK 2102713, Kensington Capital Acquisition Corp. VI, NYSE) | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-11-15 | GSAH.WS -> MIR.WS | 60471A119 | False | {'cash_merger': 1} | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-11-26 | VIHAW -> BKKT.WS | 05759B115 | True | - | - | 0 (0) | 71,261,716 (2021-01)
+symbol form only | warrant (.WS) | 2021-11-29 | SWBK.WS -> BRDS.WS | 09077J115 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-12-03 | KURIW -> BBLN.WS | G07031118 | True | - | - | 0 (0) | 6,104,899 (2021-06)
+symbol form only | warrant (.WS) | 2021-12-09 | GIGGW -> BBAI.WS | 08975B117 | True | - | BBAI-WT (CIK 1836981, BigBear.ai Holdings, Inc., NYSE) | 0 (0) | 11,266,313 (2021-11)
+symbol form only | warrant (.WS) | 2021-12-14 | ADF.WS -> HGTY.WS | 405166117 | False | {'stock_merger': 1} | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-12-23 | IACB.WS -> CTV.WS | 457679116 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-12-28 | CBAH.WS -> AMPS.WS | 02217A110 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-12-30 | ISOS.WS -> BOWL.WS | 10258P110 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-12-30 | YAC.WS -> SSU.WS | N80029114 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2021-12-31 | LIII.WS -> LOCL.WS | 53960E114 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-01-03 | ATMR.WS -> FATH.WS | 31189Y111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-01-04 | BSN.WS -> EVTL.WS | G9471C115 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-01-04 | YSACW -> YSAC.WS | 98566K113 | True | - | - | 0 (0) | 2,778,025 (2021-02)
+symbol form only | warrant (.WS) | 2022-01-10 | DMYQ.WS -> PL.WS | 72703X114 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-01-12 | SVOKW -> BOXD.WS | 103174116 | True | - | - | 0 (0) | 9,440,903 (2021-02)
+symbol form only | warrant (.WS) | 2022-01-13 | IIAC.WS -> ZGN.WS | N30577113 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-02-01 | ATHN.WS -> HLGN.WS | 42329E113 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-02-08 | CPSR.WS -> GLS.WS | 36850R113 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-02-14 | SBEAW -> BRCC.WS | 05601U113 | True | - | - | 0 (0) | 193,680,831 (2021-11)
+symbol form only | warrant (.WS) | 2022-02-16 | IVAN.WS -> SES.WS | 78397Q117 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-02-17 | TREB.WS -> SST.WS | 87200P117 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-02-17 | YSAC.WS -> SKYH.WS | 83085C115 | False | - | SKYH-WT (CIK 1823587, Sky Harbour Group Corp, NYSE) | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-02-28 | NXU.WS -> NRGV.WS | 29280W117 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-03-11 | SEAH.WS -> SGHC.WS | G8588X111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-03-18 | CCAC.WS -> QNGY.WS | 74764U112 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-04-11 | FMAC.WS -> STRY.WS | 33765Y119,85572U110 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-04-11 | TWNT.WS -> LLAP.WS | 88105P111,G86613125 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-04-22 | SPAQ.WS -> ALLG.WS | 84677R114,N0796A118 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-04-29 | MOTV.WS -> FRGE.WS | 34629L111,G6293A111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-05-04 | SVSVW -> SMR.WS | 67079K118,G8377A124 | True | {'cash_merger': 1} | - | 0 (0) | 16,744,516 (2021-02)
+symbol form only | warrant (.WS) | 2022-05-05 | KCAC.WSA -> KCAC.WS | G52519116 | False | - | KCAC-WT (CIK 2102713, Kensington Capital Acquisition Corp. VI, NYSE) | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-05-25 | ZNTEW -> EVEX.WS | 29970N112,98907K111 | True | - | - | 0 (0) | 37,895,466 (2021-01)
+symbol form only | warrant (.WS) | 2022-06-14 | STRDW -> STR.WS | 82982V119 | True | - | - | 0 (0) | 10,057 (2022-06)
+symbol form only | warrant (.WS) | 2022-06-29 | VGII.WS -> GROV.WS | 39957D110,G9460K128 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-07-08 | APSG.WS -> GBTG.WS | 37890B118,G0411R114 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-07-22 | GOED.WS -> POL.WS | 28252C117 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-08-03 | DSACW -> NOTE.WS | 337655112,G28553116 | True | - | DSACW (CIK 2082149, Daedalus Special Acquisition Corp., Nasdaq) | 0 (0) | 2,188,402 (2021-02)
+symbol form only | warrant (.WS) | 2022-08-09 | XPOA.WS -> QBTS.WS | 23344P119,26740W117 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-08-22 | PRPB.WS -> GETY.WS | 374275113,G3166T111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-09-06 | FOUNW -> RBT.WS | 78112J117,G3661E114 | True | - | - | 0 (0) | 12,124,980 (2021-12)
+symbol form only | warrant (.WS) | 2022-09-28 | IMPX.WS -> LVWR.WS | 53838J113,G01046112 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-10-03 | DWIN.WS -> FOXO.WS | 24803C110,351471115 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-10-21 | KCAC.WS -> AMPX.WS | 03214Q116,G52519116 | False | - | AMPX-WT (CIK 1899287, Amprius Technologies, Inc., NYSE) | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-12-02 | ENPC.WS -> GRNT.WS | 30158L118,387432115 | False | {'forward_split': 1} | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2022-12-09 | EDNCW -> SATX.WSA | G3041W115,M82363132 | True | - | - | 0 (0) | 646,214 (2021-11)
+symbol form only | warrant (.WS) | 2022-12-09 | PAQCW -> PERF.WS | G7006A117,G7282L126 | True | - | - | 0 (0) | 3,742,031 (2021-03)
+symbol form only | warrant (.WS) | 2022-12-13 | TINV.WS -> GRND.WS | 39854F119,G88672111 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2023-01-11 | PV.WS -> LANV.WS | G5380J118,G7255E117 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2023-01-12 | IPVA.WS -> GETR.WS | 37427G119,46064Q116 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2023-01-27 | POND.WS -> MRDB.WS | G0447J128,G5920M118 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2023-02-02 | TWND.WS -> BURU.WS | 67021W111,87403Q110 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2023-03-02 | SLNDW -> SLND.WS | 84445C118 | True | - | SLND-WT (CIK 1883814, Southland Holdings, Inc., NYSE) | 0 (0) | 1,102,979 (2023-02)
+symbol form only | warrant (.WS) | 2023-03-21 | HPX.WS -> AMBI.WS | G02532110,G32219126 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2023-03-24 | VLDRW -> OUST.WSA | 68989M129,92259F119 | True | - | - | 0 (0) | 446,047,045 (2020-12)
+symbol form only | warrant (.WS) | 2023-06-22 | RONI.WS -> NPWR.WS | 64107A113,G75529126 | False | - | NPWR-WT (CIK 1845437, Net Power Inc., NYSE) | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2023-07-20 | GLTA.WS -> MRT.WS | 573134111,G3R23A116 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2023-07-24 | PMGMW -> AEON.WS | 74275N110 | True | - | - | 0 (0) | 678,511 (2023-07)
+symbol form only | warrant (.WS) | 2023-08-03 | CLBR.WS -> PSQH.WS | 19533H116,693691115 | False | - | CLBR-WT (CIK 2091024, Colombier Acquisition Corp. III, NYSE) | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2023-08-11 | GOGN.WS -> LZM.WS | G5568L117,G9461B119 | False | - | LZM-WT (CIK 1958217, Lifezone Metals Ltd, NYSE) | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2023-09-13 | FLAG.WS -> CLDI.WS | 320703119 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2023-11-06 | ARTEW -> ARTE.W | 04303A111 | True | - | - | 0 (0) | 1,129,338 (2021-11)
+symbol form only | warrant (.WS) | 2023-12-04 | PACI.WS -> SOAR.WS | 74349W112 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2024-01-02 | BYN.WS -> PNST.WS | 06690B115 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2024-02-02 | EGGF.WS -> FLYX.WS | 26846A118,343928115 | False | - | FLYX-WT (CIK 1843973, FLYEXCLUSIVE INC., NYSE) | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2024-03-04 | FLME.WS -> SOC.WS | 33850F116,78574H112 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2024-03-27 | CNDB.WS -> GCTS.WS | 20607V114,36170N115 | False | - | GCTS-WT (CIK 1851961, GCT Semiconductor Holding, Inc., NYSE) | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2024-07-01 | BITE.WS -> ABVE.W | 00373V118,09175K113 | False | - | - | 0 (0) | none stored
+symbol form only | warrant (.WS) | 2024-09-18 | HNRA.WS -> EONR.WS | 40472A128 | False | - | EONR-WT (CIK 1842556, EON Resources Inc., NYSE) | 0 (0) | none stored
+verified non-common (stored SEC document) | plain | 2022-07-20 | GSK -> GSK.WI | 37733W105,37733W204 | True | {'reverse_split': 2, 'cash_merger': 1} | GSK (CIK 1131399, GSK plc, NYSE) | 2 (2) | 8,237,551,663 (2022-08)

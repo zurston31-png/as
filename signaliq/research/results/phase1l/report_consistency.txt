@@ -1,0 +1,38 @@
+OK   rejected tickers                                             1391
+OK   share-class form                                             41
+OK   form preferred                                               556
+OK   form warrant                                                 400
+OK   form unit                                                    95
+OK   form right                                                   55
+OK   form when-issued / when-distributed                          69
+OK   form called                                                  10
+OK   form CUSIP-style identifier                                  102
+OK   other + 6+ letters                                           63
+OK   37 tickers in the table                                      37
+OK   class SEC document: Class X common stock                     6
+OK   class SEC document: preferred / depositary / ADR wording     3
+OK   class SEC document mentions it, type not stated              8
+OK   class SEC search index lists it among the company's tickers  10
+OK   class pool sources only                                      10
+OK   CUSIP rows scanned                                           59007
+OK   CUSIPs searched                                              375
+OK   CUSIPs found                                                 375
+OK   CUSIPs found outside Alpaca's records                        2
+OK   CUSIPs only in Alpaca's records                              373
+OK   distinct renames                                             316
+OK   symbol-form only                                             289
+OK   CUSIP-style rename targets                                   18
+OK   plain rename targets                                         9
+OK   verified non-common rename targets                           1
+OK   decisions                                                    59
+OK   within-pool PASS                                             14
+OK   within-pool CONDITIONAL                                      42
+OK   within-pool UNRESOLVED                                       3
+OK   decisions spanned                                            ('59', '59')
+OK   BRK.B spans all decisions                                    59
+OK   PASS review: holds                                           14
+OK   PASS review: 2020-08-31 fails                                True
+OK   protected-data check                                         True
+OK   no placeholder left                                          False
+
+36 of 36 consistent

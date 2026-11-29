@@ -1,197 +1,178 @@
-# Phase 1l: closing audit gaps, and a structural flaw in the universe definition
+# Phase 1l: audit gaps, and a structural flaw in the universe definition
 
-Scope as instructed: stored data only. **No external requests, no database changes, no credentials
-accessed** (backup variable names checked: all unset). No Stage 2, no expansion.
+Scope as instructed: stored data only.
+- **No external requests and no database changes.** No credentials were accessed: the four backup
+  variable names were checked, and all are unset.
+- **No Stage 2, no expansion.**
+- **None of the 37 symbols below was excluded or added,** and the historical universe was not
+  changed.
 
-## The main finding: the universe definition excludes dotted share classes
+## Summary
 
-The candidate pool admits only tickers matching `^[A-Z]{1,5}$` (`PLAIN_TICKER` in
-`app/universe/batch.py`, applied in `app/universe/stage.py` `build_pool`). Every ticker with a dot
-is therefore never considered, whatever it is. That includes common share classes such as
-**BRK.B** (Berkshire Hathaway class B).
-- **Not one dotted ticker exists anywhere in the data:** 0 in the daily bars, 0 candidates, 0
-  monthly bars.
-- **The pool's own sources did name them:** the stored Wikidata listing query includes BRK.A,
-  BRK.B, BF.B, RDS.A, RDS.B, UHAL.B, FCE.A and FCE.B. The format rule dropped them.
-- **The same rule** is also used in rename linking (`pipeline.py` line 215) and in evidence
-  handling (`evidence.py` line 914).
-- **The rule was undocumented:** no plan, threshold or result file mentions Berkshire or the
-  exclusion.
+| | |
+| --- | --- |
+| **Proven** | The candidate pool admits only `^[A-Z]{1,5}$`, so no dotted ticker was ever considered (0 in daily bars, candidates and monthly bars). The pool's own stored sources name **1,391** tickers that this rule rejected, **37** of them in share-class form, including BRK.B. Stored filings name 6 of the 37 as common stock and 3 as ADRs. Dated stored evidence places at least one of the 37 in the listing period of every one of the 59 decisions |
+| **Unknown** | Whether any of the 37 had a 63-session median at or above the 100th member's, at any decision: **no market data for any of them is stored**. How many share classes, and plain tickers, the pool's sources never named (they include no complete historical listing). Most of the 37's types |
+| **Not demonstrated** | Any change to actual membership. **0 decisions have a demonstrated membership change** |
+| **Needed next** | Monthly bars for the 37, then a survivorship-aware listing source (section 5). Nothing requested |
 
-This is a flaw in **how the universe was defined**, not a gap in the data. It sits above
-everything audited since Phase 1f: the completeness audits checked the pool as built, not
-whether the pool definition is right.
+**The universe is not complete-proven.** The 59 decisions are **universe-definition unresolved**:
+completeness cannot be proven. That does not mean their membership is wrong.
 
-### Your five questions
+## 1. The flaw
 
-**1. How many historical common-stock share classes did the ticker filter exclude?**
+The pool filter is `PLAIN_TICKER = ^[A-Z]{1,5}$` (`app/universe/batch.py`), applied in
+`app/universe/stage.py` (`build_pool`).
+- **The same rule is used in two more places:** rename linking (`pipeline.py` line 215) and
+  evidence handling (`evidence.py` line 914).
+- **The pool's own stored sources named these classes:** the stored Wikidata listing query
+  includes BRK.A, BRK.B, BF.B, RDS.A, RDS.B, UHAL.B, FCE.A and FCE.B. The rule dropped them.
+- **No plan, threshold or result file mentions the exclusion.** It sits above everything audited
+  since Phase 1f: those audits checked the pool as built, not the pool's definition.
 
-`excluded_tickers.txt`:
-- **The pool's stored sources name 1,391 tickers that the rule rejected:**
-  - 556 preferred;
-  - 400 warrants;
-  - 95 units;
-  - 55 rights;
-  - 69 when-issued;
-  - 10 called;
-  - 102 CUSIP-style identifiers;
-  - 63 other or 6+ letters;
-  - **41 with the share-class form** (X.A, X.B, ...).
-- **Of the 41, four are not share classes:** three `.W` warrants (ABVE.W, ARTE.W, GATE.W) and
-  ALP.Q (a bankruptcy suffix).
-- **That leaves 37 possible share classes:**
-  - AGM.A, AKO.A, AKO.B, ATH.A, BF.A, BF.B, BH.A, BIO.B, BNRE.A, BRK.A, **BRK.B**, BWL.A, CBS.A,
-    CIG.C, CRD.A, CRD.B, FCE.A, FCE.B, GEF.B, GTN.A, HEI.A, HVT.A, JW.A, JW.B, LEN.B, MKC.V,
-    MOG.A, MOG.B, OAK.A, OAK.B, OIBR.C, PBR.A, RDS.A, RDS.B, TAP.A, UHAL.B, WSO.B.
-- **The form is not evidence of type.** ATH.A, OAK.A and OAK.B use the same form for preferred
-  series; PBR.A, RDS.A, RDS.B, CIG.C, OIBR.C and AKO.A/B are ADR classes. Stored data holds no
-  type evidence for any of the 37. From public knowledge, not stored evidence: about 27 of them
-  are US common share classes.
-- **37 is a lower bound.** The sources are SEC's current list (survivors only, fetched
-  2026-11-24), Alpaca's 2016-2024 corporate actions (a ticker appears only if it had an action)
-  and Wikidata (sparse: 19 dotted tickers). A delisted share class with none of these is not
-  counted.
+## 2. The 37 suspected share classes (item 2)
 
-**2. Which excluded securities could plausibly have entered the top 100?**
-- **Stored data cannot say:** no bars of any kind were ever fetched for a dotted ticker.
-- **From public knowledge, to be measured, not assumed:**
-  - **BRK.B:** daily dollar volume around $1 billion and more in 2020-2024, against a 100th-member
-    median of $370-751M. Very likely an entrant.
-  - **RDS.A and RDS.B** (Shell ADRs, until January 2022): plausibly near the cutoff, but ADRs are
-    not eligible under the rule once their type resolves.
-  - **PBR.A:** a preferred ADR, so ineligible.
-  - **BRK.A:** few shares at a very high price; plausibly below the cutoff.
-  - **The others** (BF.B, LEN.B, HEI.A, TAP.A, MOG.A ...) are far smaller.
+Full table, with each class's sources, every Alpaca action involving it (ticker changes, splits,
+mergers), its SEC listing today, the stored SEC passages and its plain sibling's status in our
+data: **`share_classes.txt`**. Dated evidence: **`listing_evidence_spans.txt`**.
 
-**3. How many of the 59 decisions could be affected?**
-- **BRK.B:** any decision where its 63-session median reaches the 100th member's, which is
-  **potentially all 59**. Each such decision would add BRK.B and drop the 100th member, and
-  could shift other ranks. Stored data cannot narrow this.
-- **RDS.A / RDS.B:** the 25 decisions from 2020-01-31 to 2022-01-31, only if they were eligible.
-- **The three uncertain decisions stay flagged** (2021-11-30, 2021-12-31, 2022-04-29). BRK.B could
-  also change their 100th member.
+**How the 37 were found** (`excluded_tickers.txt`): the pool's sources name 1,391 tickers that
+the rule rejected:
+- 556 preferred;
+- 400 warrants;
+- 95 units;
+- 55 rights;
+- 69 when-issued;
+- 10 called;
+- 102 CUSIP-style identifiers;
+- 63 other or 6+ letters;
+- 41 in the X.A / X.B form.
 
-**4. Can the candidate-pool design be corrected without survivorship bias?**
+Four of the 41 are not share classes: ABVE.W, ARTE.W and GATE.W (warrants) and ALP.Q (a
+bankruptcy suffix).
 
-Partly, with the existing sources; fully only with a historical listing source.
-- **Change the format rule** to admit Alpaca's share-class format (`^[A-Z]{1,5}(\.[A-Z])?$`).
-  The type is then decided by evidence, as for every other security (unknown type stays
-  ineligible), not by symbol form. Identifiers stay out. The rename linking and evidence code
-  that use the same rule must change with it.
-- **The bias risk is in the sources, not the rule.** SEC's list holds only today's survivors.
-  Alpaca's corporate actions only name tickers with an action. Wikidata is sparse. A share class
-  that delisted without an action and is absent from Wikidata would still be missed.
-- **This is not only a dotted-ticker issue.** No stored, independent list exists to check pool
-  coverage for plain tickers either; the pool's sources are the only stored lists.
-- **Without bias would need** a point-in-time listing source for 2016-2024, including delisted
-  and inactive securities. Examples: historical exchange symbol directories, or a provider's
-  inactive-asset list with listing dates.
-- **The correction is a new dataset version.** Stage 1.1, the hybrid and every archive stay as
-  they are.
-
-**5. What additional historical data would be needed?** None was requested.
-
-| Step | Data | Approval needed |
+| Stored type evidence | Count | Tickers |
 | --- | --- | --- |
-| a | Monthly SIP raw bars 2016-2024 for the 37 share-class tickers (one request of up to 100 symbols, a few pages) | yes |
-| b | A point-in-time listing source covering delisted share classes, to make the list complete | yes (and a source to choose) |
-| c | Daily SIP raw bars for every share class whose screen rank or bound reaches the cutoff (certainly BRK.B, if measured as expected) | yes |
-| d | Type evidence for those (OpenFIGI, SEC cover pages; the existing type rules) | yes |
-| e | A rebuild as a new dataset version, then every audit rerun (completeness, G1/G3, uncertainty, look-ahead B2/B3) | yes |
+| Filing names it as **Class X common stock** | 6 | AGM.A (2019 10-Q cover), GTN.A (2021 10-K, XBRL CommonClassA), JW.A, JW.B (2019 10-K cover), LEN.B (2019 8-K cover), TAP.A (2022 proxy) |
+| Filing uses **ADR / depositary / preferred** wording | 3 | CIG.C (2019 20-F), PBR.A (2020 20-F), RDS.A (2017 N-CSRS: "NYSE ADR: RDS/A") |
+| Filing mentions it, type not stated | 8 | BH.A, BRK.A, **BRK.B**, CBS.A, FCE.A, MKC.V, MOG.A, UHAL.B |
+| Only SEC's search index lists it among the company's current tickers | 10 | AKO.A, AKO.B, BF.A, BF.B, BIO.B, GEF.B, HEI.A, HVT.A, MOG.B, WSO.B |
+| Only the pool's sources name it | 10 | ATH.A, BNRE.A, BWL.A, CRD.A, CRD.B, FCE.B, OAK.A, OAK.B, OIBR.C, RDS.B |
 
-## 2. The 316 rename targets (item 2)
+- **These are classes of stored evidence, not a type resolution.** The project's type rules
+  (`app/universe/sectypes`) never ran on any of the 37.
+- **Ticker changes recorded by Alpaca:**
+  - CBS.A (name change 2020-01-10);
+  - JW.A and JW.B (2022-04-01);
+  - BNRE.A (2024-08-30);
+  - UHALB to UHAL.B (2022-12-19, same CUSIP);
+  - BWL.A (cash merger 2021-08-16);
+  - BF.A / BF.B, HEI.A, MKC.V and CIG.C splits;
+  - OIBR.C (reverse split 2016).
+- **37 is a lower bound.** The sources are SEC's list (survivors only, fetched 2026-11-24),
+  Alpaca's 2016-2024 corporate actions (a ticker appears only with an action) and Wikidata (19
+  dotted tickers).
 
-`rename_targets_evidence.txt`, `ticker_change_reconciliation.md`.
+## 3. The SEC-cache scans (item 1 of your list)
 
-- **Correction of Phase 1k:** 316 distinct renames, not 337 (21 renames are recorded twice).
-  Phase 1k's "314 by symbol convention" was miscounted, because five when-issued `.WI` tickers
-  were counted as warrants. The correct split:
-  - 289 by symbol form only (83 preferred, 10 called, 155 warrant, 33 right, 8 unit);
-  - 18 CUSIP-style identifiers;
-  - 9 plain-form (5 `.WI`, UHAL.B, HCDIPQ, CORRLQ, AT1P).
-- **Stored type evidence:**
-  - CUSIP mentions in stored SEC documents: CUSIP_SCAN_PLACEHOLDER;
-  - SEC's current list: names companies, not security types;
-  - Alpaca's other actions on the same CUSIPs (36 targets): mergers, splits, worthless removals,
-    which do not establish type.
-- **Result: verified security types: CUSIP_VERIFIED_PLACEHOLDER.** Every other target remains an
-  assumption by symbol form, or unresolved.
-- **Whether they can change membership:**
-  - 258 of the 316 instruments have no stored bars of any kind, before or after the rename.
-  - 57 have monthly bars under their old ticker, the same CUSIP: scale before the rename only.
-  - 1 (GSK, when-issued) has daily data.
-  - They are all excluded by the same format rule as BRK.B. The correction in question 4 would
-    bring them into the pool, where type evidence, not symbol form, decides.
+Both scans read **every** stored SEC-cache answer: 59,007 answers, 20.44 GB, none undecodable.
+Each answer was streamed to `grep -F`. The scan outputs hold excerpts of stored responses, so they
+stay out of this public repository, under `data/phase1l_scans/` (sha256 in `scan_files_sha256.txt`);
+the derived tables are committed.
 
-## 3. UHAL.B and other missing ticker histories (item 3)
+**CUSIP scan** (`data/phase1l_scans/cusip_scan.json`), for the 316 rename targets' 375 CUSIPs:
 
-- **UHAL.B is not a separate instrument.** UHALB and UHAL.B share CUSIP 023586506: it was a
-  symbol-format change on 2022-12-19.
-  - **Stored data:** UHALB's monthly bars for November-December 2022 (largest month: $728M of
-    high x volume) and nothing after.
-  - **Can it change membership?** Not measurable. Indicatively, its first two months were about
-    1/20 of what a member needs.
-  - **It is now one case of the general dotted-ticker exclusion,** and is listed with the 37.
-- **Other missing histories:**
-  - **Rename records missing from Alpaca's pool** (LB to BBWI; 1 in 102 measured): this affects
-    only the bound for tickers without daily data. LB/BBWI itself has daily data.
-  - **Trading-history gaps:** one (YNDX to NBIS), in no member's window.
-  - **Tickers with daily data** linked by renames (87; GOTU = GSX, HYLN = SHLL): handled since
-    Phase 1k.
+| Result | |
+| --- | --- |
+| CUSIPs searched / found anywhere | 375 / 375. Every one is in Alpaca's own corporate-action records, which is where they came from, so this is not evidence |
+| Found in an independent stored source | **2** |
+| 37733W105 (GSK -> GSK.WI) | two 13F holdings tables: "Glaxosmithkline Plc ADR, SPONSORED ADR". **Verified: ADR, not common** |
+| 387437114 (GRP.U) | only inside an ISIN-based file name in a submissions index (`ca3874371147_…`). Not type evidence |
+| Not found outside Alpaca's records | 373 |
 
-## 4. The 59 decisions recalculated (item 4)
+**Share-class ticker scan** (`data/phase1l_scans/share_class_scan.json`): the 37 tickers in the spellings filings use
+(X.Y, X-Y, X/Y, whole-word). All 37 occur somewhere. Once SEC's ticker lists and the pool's
+source records are set aside, the evidence classes are as in section 2.
 
-`decision_status_phase1l.txt`.
+**Coverage limits:**
+- **The SEC cache was built for the batch's own evidence** (issuers, cover pages, delistings), not
+  for these companies. Most of these instruments' filings are not in it.
+- **A CUSIP printed without its check digit, or with spaces, is not matched.**
+- **EDGAR full-text search results attach a company's current tickers to old filings.** They show
+  that a class exists, not its type or listing dates, and are never used for dating.
+- **The first CUSIP scan** (Python regular expressions) was too slow and was stopped. The
+  `grep -F` rewrite read the same 59,007 answers in 2 minutes 17 seconds.
 
-| Status | Decisions | Meaning |
+## 4. The 59 decisions: three different statements (item 4)
+
+| Category | Decisions | What it means |
 | --- | --- | --- |
-| **UNRESOLVED (universe definition)** | **59** | every decision: dotted share classes were never considered, and BRK.B may belong in any of them. Nothing is excluded to make this pass |
-| within the pool as built: PASS | 14 | was 15. **2020-08-31 is not PASS**: DBX's breakpoint is 8.978 days, which Phase 1k read from a value rounded to "9.0" (see section 5) |
-| within the pool as built: CONDITIONAL | 42 | the named conditions of Phase 1k, plus 2020-08-31 |
-| within the pool as built: UNRESOLVED (membership) | 3 | 2021-11-30, 2021-12-31, 2022-04-29, still flagged in every report |
+| **Universe-definition unresolved** | **59** | completeness cannot be proven: the pool definition excluded every dotted ticker, and its sources include no complete historical listing |
+| **Potentially affected** (an excluded share class with dated stored evidence of being listed then) | **59** | for each decision, at least one of the 37 has stored dated evidence on both sides of it (`listing_evidence_spans.txt`). This **assumes continuous listing between the evidence dates**, which stored data does not prove. For example, BRK.B: a 2019 filing and SEC's 2026 list span all 59. Volume is unknown, so this says nothing about whether it would have been a member |
+| **Membership change demonstrated** | **0** | no excluded security has stored market data, so none can be shown to reach any decision's 100th member |
 
-## 5. Independent review of the PASS decisions (item 5)
+**Within the pool as built** (the Phase 1j-1k audit), `decision_status_phase1l.txt`:
 
-`scripts/independent_pass_review.py` uses the independent exact bound of Phase 1k
-(enumeration), with its own rename chain, eligibility tests and allowances. Output:
-`independent_pass_review.txt`.
-- **14 of the 15 hold**, with the largest possible median at most 0.977 of the cutoff.
-- **2020-08-31 fails:** 1.001 (DBX, 9 days in every month).
-- **Cause:** the Phase 1k classifier parsed the breakpoint from printed text with one decimal.
-  `precise_breakpoints.txt` recomputes every breakpoint at full precision. Only one other value
-  rounds to 9.0 (RJF, 9.0495), and it correctly clears 9.
-- **Within the pool, the 14 remain PASS** with the assumptions listed in Phase 1k. All of them
-  now also carry the universe-definition gap above.
+| Status | Decisions |
+| --- | --- |
+| PASS | 14 |
+| CONDITIONAL | 42 |
+| UNRESOLVED (membership) | 3: 2021-11-30, 2021-12-31, 2022-04-29 |
 
-## 6. Unresolved decisions in reports (item 6)
+**2020-08-31 is not PASS** (section 6). The three uncertain decisions stay flagged in every report
+that shows membership.
 
-Unchanged since Phase 1k: the stage report and the five diagnostic tools print the three
-uncertain decisions from `app/universe/uncertainty.py`, and refuse a stale label. Tests pass.
+## 5. What data a survivorship-aware universe needs (item 5)
 
-## 7. Checks (items 7-8)
+Nothing has been requested.
+
+| # | Need | Why | Candidate source (to be chosen) |
+| --- | --- | --- | --- |
+| 1 | **A point-in-time listing master, 2016-2024**: every US-listed security with listing and delisting dates, share class and security type, **including delisted securities** | the pool's sources are survivors (SEC's list), action-driven (Alpaca) or sparse (Wikidata); none proves coverage | EDGAR cover-page data per filing: since 2019, 10-K / 10-Q / 20-F / 8-K covers carry each registered class's title, ticker and exchange in XBRL (`dei:TradingSymbol`, `dei:Security12bTitle`). Filings stay on EDGAR after delisting, so delisted registrants are included. Form 25 delisting notices (the project already has Form 25 cross-check code). Historical exchange symbol directories, or a provider's inactive-asset list with listing dates |
+| 2 | **Monthly SIP raw bars 2016-2024 for every listing in (1) not yet in the pool**, starting with the 37 share classes (about one request of up to 100 symbols, a few pages) | to screen and bound them exactly as the existing pool was | Alpaca, as before (`asof="-"`, literal tickers) |
+| 3 | **Daily SIP raw bars** for each security whose screen rank or bound reaches the cutoff | to compute its exact median and membership | Alpaca |
+| 4 | **Type evidence** for each security that receives daily data | the rule admits only common stock, resolved from evidence | the existing sources (SEC cover pages, OpenFIGI, Wikidata) |
+| 5 | **The pool rule changed**: admit Alpaca's share-class format (`^[A-Z]{1,5}(\.[A-Z])?$`), let type evidence decide, keep identifiers out, and change rename linking and evidence handling with it | the rule, not the data, caused the exclusion | code change, reviewed |
+| 6 | **A rebuild as a new dataset version** (Stage 1.1, the hybrid and every archive unchanged), then every audit rerun: completeness, G1/G3, uncertainty, look-ahead B2/B3 | the result must be comparable and reproducible | n/a |
+
+**Without step 1, the correction would remove the known flaw but would not prove completeness.**
+Steps 2-4 for the 37 alone are survivorship-biased: today's survivors are over-represented.
+
+## 6. Independent review of the PASS decisions
+
+`scripts/independent_pass_review.py` uses Phase 1k's independent exact bound, with its own rename
+chain, eligibility tests and allowances.
+- **14 of the 15 hold.**
+- **2020-08-31 fails:** DBX reaches 1.001 of the cutoff with 9 days lost in every month.
+- **Cause:** the Phase 1k classifier read the breakpoint from printed text with one decimal,
+  where 8.978 showed as "9.0". `precise_breakpoints.txt` recomputes every breakpoint at full
+  precision. One other value rounds to 9.0 (RJF, 9.0495), and it correctly clears 9.
+
+## 7. Ticker-change reconciliation and the rename targets
+
+`ticker_change_reconciliation.md` keeps these apart:
+- **LB to BBWI:** a rename record missing from Alpaca's pool. It matters for the method; its own
+  security has daily data.
+- **YNDX to NBIS:** a 665-session trading-history gap, in no member's window.
+
+**Rename targets** (`rename_targets_evidence.txt`): 316 distinct (Phase 1k's 337 counted
+duplicate records).
+- **289 by symbol form only:** 83 preferred, 10 called, 155 warrant, 33 right, 8 unit. Phase 1k's
+  "314" was miscounted.
+- **18 CUSIP-style identifiers.**
+- **9 plain-form:**
+  - 6 are the same instrument as a pool ticker (3 when-issued tickers of pool companies, UHAL.B,
+    HCDIPQ, CORRLQ);
+  - 2 are unresolved (AT1P, and VTS.WI, which Alpaca records as a rename from BRMK.WS);
+  - 1, GSK.WI, is verified as an ADR (section 3).
+- **They are a subset of the same format exclusion.**
+
+## 8. Checks (item 8)
 
 | Check | Result |
 | --- | --- |
 | External requests / database changes / credentials | none / none / not accessed |
-| CUSIP scan of the SEC cache | CUSIP_SCAN_SUMMARY_PLACEHOLDER |
-| Protected data (`protected_data_check.txt`) | **PASS** |
+| Protected data (`protected_data_check.txt`) | **PASS**: all protected databases and the hybrid (7357aa5f…) unchanged; IEX 15,861 bars, e66890e79788fc78; Strategy A 13 of 13; Stage 1.1 21 of 21 tables |
 | Tests | **994 passed** |
 | Lint | clean, except the pre-existing findings in `tests/test_validation.py` |
-
-## 8. Which gaps can change membership
-
-| Gap | Can it change membership? |
-| --- | --- |
-| **Dotted share classes never considered (BRK.B)** | **Yes, probably at most or all decisions.** Needs data (question 5) |
-| Pool coverage of delisted tickers without any corporate action or Wikidata entry | possibly; **not measurable** from stored data |
-| UHAL.B | not measurable; indicatively no; now part of the dotted-ticker gap |
-| 289 rename targets typed by symbol form | not measurable; indicatively no (preferred, warrant, right, unit forms); part of the dotted-ticker gap |
-| Missing rename records (LB to BBWI) for tickers without daily data | only through the completeness bound; at least 1 in 102 |
-| Hidden partial losses (the 42 CONDITIONAL decisions) | only beyond the named sizes; 2 decisions are vulnerable to a single lost day below 9 average days (SMR, BLDP) |
-| Three uncertain decisions | yes, one member each at most; labelled |
-| YNDX to NBIS history gap; LB to BBWI for its own security | no (documentation) |
-| Rename count (316 vs 337) and the 289 split | no (documentation correction) |
-
-**Recommendation:** stop certifying the current 100-stock universe. Approve the measurement in
-question 5 (steps a-b first) to decide whether the pool definition must be rebuilt as a new
-dataset version.
+| Report consistency | `report_consistency.txt`: every count in this report recomputed from the result files |

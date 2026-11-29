@@ -3,11 +3,16 @@
 """The 37 suspected share classes the pool rejected: sources, ticker changes, type evidence, and the
 plain sibling's status in our data (read-only).
 
-Type evidence classes:
-- "stored SEC document names it as common stock": a stored SEC answer mentions the ticker within
-  the same passage as "common" (e.g. a 10-K cover page listing each class with its ticker);
-- "stored SEC document mentions it, type not stated": mentioned, no type wording near it;
-- "symbol form only": nothing stored beyond the ticker.
+Evidence classes (stored SEC answers only; SEC's ticker lists and the pool's own source records
+are not counted as evidence):
+- "SEC document: Class X common stock": a stored filing names the ticker in the same passage as
+  "Class <its letter> common" (e.g. a cover page listing each class with its ticker);
+- "SEC document: preferred / depositary / ADR wording": such wording in the passage;
+- "SEC document mentions it, type not stated";
+- "SEC search index lists it among the company's tickers": EDGAR full-text search results show
+  the company with this ticker. These are the company's current tickers in SEC's index, not dated:
+  evidence that the class exists, not of its type or listing dates;
+- "pool sources only": named only by the Alpaca / Wikidata / SEC ticker-list sources.
 These are classes of stored evidence, not a type resolution by the project's rules
 (app/universe/sectypes), which never ran on any of these tickers.
 
@@ -27,8 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scan_sec_cache_for_symbols import CLASSES
 
 ROOT = Path(__file__).resolve().parents[4]
-COMMON = re.compile(r"common\s+(stock|shares)", re.I)
-NONCOMMON = re.compile(r"preferred|depositary|american depositary|ADR|ADS", re.I)
+NONCOMMON = re.compile(r"(?i:\bpreferred\b|\bdepositary\b)|\bADRs?\b|\bADS\b")
 
 
 def decode(resp):
@@ -101,19 +105,28 @@ def main() -> int:
             )
             if ok
         ]
-        docs = hits.get(t, [])
+        letter = t.split(".")[1]
+        answers = [
+            d for d in hits.get(t, []) if d["source"] == "sec" and "company_tickers" not in d["key"]
+        ]
+        index = [d for d in answers if "efts.sec.gov" in d["key"]]
+        docs = [d for d in answers if "efts.sec.gov" not in d["key"]]
         named_common = [
-            d for d in docs if COMMON.search(d["context"]) and not NONCOMMON.search(d["context"])
+            d
+            for d in docs
+            if re.search(rf"(?i)class\s+{letter}\b[^.<]{{0,60}}common", d["context"])
         ]
         named_other = [d for d in docs if NONCOMMON.search(d["context"])]
         if named_common:
-            cls = "stored SEC document names it as common stock"
+            cls = "SEC document: Class X common stock"
         elif named_other:
-            cls = "stored SEC document places it near preferred/depositary wording"
+            cls = "SEC document: preferred / depositary / ADR wording"
         elif docs:
-            cls = "stored SEC document mentions it, type not stated"
+            cls = "SEC document mentions it, type not stated"
+        elif index:
+            cls = "SEC search index lists it among the company's tickers"
         else:
-            cls = "symbol form only"
+            cls = "pool sources only"
         counts[cls] += 1
         if base in daily:
             sid = daily[base]
@@ -122,9 +135,9 @@ def main() -> int:
             sib = f"{base}: candidate ({cand[base]}), no daily data"
         else:
             sib = f"{base}: not in our data"
-        ex = (named_common or named_other or docs or [None])[0]
+        ex = (named_common or named_other or docs or index or [None])[0]
         doc = (
-            f"{len(docs)} answers; e.g. {ex['key'][:90]} :: ...{ex['context'][-260:].strip()[:260]}..."
+            f"{len(docs)} filings, {len(index)} search-index results; e.g. {ex['key'][:90]} :: ...{' '.join(ex['context'][-260:].split())[:240]}..."
             if ex
             else "none"
         )

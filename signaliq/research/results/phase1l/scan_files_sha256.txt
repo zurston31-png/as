@@ -1,0 +1,2 @@
+2b7743ffb14eeb1dff42abff68a8a854b9d025b3441d7ec08993fde066a4e993  data/phase1l_scans/cusip_scan.json
+e94299786b674a5b5ce1bc0f5df82507d76d62429f77d77d34024f81c5d52894  data/phase1l_scans/share_class_scan.json
