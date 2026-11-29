@@ -7,6 +7,8 @@ was accessed (variable names checked only, all four unset).
 The universe is **not** described as completeness-proven or survivorship-safe. The status of
 each decision is below, with the assumption it rests on.
 
+> **Phase 1j:** the strict median bound in `research/results/phase1j/` supersedes the 9-day screening below (no possible entrant at 9-15 days; DRIP cleared without any type assumption).
+
 ## 1. The completeness allowance
 
 ### Is 3 average days defensible? No.

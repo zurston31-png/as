@@ -1,0 +1,135 @@
+Strict completeness recheck of data/stage_1_1_hybrid/universe_stage.db: 17492 tickers without daily data, 59 decisions
+renames in the stored corporate-action pool: 2536
+
+== 1. Sensitivity of the known-defect allowance (decisions whose window touches a defect month)
+   every ticker that can reach the 100th member at that allowance; [NEW] = not reaching at the previous allowance
+
+-- allowance 9 average days
+   2021-04-30 (2021-04-19): none
+   2021-05-28 (2021-04-19): none
+   2021-06-30 (2021-04-19): none
+   2021-10-29 (2021-10-25): none
+   2021-11-30 (2021-10-25): none
+   2021-12-31 (2021-10-25): none
+   2022-03-31 (2022-03-08): none
+   2022-04-29 (2022-03-08): none
+   2022-05-31 (2022-03-08): none
+   2022-06-30 (2022-03-08): none
+
+-- allowance 10 average days
+   2021-04-30 (2021-04-19): none
+   2021-05-28 (2021-04-19): none
+   2021-06-30 (2021-04-19): none
+   2021-10-29 (2021-10-25): none
+   2021-11-30 (2021-10-25): none
+   2021-12-31 (2021-10-25): none
+   2022-03-31 (2022-03-08): none
+   2022-04-29 (2022-03-08): none
+   2022-05-31 (2022-03-08): none
+   2022-06-30 (2022-03-08): none
+
+-- allowance 12 average days
+   2021-04-30 (2021-04-19): none
+   2021-05-28 (2021-04-19): none
+   2021-06-30 (2021-04-19): none
+   2021-10-29 (2021-10-25): none
+   2021-11-30 (2021-10-25): none
+   2021-12-31 (2021-10-25): none
+   2022-03-31 (2022-03-08): none
+   2022-04-29 (2022-03-08): none
+   2022-05-31 (2022-03-08): none
+   2022-06-30 (2022-03-08): none
+
+-- allowance 15 average days
+   2021-04-30 (2021-04-19): none
+   2021-05-28 (2021-04-19): none
+   2021-06-30 (2021-04-19): none
+   2021-10-29 (2021-10-25): none
+   2021-11-30 (2021-10-25): none
+   2021-12-31 (2021-10-25): none
+   2022-03-31 (2022-03-08): none
+   2022-04-29 (2022-03-08): none
+   2022-05-31 (2022-03-08): none
+   2022-06-30 (2022-03-08): none
+
+== 2. Every decision: strict bound with no allowance, first eligible ticker under each allowance
+decision    defect months       reach at 0   first eligible (known-defect allowance)   first eligible (one lost day in every month)
+2020-01-31  -                            0   n/a                                       RAD at 7.2 days
+2020-02-28  -                            0   n/a                                       RAD at 5.3 days
+2020-03-31  -                            0   n/a                                       NBL at 5.8 days
+2020-04-30  -                            0   n/a                                       BRZU at 6.2 days
+2020-05-29  -                            0   n/a                                       WBC at 6.8 days
+2020-06-30  -                            0   n/a                                       SPR at 9.7 days
+2020-07-31  -                            0   n/a                                       MASI at 8.3 days
+2020-08-31  -                            0   n/a                                       DBX at 9.0 days
+2020-09-30  -                            0   n/a                                       SPAQ at 8.9 days
+2020-10-30  -                            0   n/a                                       VRSN at 10.7 days
+2020-11-30  -                            0   n/a                                       IPHI at 7.2 days
+2020-12-31  -                            0   n/a                                       SBE at 5.0 days
+2021-01-29  -                            0   n/a                                       SBE at 2.8 days
+2021-02-26  -                            0   n/a                                       BLDP at 4.0 days
+2021-03-31  -                            0   n/a                                       BLDP at 4.4 days
+2021-04-30  2021-04-19                   0   TRIP at 19.5 days                         TRIP at 5.1 days
+2021-05-28  2021-04-19                   0   TRIP at 23.5 days                         TRIP at 7.1 days
+2021-06-30  2021-04-19                   0   none up to 30 days                        LAD at 7.8 days
+2021-07-30  -                            0   n/a                                       LAD at 7.7 days
+2021-08-31  -                            0   n/a                                       CMS at 13.0 days
+2021-09-30  -                            0   n/a                                       YUMC at 12.3 days
+2021-10-29  2021-10-25                   0   none up to 30 days                        INMD at 13.5 days
+2021-11-30  2021-10-25                   0   XLRN at 25.2 days                         XLRN at 7.9 days
+2021-12-31  2021-10-25                   0   MQ at 24.0 days                           MQ at 4.7 days
+2022-01-31  -                            0   n/a                                       MTTR at 5.9 days
+2022-02-28  -                            0   n/a                                       CFLT at 6.8 days
+2022-03-31  2022-03-08                   0   none up to 30 days                        CFLT at 12.3 days
+2022-04-29  2022-03-08                   0   CHKP at 27.8 days                         CHKP at 10.6 days
+2022-05-31  2022-03-08                   0   none up to 30 days                        CHKP at 12.4 days
+2022-06-30  2022-03-08                   0   none up to 30 days                        CWEB at 12.2 days
+2022-07-29  -                            0   n/a                                       CE at 12.0 days
+2022-08-31  -                            0   n/a                                       HYLB at 11.1 days
+2022-09-30  -                            0   n/a                                       MASI at 10.9 days
+2022-10-31  -                            0   n/a                                       CSL at 10.4 days
+2022-11-30  -                            0   n/a                                       WCN at 11.3 days
+2022-12-30  -                            0   n/a                                       GTLS at 8.7 days
+2023-01-31  -                            0   n/a                                       GTLS at 7.8 days
+2023-02-28  -                            0   n/a                                       VRSN at 7.0 days
+2023-03-31  -                            0   n/a                                       RIG at 7.5 days
+2023-04-28  -                            0   n/a                                       RJF at 9.0 days
+2023-05-31  -                            0   n/a                                       FL at 8.6 days
+2023-06-30  -                            0   n/a                                       ISEE at 5.8 days
+2023-07-31  -                            0   n/a                                       WAT at 9.2 days
+2023-08-31  -                            0   n/a                                       CFLT at 8.9 days
+2023-09-29  -                            0   n/a                                       FMC at 10.4 days
+2023-10-31  -                            0   n/a                                       TTOO at 6.3 days
+2023-11-30  -                            0   n/a                                       NI at 9.1 days
+2023-12-29  -                            0   n/a                                       TRU at 10.0 days
+2024-01-31  -                            0   n/a                                       CNHI at 9.7 days
+2024-02-29  -                            0   n/a                                       ESTC at 7.8 days
+2024-03-28  -                            0   n/a                                       MBLY at 7.5 days
+2024-04-30  -                            0   n/a                                       RL at 8.5 days
+2024-05-31  -                            0   n/a                                       RL at 9.5 days
+2024-06-28  -                            0   n/a                                       ARES at 8.6 days
+2024-07-31  -                            0   n/a                                       ARES at 8.8 days
+2024-08-30  -                            0   n/a                                       UTHR at 9.4 days
+2024-09-30  -                            0   n/a                                       NTRA at 11.9 days
+2024-10-31  -                            0   n/a                                       CBOE at 7.9 days
+2024-11-29  -                            0   n/a                                       SMR at 3.3 days
+
+== 3. VRSN and CFLT: what the median would need
+-- VRSN at 2020-01-31: 100th member's median 369,461,305; the median needs >= 32 of 63 sessions with dollar volume >= that
+   2019-10:  1 window sessions; most dollar volume possible 3,113,143,526 = 8.43 x the cutoff -> at most 1 sessions at or above it
+   2019-11: 20 window sessions; most dollar volume possible 2,852,234,230 = 7.72 x the cutoff -> at most 7 sessions at or above it
+   2019-12: 21 window sessions; most dollar volume possible 2,875,091,967 = 7.78 x the cutoff -> at most 7 sessions at or above it
+   2020-01: 21 window sessions; most dollar volume possible 2,762,789,216 = 7.48 x the cutoff -> at most 7 sessions at or above it
+   sessions that can reach the cutoff: at most 22 of the 32 needed
+   strict upper bound on the median: 261,371,997 = 0.707 x the cutoff (gap 108,089,308)
+   first allowance that makes it reach: known-defect n/a (no defect month); one lost day in every month: 8.5 average days
+   eligibility tests: passes (price and history)
+-- CFLT at 2022-02-28: 100th member's median 714,358,497; the median needs >= 32 of 63 sessions with dollar volume >= that
+   2021-11:  2 window sessions; most dollar volume possible 5,713,467,282 = 8.00 x the cutoff -> at most 2 sessions at or above it
+   2021-12: 22 window sessions; most dollar volume possible 6,004,192,016 = 8.41 x the cutoff -> at most 8 sessions at or above it
+   2022-01: 20 window sessions; most dollar volume possible 4,740,027,419 = 6.64 x the cutoff -> at most 6 sessions at or above it
+   2022-02: 19 window sessions; most dollar volume possible 5,996,621,182 = 8.39 x the cutoff -> at most 8 sessions at or above it
+   sessions that can reach the cutoff: at most 24 of the 32 needed
+   strict upper bound on the median: 545,147,380 = 0.763 x the cutoff (gap 169,211,117)
+   first allowance that makes it reach: known-defect n/a (no defect month); one lost day in every month: 6.8 average days
+   eligibility tests: passes (price and history)
