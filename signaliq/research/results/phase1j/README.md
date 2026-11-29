@@ -4,6 +4,8 @@ Scope as instructed: research only, stored data only. **No data requests** (the 
 sent), **no database changes**, no universe expansion, **no credentials accessed** (the four
 backup variable names checked: all unset).
 
+> **Phase 1k** (`research/results/phase1k/`) found and fixed two implementation defects (renamed securities; linked tickers) and a pool gap (UHAL.B). The corrected status is 15 PASS / 41 CONDITIONAL / 3 UNRESOLVED.
+
 ## Status of the 59 decisions
 
 | Status | Decisions | Meaning |

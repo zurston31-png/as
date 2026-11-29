@@ -1,0 +1,8 @@
+A. calendar 2019-09-01..2024-11-29: exchange sessions 1321, sessions in security_bars 1321; exchange-only [], data-only []
+B. ticker-months with daily bars: 92515; monthly volume != sum of daily: 0 []; monthly high < a daily close: 0 []; daily bars but no monthly bar: 0 []
+C. eligible security-decisions: 40359; recomputed median != stored: 0
+   window spans more than one ticker: 193
+   median above the bound (all tickers of the security in the window): 0; highest median / bound 0.5250
+   median above the bound from the decision-day ticker alone: 83 [('2020-01-31', 174, ['ECA', 'OVV'], 'no monthly bars for that ticker'), ('2020-02-28', 174, ['ECA', 'OVV'], 2.377), ('2020-02-28', 721, ['GSAH', 'VRT'], 'no monthly bars for that ticker'), ('2020-03-31', 285, ['IR', 'TT'], 'no monthly bars for that ticker'), ('2020-04-30', 574, ['RTX', 'UTX'], 'no monthly bars for that ticker'), ('2020-06-30', 714, ['NKLA', 'VTIQ'], 'no monthly bars for that ticker'), ('2020-07-31', 981, ['MGNI', 'RUBI'], 'no monthly bars for that ticker'), ('2020-09-30', 136, ['CTL', 'LUMN'], 'no monthly bars for that ticker'), ('2020-09-30', 734, ['GRAF', 'VLDR'], 'no monthly bars for that ticker'), ('2020-10-30', 136, ['CTL', 'LUMN'], 1.175)]
+D. median above the bound from the decision-day ticker plus its recorded rename chain, dated: 1 [('2021-08-31', 316, ['BBWI', 'LB'], {'BBWI': '2021-08', 'BBWI.WI': '2021-08'})]
+   same with undated chains: 1

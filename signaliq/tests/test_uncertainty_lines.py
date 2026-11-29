@@ -1,15 +1,9 @@
-import csv
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-
-from universe_validation_batch import UNCERTAIN, uncertainty_lines
+from app.universe.uncertainty import lines as uncertainty_lines
+from app.universe.uncertainty import load_labels
 
 
 def _rows():
-    with UNCERTAIN.open() as f:
-        return list(csv.DictReader(f, delimiter="\t"))
+    return load_labels()
 
 
 def test_labels_shown_when_they_match_the_run():

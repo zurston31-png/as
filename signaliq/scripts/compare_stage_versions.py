@@ -12,8 +12,13 @@ last trade, outcome or exit value changed.
 
 import argparse
 import sqlite3
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from app.universe import uncertainty
 
 
 def connect(path: Path) -> sqlite3.Connection:
@@ -143,6 +148,9 @@ def main() -> int:
 
     say(f"Not-eligible reasons, old: {dict(sorted(reasons(ma).items()))}")
     say(f"Not-eligible reasons, new: {dict(sorted(reasons(mb).items()))}")
+    say("New run:")
+    for line in uncertainty.report_lines(new.execute(uncertainty.HUNDREDTH_SQL)):
+        say(line)
 
     if args.nesting:
         say(f"\nNESTING (the new run's top {args.nesting} against the old run's members)")

@@ -36,9 +36,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from sqlalchemy import select
+from sqlalchemy import text as sql_text
 
 from app.database import create_session_factory, session_scope
-from app.universe import evidence, sec
+from app.universe import evidence, sec, uncertainty
 from app.universe import sec_history as sh
 from app.universe.database import open_research_database
 from app.universe.models import (
@@ -368,6 +369,8 @@ def main() -> int:
         members = sum(1 for m in decisions if m.member)
         say(f"  Member decisions: {members}; without an issuer: {no_issuer}")
         say(f"  Member or blank-check decisions whose issuer rests on a later document: {later}")
+        for line in uncertainty.report_lines(s.execute(sql_text(uncertainty.HUNDREDTH_SQL))):
+            say(line)
         say("\n4. SIC AND BLANK-CHECK COMPANIES")
         say(f"  SIC rows for a company that is not an issuer of that security: {len(stray)}")
         say(

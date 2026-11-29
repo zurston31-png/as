@@ -19,10 +19,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 from app.data.validation import trading_days
 from app.database import create_session_factory, session_scope
+from app.universe import uncertainty
 from app.universe.database import open_research_database
 from app.universe.evidence import blank_check_exclusions
 from app.universe.membership import DailyRow, MembershipRule, decide, month_end_sessions
@@ -105,6 +106,8 @@ def main() -> int:
         say(f"Members that would have been displaced: {len(displaced)}")
         for sid, days in sorted(displaced.items(), key=lambda x: -len(x[1])):
             say(f"  id {sid} {securities[sid].last_symbol}: {len(days)} decisions")
+        for line in uncertainty.report_lines(s.execute(text(uncertainty.HUNDREDTH_SQL))):
+            say(line)
     engine.dispose()
     if args.report:
         args.report.write_text("\n".join(lines) + "\n")

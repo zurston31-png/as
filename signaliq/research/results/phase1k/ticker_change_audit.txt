@@ -1,0 +1,29 @@
+securities with more than one ticker in their daily bars: 99; ticker changes: 102
+changes recorded in Alpaca's rename records (following chains): 101 of 102
+  not recorded: 1: id 316 LB->BBWI 2021-08-03
+changes with sessions missing between the old ticker's last bar and the new one's first: 1
+  id 616 YNDX (last 2022-02-25) -> NBIS (first 2024-10-21): 665 sessions without a bar; member at decisions whose window holds the gap: []
+changes where both tickers have a daily bar on a common session (security_bars kept one): 31
+  id 7 ABC / COR: 1507 common sessions, 2016-01-04..2021-12-27
+  id 22 AI / AAIC: 758 common sessions, 2020-12-09..2023-12-13
+  id 119 COG / CTRA: 561 common sessions, 2018-11-09..2021-02-03
+  id 189 ERI / CZR: 1144 common sessions, 2016-01-04..2020-07-20
+  id 207 FB / META: 148 common sessions, 2021-06-30..2022-01-28
+  id 214 FI / XPRO: 395 common sessions, 2023-06-07..2024-12-31
+  id 217 FISV / FI: 1448 common sessions, 2016-01-04..2021-10-01
+  id 261 HTA / HR: 1648 common sessions, 2016-01-04..2022-07-20
+  id 285 IR / TT: 1218 common sessions, 2020-03-02..2024-12-31
+  id 316 LB / BBWI: 129 common sessions, 2024-06-28..2024-12-31
+  id 389 NTN / BTX: 886 common sessions, 2016-01-04..2019-08-09
+  id 626 WLTW / WTW: 828 common sessions, 2016-01-05..2019-04-18
+  id 661 AAXN / AXON: 467 common sessions, 2017-04-06..2019-02-13
+  id 668 GDI / IR: 704 common sessions, 2017-05-12..2020-02-28
+  id 714 VTIQ / NKLA: 424 common sessions, 2021-03-03..2022-12-09
+  id 721 GSAH / VRT: 295 common sessions, 2020-08-20..2021-10-20
+  id 729 SPAQ / FSR: 514 common sessions, 2021-04-01..2024-03-22
+  id 737 CTRA / AMR: 1033 common sessions, 2018-11-09..2024-12-31
+  id 775 HKIB / AMTD: 296 common sessions, 2019-08-05..2020-10-05
+  id 792 NLOK / GEN: 349 common sessions, 2019-11-05..2021-03-25
+
+securities with more than one ticker change: {389: ['2016-01-04 NTN', '2021-03-26 BTX', '2022-10-17 ERNA'], 947: ['2016-01-04 HCP', '2019-11-05 PEAK', '2024-03-04 DOC'], 1030: ['2019-09-03 PIC', '2020-12-22 XL', '2022-11-14 SPRU']}
+any ticker reappearing after a change (alternation): []

@@ -23,10 +23,10 @@ from dataclasses import astuple
 from datetime import timedelta
 from pathlib import Path
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 from app.database import create_session_factory, session_scope
-from app.universe import evidence, rules
+from app.universe import evidence, rules, uncertainty
 from app.universe.database import open_research_database
 from app.universe.membership import MembershipRule, month_end_sessions
 from app.universe.models import Membership, Security
@@ -73,6 +73,7 @@ def _membership_check(s, type_changes, lines) -> None:
             f"  {d}: in {sorted(members_rule[d] - members[d])}, "
             f"out {sorted(members[d] - members_rule[d])}"
         )
+    lines.extend(uncertainty.report_lines(s.execute(text(uncertainty.HUNDREDTH_SQL))))
 
 
 def dated_types(s, out: Path) -> None:

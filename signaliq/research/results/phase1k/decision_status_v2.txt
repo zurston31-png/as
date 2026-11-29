@@ -1,0 +1,62 @@
+decision    status        completeness (known defects; one undetected lost day in every month)   condition / reason
+2020-01-31  CONDITIONAL   known: n/a; any month: RAD at 7.2 days                                      no undetected lost day above 7.2 average days in RAD's window months
+2020-02-28  CONDITIONAL   known: n/a; any month: RAD at 5.3 days                                      no undetected lost day above 5.3 average days in RAD's window months
+2020-03-31  CONDITIONAL   known: n/a; any month: NBL at 5.8 days                                      no undetected lost day above 5.8 average days in NBL's window months
+2020-04-30  CONDITIONAL   known: n/a; any month: BRZU at 6.2 days                                     no undetected lost day above 6.2 average days in BRZU's window months
+2020-05-29  CONDITIONAL   known: n/a; any month: WBC at 6.8 days                                      no undetected lost day above 6.8 average days in WBC's window months
+2020-06-30  PASS          known: n/a; any month: SPR at 9.7 days                                      verified on stored data
+2020-07-31  CONDITIONAL   known: n/a; any month: MASI at 8.3 days                                     no undetected lost day above 8.3 average days in MASI's window months
+2020-08-31  PASS          known: n/a; any month: DBX at 9.0 days                                      verified on stored data
+2020-09-30  PASS          known: n/a; any month: VRSN at 9.7 days                                     verified on stored data
+2020-10-30  PASS          known: n/a; any month: VRSN at 10.7 days                                    verified on stored data
+2020-11-30  CONDITIONAL   known: n/a; any month: IPHI at 7.2 days                                     no undetected lost day above 7.2 average days in IPHI's window months
+2020-12-31  CONDITIONAL   known: n/a; any month: IPHI at 7.3 days                                     no undetected lost day above 7.3 average days in IPHI's window months
+2021-01-29  CONDITIONAL   known: n/a; any month: PEN at 4.0 days                                      no undetected lost day above 4.0 average days in PEN's window months
+2021-02-26  CONDITIONAL   known: n/a; any month: BLDP at 4.0 days                                     no undetected lost day above 4.0 average days in BLDP's window months
+2021-03-31  CONDITIONAL   known: n/a; any month: BLDP at 4.4 days                                     no undetected lost day above 4.4 average days in BLDP's window months
+2021-04-30  CONDITIONAL   known: TRIP at 19.5 days; any month: TRIP at 5.1 days                       no undetected lost day above 5.1 average days in TRIP's window months
+2021-05-28  CONDITIONAL   known: TRIP at 23.5 days; any month: TRIP at 7.1 days                       no undetected lost day above 7.1 average days in TRIP's window months
+2021-06-30  CONDITIONAL   known: none up to 30 days; any month: LAD at 7.8 days                       no undetected lost day above 7.8 average days in LAD's window months
+2021-07-30  CONDITIONAL   known: n/a; any month: LAD at 7.7 days                                      no undetected lost day above 7.7 average days in LAD's window months
+2021-08-31  PASS          known: n/a; any month: CMS at 13.0 days                                     verified on stored data
+2021-09-30  PASS          known: n/a; any month: YUMC at 12.3 days                                    verified on stored data
+2021-10-29  PASS          known: none up to 30 days; any month: INMD at 13.5 days                     verified on stored data
+2021-11-30  UNRESOLVED    known: XLRN at 25.2 days; any month: XLRN at 7.9 days                       membership uncertain (labelled; stored members kept)
+2021-12-31  UNRESOLVED    known: MQ at 24.0 days; any month: MQ at 4.7 days                           membership uncertain (labelled; stored members kept)
+2022-01-31  CONDITIONAL   known: n/a; any month: MTTR at 5.9 days                                     no undetected lost day above 5.9 average days in MTTR's window months
+2022-02-28  CONDITIONAL   known: n/a; any month: CFLT at 6.8 days                                     no undetected lost day above 6.8 average days in CFLT's window months
+2022-03-31  PASS          known: none up to 30 days; any month: CFLT at 12.3 days                     verified on stored data
+2022-04-29  UNRESOLVED    known: CHKP at 27.8 days; any month: CHKP at 10.6 days                      membership uncertain (labelled; stored members kept)
+2022-05-31  PASS          known: none up to 30 days; any month: CHKP at 12.4 days                     verified on stored data
+2022-06-30  PASS          known: none up to 30 days; any month: CWEB at 12.2 days                     verified on stored data
+2022-07-29  PASS          known: n/a; any month: CE at 12.0 days                                      verified on stored data
+2022-08-31  PASS          known: n/a; any month: HYLB at 11.1 days                                    verified on stored data
+2022-09-30  PASS          known: n/a; any month: MASI at 10.9 days                                    verified on stored data
+2022-10-31  PASS          known: n/a; any month: CSL at 10.4 days                                     verified on stored data
+2022-11-30  PASS          known: n/a; any month: WCN at 11.3 days                                     verified on stored data
+2022-12-30  CONDITIONAL   known: n/a; any month: GTLS at 8.7 days                                     no undetected lost day above 8.7 average days in GTLS's window months
+2023-01-31  CONDITIONAL   known: n/a; any month: GTLS at 7.8 days                                     no undetected lost day above 7.8 average days in GTLS's window months
+2023-02-28  CONDITIONAL   known: n/a; any month: VRSN at 7.0 days                                     no undetected lost day above 7.0 average days in VRSN's window months
+2023-03-31  CONDITIONAL   known: n/a; any month: RIG at 7.5 days                                      no undetected lost day above 7.5 average days in RIG's window months
+2023-04-28  PASS          known: n/a; any month: RJF at 9.0 days                                      verified on stored data
+2023-05-31  CONDITIONAL   known: n/a; any month: FL at 8.6 days                                       no undetected lost day above 8.6 average days in FL's window months
+2023-06-30  CONDITIONAL   known: n/a; any month: ISEE at 5.8 days                                     no undetected lost day above 5.8 average days in ISEE's window months
+2023-07-31  PASS          known: n/a; any month: WAT at 9.2 days                                      verified on stored data
+2023-08-31  CONDITIONAL   known: n/a; any month: CFLT at 8.9 days                                     no undetected lost day above 8.9 average days in CFLT's window months
+2023-09-29  PASS          known: n/a; any month: FMC at 10.4 days                                     verified on stored data
+2023-10-31  CONDITIONAL   known: n/a; any month: TTOO at 6.3 days                                     no undetected lost day above 6.3 average days in TTOO's window months
+2023-11-30  PASS          known: n/a; any month: NI at 9.1 days                                       verified on stored data
+2023-12-29  PASS          known: n/a; any month: TRU at 10.0 days                                     verified on stored data
+2024-01-31  PASS          known: n/a; any month: CNHI at 9.7 days                                     verified on stored data
+2024-02-29  CONDITIONAL   known: n/a; any month: ESTC at 7.8 days                                     no undetected lost day above 7.8 average days in ESTC's window months
+2024-03-28  CONDITIONAL   known: n/a; any month: MBLY at 7.5 days                                     no undetected lost day above 7.5 average days in MBLY's window months
+2024-04-30  CONDITIONAL   known: n/a; any month: RL at 8.5 days                                       no undetected lost day above 8.5 average days in RL's window months
+2024-05-31  PASS          known: n/a; any month: RL at 9.5 days                                       verified on stored data
+2024-06-28  CONDITIONAL   known: n/a; any month: ARES at 8.6 days                                     no undetected lost day above 8.6 average days in ARES's window months
+2024-07-31  CONDITIONAL   known: n/a; any month: ARES at 8.8 days                                     no undetected lost day above 8.8 average days in ARES's window months
+2024-08-30  PASS          known: n/a; any month: UTHR at 9.4 days                                     verified on stored data
+2024-09-30  PASS          known: n/a; any month: NTRA at 11.9 days                                    verified on stored data
+2024-10-31  CONDITIONAL   known: n/a; any month: CBOE at 7.9 days                                     no undetected lost day above 7.9 average days in CBOE's window months
+2024-11-29  CONDITIONAL   known: n/a; any month: SMR at 3.3 days                                      no undetected lost day above 3.3 average days in SMR's window months
+
+totals: {'CONDITIONAL': 32, 'PASS': 24, 'UNRESOLVED': 3}

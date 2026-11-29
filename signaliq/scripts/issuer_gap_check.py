@@ -22,9 +22,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from sqlalchemy import create_engine, select
+from sqlalchemy import text as sql_text
 from sqlalchemy.orm import Session
 
-from app.universe import curated, evidence, sec
+from app.universe import curated, evidence, sec, uncertainty
 from app.universe import pipeline as p
 from app.universe import sec_history as sh
 from app.universe.database import research_database_url
@@ -130,6 +131,8 @@ def main() -> int:
                 f"CIK {', '.join(ciks) or 'NONE'}; evidence {', '.join(kinds) or 'none'}"
             )
         say(f"Member decisions without an issuer: {missing}; resting on a later document: {later}")
+        for line in uncertainty.report_lines(s.execute(sql_text(uncertainty.HUNDREDTH_SQL))):
+            say(line)
     engine.dispose()
     if args.report:
         args.report.write_text("\n".join(lines) + "\n")

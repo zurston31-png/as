@@ -1,0 +1,38 @@
+renames in Alpaca's stored corporate-action pool (2016-2024): 2536
+  old NOT in pool  / new NOT in pool : 267
+  old NOT in pool  / new in pool     : 170
+  old in pool      / new NOT in pool : 70
+  old in pool      / new in pool     : 2029
+new tickers not in the candidate pool: 337; of them with monthly bars stored: 0; old ticker in the pool: 70
+  examples (date, old -> new, old ticker's pool status): [('2018-07-16', 'AT1', 'AT1P', '-'), ('2019-11-27', 'AFGE', 'AFGE.CL', 'not_selected'), ('2019-11-29', 'AFGE', 'AFGE.CL', 'not_selected'), ('2019-12-10', 'ALL.PRA', 'ALL.PRACL', '-'), ('2019-12-18', 'AXS.PRD', 'AXS.PRDCL', '-'), ('2019-12-19', 'BAC.PRY', 'BAC.PRYCL', '-'), ('2019-12-10', 'BBT.PRF', 'TFC.PRF', '-'), ('2019-12-10', 'BBT.PRG', 'TFC.PRG', '-'), ('2019-12-10', 'BBT.PRH', 'TFC.PRH', '-'), ('2019-12-12', 'CLNY.PRB', 'CLNY.PRBCL', '-'), ('2019-12-12', 'CLNY.PRE', 'CLNY.PRECL', '-'), ('2019-11-29', 'DKT', 'DKT.CL', 'not_selected'), ('2019-12-19', 'ECCA', 'ECCA.CL', 'not_selected'), ('2019-11-19', 'GAB.PRD', 'GAB.PRDCL', '-'), ('2019-11-19', 'GDV.PRD', 'GDV.PRDCL', '-')]
+pool: 18490 candidates; selection {'screen': 840, 'not_selected': 17492, 'completeness': 158}
+
+new tickers missing from the pool, excluding preferred / called / warrant / right / unit patterns: 25
+  2018-07-16 AT1 -> AT1P: old ticker in pool False; old ticker's largest monthly high x volume in the prior year: none stored
+  2022-12-19 UHALB -> UHAL.B: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: 547,338,814 (2022-11)
+  2023-09-14 OBSEF -> H58CNT017: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: none stored
+  2023-10-17 640NON018 -> 640CVR015: old ticker in pool False; old ticker's largest monthly high x volume in the prior year: none stored
+  2023-12-21 HCDIP -> HCDIPQ: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: 5,033,566 (2023-01)
+  2024-01-03 VYNT -> 929ESC010: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: 38,231,992 (2023-01)
+  2024-02-27 CORRL -> CORRLQ: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: none stored
+  2024-03-28 BLCM -> 079ESC026: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: 154,319,886 (2023-05)
+  2024-04-04 MCAF -> G2071T109: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: 28,587,162 (2023-11)
+  2024-05-13 AMRSQ -> 032ESC014: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: none stored
+  2024-05-28 GMDAQ -> M47CVR028: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: none stored
+  2024-05-29 GMDAQ -> M47CVR028: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: none stored
+  2024-06-05 FUSN -> 361CVR012: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: 1,761,053,342 (2024-03)
+  2024-06-18 BCEL -> 049ESC015: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: 218,087,570 (2024-01)
+  2024-06-27 NSTGQ -> 630ESC010: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: none stored
+  2024-07-22 CUROQ -> 231CVR010: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: none stored
+  2024-08-06 92859L102 -> 92859L201: old ticker in pool False; old ticker's largest monthly high x volume in the prior year: none stored
+  2024-08-07 MCACW -> 207944117: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: 39,768 (2023-10)
+  2024-08-08 MCACW -> 207944117: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: 39,768 (2023-10)
+  2024-08-12 007975113 -> 22112H119: old ticker in pool False; old ticker's largest monthly high x volume in the prior year: none stored
+  2024-08-13 007975113 -> 22112H119: old ticker in pool False; old ticker's largest monthly high x volume in the prior year: none stored
+  2024-09-13 GERM -> 032ESC022: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: 1,189,865 (2023-12)
+  2024-09-23 482CVR024 -> 482CNT011: old ticker in pool False; old ticker's largest monthly high x volume in the prior year: none stored
+  2024-11-08 SIVPQ -> 78500B403: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: none stored
+  2024-12-04 TCON -> 892ESC0A3: old ticker in pool True; old ticker's largest monthly high x volume in the prior year: 156,432,578 (2024-04)
+
+all 337 rename targets missing from the pool, by symbol form (stricter patterns): {'OTHER': 4, 'preferred (.PR)': 83, 'right / unit': 41, 'warrant (.WS)': 160, 'called (.CL / PRxCL)': 10, 'CUSIP-style identifier': 18}
+OTHER: [('AT1', 'AT1P'), ('CORRL', 'CORRLQ'), ('HCDIP', 'HCDIPQ'), ('UHALB', 'UHAL.B')]
