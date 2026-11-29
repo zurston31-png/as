@@ -9,6 +9,42 @@ Some quote the vendor's pages; others are third-party comparison sites, marked a
 **Prices conflict across sources and must be confirmed in writing with each vendor before any
 purchase.**
 
+## Corrections after your documentation check (Phase 1m review)
+
+You checked the vendors' own documentation, which this session could not open. Where it differs
+from the table below, **your check prevails**:
+
+1. **Massive: identifiers were overstated.**
+   - Its documentation warns that **no permanent identifier survives every change**. FIGIs and CIK
+     help, but are not a permanent security id.
+   - Its **ticker-events endpoint is experimental**.
+   - **Older records can lack a security type.**
+   - Its documentation does explain how to rebuild historical ticker lists with dated reference
+     queries.
+2. **Massive Business is listed at $2,499/month** (Stocks Business). That replaces the
+   $1,600-2,500 range, subject to confirming the right licence. Individual plans are not a
+   commercial licence.
+3. **Sharadar's published coverage is closer to our requirements than the table credited.**
+   - Active and delisted securities.
+   - **Secondary common-stock classes** and preferred securities.
+   - Corporate actions and **ticker changes**.
+   - Daily prices **since 1997**.
+   - A permanent ticker id (`permaticker`).
+   - Its commercial licence and exact historical coverage still need written confirmation.
+4. **CRSP** advertises more than 32,000 active and inactive US securities, permanent ids,
+   corporate actions and delisting information. Its commercial price and licence need a direct
+   quote.
+5. **EODHD's** own documentation says delisted data availability **depends on the delisting
+   date**, so its coverage would have to be tested carefully.
+
+**Revised order:**
+1. **Evaluate Sharadar first.**
+2. **Get a CRSP quote second.**
+3. **Keep Massive as the fallback.**
+4. EODHD only as a low-cost candidate to test.
+
+**No purchase yet.** The evaluation plan is `provider_evaluation_plan.md`.
+
 ## What the source must do
 
 A survivorship-aware historical top-100 needs, for every decision date from 2019-10 to 2024-11:

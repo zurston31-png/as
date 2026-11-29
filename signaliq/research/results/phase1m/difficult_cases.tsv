@@ -1,0 +1,631 @@
+case	symbols	our_security_id	dates	verify	our_record	pass_if
+A001	GOOG / GOOGL	239 / 240	2019-10..2024-11	two separate permanent ids, each typed common, with listing dates	ours: daily data only where an id is shown; dotted classes never in our pool	both classes present as separate securities of one issuer, typed, with dated listings
+A002	FOX / FOXA	- / 942	2019-10..2024-11	two separate permanent ids, each typed common, with listing dates	ours: daily data only where an id is shown; dotted classes never in our pool	both classes present as separate securities of one issuer, typed, with dated listings
+A003	NWS / NWSA	- / -	2019-10..2024-11	two separate permanent ids, each typed common, with listing dates	ours: daily data only where an id is shown; dotted classes never in our pool	both classes present as separate securities of one issuer, typed, with dated listings
+A004	LEN / LEN.B	318 / -	2019-10..2024-11	two separate permanent ids, each typed common, with listing dates	ours: daily data only where an id is shown; dotted classes never in our pool	both classes present as separate securities of one issuer, typed, with dated listings
+A005	UHAL / UHAL.B	- / -	2019-10..2024-11	two separate permanent ids, each typed common, with listing dates	ours: daily data only where an id is shown; dotted classes never in our pool	both classes present as separate securities of one issuer, typed, with dated listings
+A006	BRK.A / BRK.B	- / -	2019-10..2024-11	two separate permanent ids, each typed common, with listing dates	ours: daily data only where an id is shown; dotted classes never in our pool	both classes present as separate securities of one issuer, typed, with dated listings
+A007	BF.A / BF.B	- / -	2019-10..2024-11	two separate permanent ids, each typed common, with listing dates	ours: daily data only where an id is shown; dotted classes never in our pool	both classes present as separate securities of one issuer, typed, with dated listings
+A008	AGM.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A009	AKO.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A010	AKO.B	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A011	ATH.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A012	BF.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A013	BF.B	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A014	BH.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A015	BIO.B	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A016	BNRE.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A017	BRK.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A018	BRK.B	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A019	BWL.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A020	CBS.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A021	CIG.C	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A022	CRD.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A023	CRD.B	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A024	FCE.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A025	FCE.B	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A026	GEF.B	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A027	GTN.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A028	HEI.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A029	HVT.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A030	JW.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A031	JW.B	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A032	LEN.B	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A033	MKC.V	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A034	MOG.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A035	MOG.B	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A036	OAK.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A037	OAK.B	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A038	OIBR.C	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A039	PBR.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A040	RDS.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A041	RDS.B	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A042	TAP.A	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A043	UHAL.B	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+A044	WSO.B	-	2016..2024	present? type? listing and delisting dates?	rejected by the pool's format rule; no stored bars	present with type and dates, or a documented reason it is absent
+B001	ABC -> COR	7	last 2023-08-29, first 2023-08-30	same permanent id across the change, with the change date	one security in our data; change between 2023-08-29 and 2023-08-30	same id, change dated within the sessions shown
+B002	AI -> AAIC	22	last 2020-10-23, first 2020-10-26	same permanent id across the change, with the change date	one security in our data; change between 2020-10-23 and 2020-10-26	same id, change dated within the sessions shown
+B003	ANTM -> ELV	42	last 2022-06-27, first 2022-06-28	same permanent id across the change, with the change date	one security in our data; change between 2022-06-27 and 2022-06-28	same id, change dated within the sessions shown
+B004	BBT -> TFC	65	last 2019-12-06, first 2019-12-09	same permanent id across the change, with the change date	one security in our data; change between 2019-12-06 and 2019-12-09	same id, change dated within the sessions shown
+B005	BLL -> BALL	76	last 2022-05-09, first 2022-05-10	same permanent id across the change, with the change date	one security in our data; change between 2022-05-09 and 2022-05-10	same id, change dated within the sessions shown
+B006	COG -> CTRA	119	last 2021-10-01, first 2021-10-04	same permanent id across the change, with the change date	one security in our data; change between 2021-10-01 and 2021-10-04	same id, change dated within the sessions shown
+B007	CREE -> WOLF	127	last 2021-10-01, first 2021-10-04	same permanent id across the change, with the change date	one security in our data; change between 2021-10-01 and 2021-10-04	same id, change dated within the sessions shown
+B008	CTL -> LUMN	136	last 2020-09-17, first 2020-09-18	same permanent id across the change, with the change date	one security in our data; change between 2020-09-17 and 2020-09-18	same id, change dated within the sessions shown
+B009	ECA -> OVV	174	last 2020-01-24, first 2020-01-27	same permanent id across the change, with the change date	one security in our data; change between 2020-01-24 and 2020-01-27	same id, change dated within the sessions shown
+B010	ERI -> CZR	189	last 2020-07-20, first 2020-07-21	same permanent id across the change, with the change date	one security in our data; change between 2020-07-20 and 2020-07-21	same id, change dated within the sessions shown
+B011	FB -> META	207	last 2022-06-08, first 2022-06-09	same permanent id across the change, with the change date	one security in our data; change between 2022-06-08 and 2022-06-09	same id, change dated within the sessions shown
+B012	FEYE -> MNDT	213	last 2021-10-04, first 2021-10-05	same permanent id across the change, with the change date	one security in our data; change between 2021-10-04 and 2021-10-05	same id, change dated within the sessions shown
+B013	FI -> XPRO	214	last 2021-10-01, first 2021-10-04	same permanent id across the change, with the change date	one security in our data; change between 2021-10-01 and 2021-10-04	same id, change dated within the sessions shown
+B014	FISV -> FI	217	last 2023-06-06, first 2023-06-07	same permanent id across the change, with the change date	one security in our data; change between 2023-06-06 and 2023-06-07	same id, change dated within the sessions shown
+B015	FLT -> CPAY	221	last 2024-03-22, first 2024-03-25	same permanent id across the change, with the change date	one security in our data; change between 2024-03-22 and 2024-03-25	same id, change dated within the sessions shown
+B016	GPS -> GAP	242	last 2024-08-21, first 2024-08-22	same permanent id across the change, with the change date	one security in our data; change between 2024-08-21 and 2024-08-22	same id, change dated within the sessions shown
+B017	HTA -> HR	261	last 2022-07-20, first 2022-07-21	same permanent id across the change, with the change date	one security in our data; change between 2022-07-20 and 2022-07-21	same id, change dated within the sessions shown
+B018	IR -> TT	285	last 2020-02-28, first 2020-03-02	same permanent id across the change, with the change date	one security in our data; change between 2020-02-28 and 2020-03-02	same id, change dated within the sessions shown
+B019	LB -> BBWI	316	last 2021-08-02, first 2021-08-03	same permanent id across the change, with the change date	one security in our data; change between 2021-08-02 and 2021-08-03	same id, change dated within the sessions shown
+B020	NAKD -> CENN	372	last 2022-01-13, first 2022-01-14	same permanent id across the change, with the change date	one security in our data; change between 2022-01-13 and 2022-01-14	same id, change dated within the sessions shown
+B021	NETE -> MULN	376	last 2021-11-04, first 2021-11-05	same permanent id across the change, with the change date	one security in our data; change between 2021-11-04 and 2021-11-05	same id, change dated within the sessions shown
+B022	NTN -> BTX	389	last 2021-03-25, first 2021-03-26	same permanent id across the change, with the change date	one security in our data; change between 2021-03-25 and 2021-03-26	same id, change dated within the sessions shown
+B023	BTX -> ERNA	389	last 2022-10-14, first 2022-10-17	same permanent id across the change, with the change date	one security in our data; change between 2022-10-14 and 2022-10-17	same id, change dated within the sessions shown
+B024	OSTK -> BYON	410	last 2023-11-03, first 2023-11-06	same permanent id across the change, with the change date	one security in our data; change between 2023-11-03 and 2023-11-06	same id, change dated within the sessions shown
+B025	SERV -> TMX	481	last 2020-10-02, first 2020-10-05	same permanent id across the change, with the change date	one security in our data; change between 2020-10-02 and 2020-10-05	same id, change dated within the sessions shown
+B026	SGOC -> TROO	483	last 2021-11-15, first 2021-11-16	same permanent id across the change, with the change date	one security in our data; change between 2021-11-15 and 2021-11-16	same id, change dated within the sessions shown
+B027	TRCH -> MMAT	546	last 2021-06-25, first 2021-06-28	same permanent id across the change, with the change date	one security in our data; change between 2021-06-25 and 2021-06-28	same id, change dated within the sessions shown
+B028	UTX -> RTX	574	last 2020-04-02, first 2020-04-03	same permanent id across the change, with the change date	one security in our data; change between 2020-04-02 and 2020-04-03	same id, change dated within the sessions shown
+B029	WRK -> SW	603	last 2024-07-05, first 2024-07-08	same permanent id across the change, with the change date	one security in our data; change between 2024-07-05 and 2024-07-08	same id, change dated within the sessions shown
+B030	YNDX -> NBIS	616	last 2022-02-25, first 2024-10-21	same permanent id across the change, with the change date	one security in our data; change between 2022-02-25 and 2024-10-21	same id, change dated within the sessions shown
+B031	WLTW -> WTW	626	last 2022-01-07, first 2022-01-10	same permanent id across the change, with the change date	one security in our data; change between 2022-01-07 and 2022-01-10	same id, change dated within the sessions shown
+B032	GNUS -> TOON	649	last 2023-06-23, first 2023-06-26	same permanent id across the change, with the change date	one security in our data; change between 2023-06-23 and 2023-06-26	same id, change dated within the sessions shown
+B033	LLIT -> NEGG	650	last 2021-05-19, first 2021-05-20	same permanent id across the change, with the change date	one security in our data; change between 2021-05-19 and 2021-05-20	same id, change dated within the sessions shown
+B034	AAXN -> AXON	661	last 2021-01-25, first 2021-01-26	same permanent id across the change, with the change date	one security in our data; change between 2021-01-25 and 2021-01-26	same id, change dated within the sessions shown
+B035	XRF -> SOS	665	last 2020-07-17, first 2020-07-20	same permanent id across the change, with the change date	one security in our data; change between 2020-07-17 and 2020-07-20	same id, change dated within the sessions shown
+B036	GDI -> IR	668	last 2020-02-28, first 2020-03-02	same permanent id across the change, with the change date	one security in our data; change between 2020-02-28 and 2020-03-02	same id, change dated within the sessions shown
+B037	DNJR -> BTBT	702	last 2020-08-06, first 2020-08-07	same permanent id across the change, with the change date	one security in our data; change between 2020-08-06 and 2020-08-07	same id, change dated within the sessions shown
+B038	CDAY -> DAY	708	last 2024-01-31, first 2024-02-01	same permanent id across the change, with the change date	one security in our data; change between 2024-01-31 and 2024-02-01	same id, change dated within the sessions shown
+B039	VTIQ -> NKLA	714	last 2020-06-03, first 2020-06-04	same permanent id across the change, with the change date	one security in our data; change between 2020-06-03 and 2020-06-04	same id, change dated within the sessions shown
+B040	GSAH -> VRT	721	last 2020-02-07, first 2020-02-10	same permanent id across the change, with the change date	one security in our data; change between 2020-02-07 and 2020-02-10	same id, change dated within the sessions shown
+B041	EDNT -> BBIG	724	last 2020-11-11, first 2020-11-12	same permanent id across the change, with the change date	one security in our data; change between 2020-11-11 and 2020-11-12	same id, change dated within the sessions shown
+B042	SPAQ -> FSR	729	last 2020-10-29, first 2020-10-30	same permanent id across the change, with the change date	one security in our data; change between 2020-10-29 and 2020-10-30	same id, change dated within the sessions shown
+B043	GRAF -> VLDR	734	last 2020-09-29, first 2020-09-30	same permanent id across the change, with the change date	one security in our data; change between 2020-09-29 and 2020-09-30	same id, change dated within the sessions shown
+B044	CTRA -> AMR	737	last 2021-02-03, first 2021-02-04	same permanent id across the change, with the change date	one security in our data; change between 2021-02-03 and 2021-02-04	same id, change dated within the sessions shown
+B045	ACSG -> EMCR	738	last 2021-08-17, first 2021-08-18	same permanent id across the change, with the change date	one security in our data; change between 2021-08-17 and 2021-08-18	same id, change dated within the sessions shown
+B046	GMHI -> LAZR	746	last 2020-12-02, first 2020-12-03	same permanent id across the change, with the change date	one security in our data; change between 2020-12-02 and 2020-12-03	same id, change dated within the sessions shown
+B047	SHLL -> HYLN	753	last 2020-10-01, first 2020-10-02	same permanent id across the change, with the change date	one security in our data; change between 2020-10-01 and 2020-10-02	same id, change dated within the sessions shown
+B048	GSX -> GOTU	762	last 2021-05-05, first 2021-05-06	same permanent id across the change, with the change date	one security in our data; change between 2021-05-05 and 2021-05-06	same id, change dated within the sessions shown
+B049	MWK -> ATER	764	last 2021-04-29, first 2021-04-30	same permanent id across the change, with the change date	one security in our data; change between 2021-04-29 and 2021-04-30	same id, change dated within the sessions shown
+B050	HKIB -> AMTD	775	last 2022-01-28, first 2022-01-31	same permanent id across the change, with the change date	one security in our data; change between 2022-01-28 and 2022-01-31	same id, change dated within the sessions shown
+B051	OAC -> HIMS	780	last 2021-01-20, first 2021-01-21	same permanent id across the change, with the change date	one security in our data; change between 2021-01-20 and 2021-01-21	same id, change dated within the sessions shown
+B052	NPA -> ASTS	791	last 2021-04-06, first 2021-04-07	same permanent id across the change, with the change date	one security in our data; change between 2021-04-06 and 2021-04-07	same id, change dated within the sessions shown
+B053	NLOK -> GEN	792	last 2022-11-07, first 2022-11-08	same permanent id across the change, with the change date	one security in our data; change between 2022-11-07 and 2022-11-08	same id, change dated within the sessions shown
+B054	VIAC -> PARA	795	last 2022-02-16, first 2022-02-17	same permanent id across the change, with the change date	one security in our data; change between 2022-02-16 and 2022-02-17	same id, change dated within the sessions shown
+B055	DFNS -> IRNT	802	last 2021-08-26, first 2021-08-27	same permanent id across the change, with the change date	one security in our data; change between 2021-08-26 and 2021-08-27	same id, change dated within the sessions shown
+B056	FEAC -> SKLZ	807	last 2020-12-16, first 2020-12-17	same permanent id across the change, with the change date	one security in our data; change between 2020-12-16 and 2020-12-17	same id, change dated within the sessions shown
+B057	IPOC -> CLOV	809	last 2021-01-07, first 2021-01-08	same permanent id across the change, with the change date	one security in our data; change between 2021-01-07 and 2021-01-08	same id, change dated within the sessions shown
+B058	IPOB -> OPEN	810	last 2020-12-18, first 2020-12-21	same permanent id across the change, with the change date	one security in our data; change between 2020-12-18 and 2020-12-21	same id, change dated within the sessions shown
+B059	PROG -> BIOR	811	last 2022-05-06, first 2022-05-09	same permanent id across the change, with the change date	one security in our data; change between 2022-05-06 and 2022-05-09	same id, change dated within the sessions shown
+B060	KCAC -> QS	817	last 2020-11-25, first 2020-11-27	same permanent id across the change, with the change date	one security in our data; change between 2020-11-25 and 2020-11-27	same id, change dated within the sessions shown
+B061	GSAH -> MIR	818	last 2021-10-20, first 2021-10-21	same permanent id across the change, with the change date	one security in our data; change between 2021-10-20 and 2021-10-21	same id, change dated within the sessions shown
+B062	CCIV -> LCID	822	last 2021-07-23, first 2021-07-26	same permanent id across the change, with the change date	one security in our data; change between 2021-07-23 and 2021-07-26	same id, change dated within the sessions shown
+B063	BFT -> PSFE	827	last 2021-03-30, first 2021-03-31	same permanent id across the change, with the change date	one security in our data; change between 2021-03-30 and 2021-03-31	same id, change dated within the sessions shown
+B064	VIH -> BKKT	828	last 2021-10-15, first 2021-10-18	same permanent id across the change, with the change date	one security in our data; change between 2021-10-15 and 2021-10-18	same id, change dated within the sessions shown
+B065	OAS -> CHRD	829	last 2022-07-01, first 2022-07-05	same permanent id across the change, with the change date	one security in our data; change between 2022-07-01 and 2022-07-05	same id, change dated within the sessions shown
+B066	VACQ -> RKLB	830	last 2021-08-24, first 2021-08-25	same permanent id across the change, with the change date	one security in our data; change between 2021-08-24 and 2021-08-25	same id, change dated within the sessions shown
+B067	IPOE -> SOFI	831	last 2021-05-28, first 2021-06-01	same permanent id across the change, with the change date	one security in our data; change between 2021-05-28 and 2021-06-01	same id, change dated within the sessions shown
+B068	WISH -> LOGC	836	last 2024-05-10, first 2024-05-13	same permanent id across the change, with the change date	one security in our data; change between 2024-05-10 and 2024-05-13	same id, change dated within the sessions shown
+B069	DMYI -> IONQ	837	last 2021-09-30, first 2021-10-01	same permanent id across the change, with the change date	one security in our data; change between 2021-09-30 and 2021-10-01	same id, change dated within the sessions shown
+B070	CHK -> EXE	840	last 2024-10-01, first 2024-10-02	same permanent id across the change, with the change date	one security in our data; change between 2024-10-01 and 2024-10-02	same id, change dated within the sessions shown
+B071	SPAQ -> ALLG	848	last 2022-03-16, first 2022-03-17	same permanent id across the change, with the change date	one security in our data; change between 2022-03-16 and 2022-03-17	same id, change dated within the sessions shown
+B072	KCAC -> WBX	851	last 2021-10-01, first 2021-10-04	same permanent id across the change, with the change date	one security in our data; change between 2021-10-01 and 2021-10-04	same id, change dated within the sessions shown
+B073	ESGB -> CPLB	854	last 2024-12-03, first 2024-12-04	same permanent id across the change, with the change date	one security in our data; change between 2024-12-03 and 2024-12-04	same id, change dated within the sessions shown
+B074	META -> METV	856	last 2022-01-28, first 2022-01-31	same permanent id across the change, with the change date	one security in our data; change between 2022-01-28 and 2022-01-31	same id, change dated within the sessions shown
+B075	ALCC -> OKLO	859	last 2024-05-09, first 2024-05-10	same permanent id across the change, with the change date	one security in our data; change between 2024-05-09 and 2024-05-10	same id, change dated within the sessions shown
+B076	DWAC -> DJT	863	last 2024-03-25, first 2024-03-26	same permanent id across the change, with the change date	one security in our data; change between 2024-03-25 and 2024-03-26	same id, change dated within the sessions shown
+B077	CEGVV -> CEG	867	last 2022-02-01, first 2022-02-02	same permanent id across the change, with the change date	one security in our data; change between 2022-02-01 and 2022-02-02	same id, change dated within the sessions shown
+B078	WBDWV -> WBD	869	last 2022-04-08, first 2022-04-11	same permanent id across the change, with the change date	one security in our data; change between 2022-04-08 and 2022-04-11	same id, change dated within the sessions shown
+B079	NUBI -> STI	871	last 2024-02-02, first 2024-02-05	same permanent id across the change, with the change date	one security in our data; change between 2024-02-02 and 2024-02-05	same id, change dated within the sessions shown
+B080	GEHCV -> GEHC	876	last 2023-01-03, first 2023-01-04	same permanent id across the change, with the change date	one security in our data; change between 2023-01-03 and 2023-01-04	same id, change dated within the sessions shown
+B081	SOF -> SOFR	883	last 2024-09-25, first 2024-09-26	same permanent id across the change, with the change date	one security in our data; change between 2024-09-25 and 2024-09-26	same id, change dated within the sessions shown
+B082	ETH -> ETD	937	last 2021-08-13, first 2021-08-16	same permanent id across the change, with the change date	one security in our data; change between 2021-08-13 and 2021-08-16	same id, change dated within the sessions shown
+B083	HCP -> PEAK	947	last 2019-11-04, first 2019-11-05	same permanent id across the change, with the change date	one security in our data; change between 2019-11-04 and 2019-11-05	same id, change dated within the sessions shown
+B084	PEAK -> DOC	947	last 2024-03-01, first 2024-03-04	same permanent id across the change, with the change date	one security in our data; change between 2024-03-01 and 2024-03-04	same id, change dated within the sessions shown
+B085	IIVI -> COHR	953	last 2022-09-07, first 2022-09-08	same permanent id across the change, with the change date	one security in our data; change between 2022-09-07 and 2022-09-08	same id, change dated within the sessions shown
+B086	NYCB -> FLG	972	last 2024-10-25, first 2024-10-28	same permanent id across the change, with the change date	one security in our data; change between 2024-10-25 and 2024-10-28	same id, change dated within the sessions shown
+B087	RUBI -> MGNI	981	last 2020-06-30, first 2020-07-01	same permanent id across the change, with the change date	one security in our data; change between 2020-06-30 and 2020-07-01	same id, change dated within the sessions shown
+B088	INPX -> XTIA	1011	last 2024-03-12, first 2024-03-13	same permanent id across the change, with the change date	one security in our data; change between 2024-03-12 and 2024-03-13	same id, change dated within the sessions shown
+B089	TKAT -> MI	1012	last 2023-09-15, first 2023-09-18	same permanent id across the change, with the change date	one security in our data; change between 2023-09-15 and 2023-09-18	same id, change dated within the sessions shown
+B090	ALTM -> KNTK	1021	last 2022-02-22, first 2022-02-23	same permanent id across the change, with the change date	one security in our data; change between 2022-02-22 and 2022-02-23	same id, change dated within the sessions shown
+B091	DPHC -> RIDE	1023	last 2020-10-23, first 2020-10-26	same permanent id across the change, with the change date	one security in our data; change between 2020-10-23 and 2020-10-26	same id, change dated within the sessions shown
+B092	PIC -> XL	1030	last 2020-12-21, first 2020-12-22	same permanent id across the change, with the change date	one security in our data; change between 2020-12-21 and 2020-12-22	same id, change dated within the sessions shown
+B093	XL -> SPRU	1030	last 2022-11-11, first 2022-11-14	same permanent id across the change, with the change date	one security in our data; change between 2022-11-11 and 2022-11-14	same id, change dated within the sessions shown
+B094	SBE -> CHPT	1031	last 2021-02-26, first 2021-03-01	same permanent id across the change, with the change date	one security in our data; change between 2021-02-26 and 2021-03-01	same id, change dated within the sessions shown
+B095	FVAC -> MP	1038	last 2020-11-17, first 2020-11-18	same permanent id across the change, with the change date	one security in our data; change between 2020-11-17 and 2020-11-18	same id, change dated within the sessions shown
+B096	IIVIP -> IIVI	1040	last 2023-02-22, first 2023-02-23	same permanent id across the change, with the change date	one security in our data; change between 2023-02-22 and 2023-02-23	same id, change dated within the sessions shown
+B097	VTRSV -> VTRS	1041	last 2020-11-16, first 2020-11-17	same permanent id across the change, with the change date	one security in our data; change between 2020-11-16 and 2020-11-17	same id, change dated within the sessions shown
+B098	BTB -> BETS	1046	last 2023-09-07, first 2023-09-08	same permanent id across the change, with the change date	one security in our data; change between 2023-09-07 and 2023-09-08	same id, change dated within the sessions shown
+B099	ADGI -> IVVD	1050	last 2022-09-12, first 2022-09-13	same permanent id across the change, with the change date	one security in our data; change between 2022-09-12 and 2022-09-13	same id, change dated within the sessions shown
+B100	GPCO -> HOLO	1051	last 2022-09-16, first 2022-09-19	same permanent id across the change, with the change date	one security in our data; change between 2022-09-16 and 2022-09-19	same id, change dated within the sessions shown
+B101	BSAQ -> VFS	1052	last 2023-08-14, first 2023-08-15	same permanent id across the change, with the change date	one security in our data; change between 2023-08-14 and 2023-08-15	same id, change dated within the sessions shown
+B102	JMAC -> APLM	1058	last 2023-03-29, first 2023-03-30	same permanent id across the change, with the change date	one security in our data; change between 2023-03-29 and 2023-03-30	same id, change dated within the sessions shown
+C001	ABC / COR	7	2016-01-04..2021-12-27	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C002	AI / AAIC	22	2020-12-09..2023-12-13	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C003	COG / CTRA	119	2018-11-09..2021-02-03	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C004	ERI / CZR	189	2016-01-04..2020-07-20	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C005	FB / META	207	2021-06-30..2022-01-28	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C006	FI / XPRO	214	2023-06-07..2024-12-31	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C007	FISV / FI	217	2016-01-04..2021-10-01	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C008	HTA / HR	261	2016-01-04..2022-07-20	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C009	IR / TT	285	2020-03-02..2024-12-31	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C010	LB / BBWI	316	2024-06-28..2024-12-31	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C011	NTN / BTX	389	2016-01-04..2019-08-09	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C012	WLTW / WTW	626	2016-01-05..2019-04-18	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C013	AAXN / AXON	661	2017-04-06..2019-02-13	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C014	GDI / IR	668	2017-05-12..2020-02-28	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C015	VTIQ / NKLA	714	2021-03-03..2022-12-09	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C016	GSAH / VRT	721	2020-08-20..2021-10-20	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C017	SPAQ / FSR	729	2021-04-01..2024-03-22	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C018	CTRA / AMR	737	2018-11-09..2024-12-31	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C019	HKIB / AMTD	775	2019-08-05..2020-10-05	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C020	NLOK / GEN	792	2019-11-05..2021-03-25	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C021	FEAC / SKLZ	807	2024-11-21..2024-12-31	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C022	KCAC / QS	817	2021-04-19..2021-10-01	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C023	WISH / LOGC	836	2020-12-16..2022-11-15	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C024	SPAQ / ALLG	848	2023-01-30..2024-08-21	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C025	META / METV	856	2022-06-09..2024-12-31	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C026	ETH / ETD	937	2024-07-23..2024-12-31	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C027	HCP / PEAK	947	2021-12-09..2024-03-01	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C028	PEAK / DOC	947	2019-11-05..2024-02-29	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C029	IIVI / COHR	953	2016-01-04..2023-06-30	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C030	ALTM / KNTK	1021	2024-01-04..2024-12-31	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C031	IIVIP / IIVI	1040	2020-08-07..2022-09-07	the other ticker's bars on these dates belong to a different security	our security used one of them; the other belonged to someone else then	the vendor attributes each ticker-date to the right security
+C032	CTRA	-	2016..2024	two different securities under one ticker, at different dates	Contura (renamed AMR 2021), then Coterra	two ids, each with its own dated ticker period
+C033	FI	-	2016..2024	two different securities under one ticker, at different dates	Frank's International (renamed XPRO 2021), then Fiserv (2023)	two ids, each with its own dated ticker period
+C034	META	-	2016..2024	two different securities under one ticker, at different dates	a fund until 2022, then Facebook	two ids, each with its own dated ticker period
+C035	DOC	-	2016..2024	two different securities under one ticker, at different dates	Physicians Realty, then Healthpeak (2024)	two ids, each with its own dated ticker period
+C036	COHR	-	2016..2024	two different securities under one ticker, at different dates	Coherent, then II-VI renamed Coherent (2022)	two ids, each with its own dated ticker period
+D001	ABMD	8	last trade 2022-12-21	present after its delisting, with delisting date and reason	ours: unexplained, acquired	present, delisting date within 3 sessions of ours, reason consistent
+D002	ACC	10	last trade 2022-08-09	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D003	AGN	19	last trade 2020-05-08	present after its delisting, with delisting date and reason	ours: stock_and_cash_merger, acquired_stock_and_cash	present, delisting date within 3 sessions of ours, reason consistent
+D004	AAIC	22	last trade 2023-12-13	present after its delisting, with delisting date and reason	ours: stock_and_cash_merger, acquired_stock_and_cash	present, delisting date within 3 sessions of ours, reason consistent
+D005	ALXN	29	last trade 2021-07-20	present after its delisting, with delisting date and reason	ours: stock_and_cash_merger, acquired_stock_and_cash	present, delisting date within 3 sessions of ours, reason consistent
+D006	AMTD	37	last trade 2020-10-05	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D007	ATVI	53	last trade 2023-10-12	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D008	AXON	55	last trade 2019-02-13	present after its delisting, with delisting date and reason	ours: unexplained, resumed_or_fragment	present, delisting date within 3 sessions of ours, reason consistent
+D009	BBBY	64	last trade 2023-05-02	present after its delisting, with delisting date and reason	ours: unexplained, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D010	BTX	82	last trade 2019-08-09	present after its delisting, with delisting date and reason	ours: unexplained, resumed_or_fragment	present, delisting date within 3 sessions of ours, reason consistent
+D011	CBS	90	last trade 2019-12-04	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D012	CCXI	93	last trade 2022-10-19	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D013	CELG	96	last trade 2019-11-20	present after its delisting, with delisting date and reason	ours: unexplained, acquired_stock_and_cash	present, delisting date within 3 sessions of ours, reason consistent
+D014	CERN	97	last trade 2022-06-07	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D015	CHK	101	last trade 2020-06-26	present after its delisting, with delisting date and reason	ours: unexplained, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D016	CLR	108	last trade 2022-11-22	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D017	CONE	120	last trade 2022-03-24	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D018	COR	122	last trade 2021-12-27	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D019	CTLT	137	last trade 2024-12-17	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D020	CTXS	139	last trade 2022-09-29	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D021	CY	142	last trade 2020-04-15	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D022	CZR	144	last trade 2020-07-20	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_stock_and_cash	present, delisting date within 3 sessions of ours, reason consistent
+D023	DD	147	last trade 2017-08-31	present after its delisting, with delisting date and reason	ours: unexplained, acquired	present, delisting date within 3 sessions of ours, reason consistent
+D024	DISCA	158	last trade 2022-04-08	present after its delisting, with delisting date and reason	ours: unexplained, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D025	DISCK	159	last trade 2022-04-08	present after its delisting, with delisting date and reason	ours: unexplained, acquired	present, delisting date within 3 sessions of ours, reason consistent
+D026	DNKN	163	last trade 2020-12-14	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D027	DOW	164	last trade 2017-08-31	present after its delisting, with delisting date and reason	ours: unexplained, acquired	present, delisting date within 3 sessions of ours, reason consistent
+D028	DRE	166	last trade 2022-09-30	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D029	EMCR	181	last trade 2017-07-21	present after its delisting, with delisting date and reason	ours: unexplained, resumed_or_fragment	present, delisting date within 3 sessions of ours, reason consistent
+D030	ETFC	192	last trade 2020-10-01	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D031	EYES	203	last trade 2022-08-30	present after its delisting, with delisting date and reason	ours: unexplained, acquired	present, delisting date within 3 sessions of ours, reason consistent
+D032	MNDT	213	last trade 2022-09-09	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D033	FRC	222	last trade 2023-04-28	present after its delisting, with delisting date and reason	ours: unexplained, failure	present, delisting date within 3 sessions of ours, reason consistent
+D034	GBT	225	last trade 2022-10-04	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D035	GEN	229	last trade 2021-03-25	present after its delisting, with delisting date and reason	ours: unexplained, resumed_or_fragment	present, delisting date within 3 sessions of ours, reason consistent
+D036	GOLD	238	last trade 2018-12-28	present after its delisting, with delisting date and reason	ours: unexplained, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D037	GRUB	243	last trade 2022-03-11	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D038	GWPH	246	last trade 2021-05-04	present after its delisting, with delisting date and reason	ours: stock_and_cash_merger, acquired_stock_and_cash	present, delisting date within 3 sessions of ours, reason consistent
+D039	HDS	252	last trade 2020-12-23	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D040	HR	258	last trade 2022-07-20	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D041	HRC	259	last trade 2021-12-10	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D042	HTZ	262	last trade 2020-10-29	present after its delisting, with delisting date and reason	ours: unexplained, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D043	HZNP	266	last trade 2023-10-05	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D044	IMMU	278	last trade 2020-10-22	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D045	KSU	313	last trade 2021-12-13	present after its delisting, with delisting date and reason	ours: stock_and_cash_merger, acquired_stock_and_cash	present, delisting date within 3 sessions of ours, reason consistent
+D046	MNTA	349	last trade 2020-09-30	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D047	MRO	358	last trade 2024-11-21	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D048	MSTX	365	last trade 2017-04-27	present after its delisting, with delisting date and reason	ours: unexplained, resumed_or_fragment	present, delisting date within 3 sessions of ours, reason consistent
+D049	MXIM	370	last trade 2021-08-25	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D050	MYOK	371	last trade 2020-11-16	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D051	NIO	378	last trade 2016-04-08	present after its delisting, with delisting date and reason	ours: unexplained, resumed_or_fragment	present, delisting date within 3 sessions of ours, reason consistent
+D052	NLSN	380	last trade 2022-10-11	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D053	NUAN	390	last trade 2022-03-03	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D054	NVTA	399	last trade 2024-02-05	present after its delisting, with delisting date and reason	ours: bankruptcy_otc, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D055	OAS	402	last trade 2020-10-09	present after its delisting, with delisting date and reason	ours: unexplained, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D056	PACW	412	last trade 2023-11-30	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D057	PFPT	423	last trade 2021-08-30	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D058	PXD	441	last trade 2024-05-02	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D059	QTS	450	last trade 2021-08-31	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D060	RTN	462	last trade 2020-04-02	present after its delisting, with delisting date and reason	ours: unexplained, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D061	RXDX	464	last trade 2018-02-07	present after its delisting, with delisting date and reason	ours: unexplained, acquired	present, delisting date within 3 sessions of ours, reason consistent
+D062	S	465	last trade 2020-03-31	present after its delisting, with delisting date and reason	ours: unexplained, acquired	present, delisting date within 3 sessions of ours, reason consistent
+D063	SAVE	468	last trade 2024-11-15	present after its delisting, with delisting date and reason	ours: bankruptcy_otc, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D064	SBNY	470	last trade 2023-03-10	present after its delisting, with delisting date and reason	ours: unexplained, failure	present, delisting date within 3 sessions of ours, reason consistent
+D065	SE	479	last trade 2017-02-24	present after its delisting, with delisting date and reason	ours: unexplained, acquired	present, delisting date within 3 sessions of ours, reason consistent
+D066	TMX	481	last trade 2022-10-11	present after its delisting, with delisting date and reason	ours: stock_and_cash_merger, acquired_stock_and_cash	present, delisting date within 3 sessions of ours, reason consistent
+D067	SGEN	482	last trade 2023-12-13	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D068	SIVB	487	last trade 2023-03-09	present after its delisting, with delisting date and reason	ours: unexplained, failure	present, delisting date within 3 sessions of ours, reason consistent
+D069	SMCI	490	last trade 2018-08-22	present after its delisting, with delisting date and reason	ours: unexplained, resumed_or_fragment	present, delisting date within 3 sessions of ours, reason consistent
+D070	SNOW	492	last trade 2017-07-31	present after its delisting, with delisting date and reason	ours: unexplained, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D071	SPLK	499	last trade 2024-03-15	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D072	SPRT	500	last trade 2021-09-14	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D073	SPWR	501	last trade 2024-08-15	present after its delisting, with delisting date and reason	ours: bankruptcy_otc, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D074	SRNE	509	last trade 2023-02-22	present after its delisting, with delisting date and reason	ours: unexplained, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D075	STI	513	last trade 2019-12-06	present after its delisting, with delisting date and reason	ours: unexplained, acquired	present, delisting date within 3 sessions of ours, reason consistent
+D076	STOR	515	last trade 2023-02-02	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D077	SWN	523	last trade 2024-09-30	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D078	TAL	528	last trade 2016-07-12	present after its delisting, with delisting date and reason	ours: unexplained, acquired	present, delisting date within 3 sessions of ours, reason consistent
+D079	TCO	529	last trade 2020-12-28	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D080	TIF	538	last trade 2021-01-06	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D081	MMAT	546	last trade 2024-08-20	present after its delisting, with delisting date and reason	ours: bankruptcy_otc, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D082	TVIX	556	last trade 2020-07-02	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D083	TWTR	557	last trade 2022-10-27	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D084	UGAZ	564	last trade 2020-07-10	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D085	VAR	578	last trade 2021-04-14	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D086	VMW	584	last trade 2023-11-21	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D087	WCG	593	last trade 2020-01-23	present after its delisting, with delisting date and reason	ours: unexplained, acquired	present, delisting date within 3 sessions of ours, reason consistent
+D088	WMGI	600	last trade 2020-11-10	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D089	WTW	606	last trade 2019-04-18	present after its delisting, with delisting date and reason	ours: unexplained, resumed_or_fragment	present, delisting date within 3 sessions of ours, reason consistent
+D090	XLNX	611	last trade 2022-02-11	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D091	ZEN	622	last trade 2022-11-21	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D092	ZNGA	623	last trade 2022-05-20	present after its delisting, with delisting date and reason	ours: unexplained, acquired	present, delisting date within 3 sessions of ours, reason consistent
+D093	INFO	637	last trade 2022-02-25	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D094	LSI	640	last trade 2023-07-19	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D095	DWAC	641	last trade 2018-04-04	present after its delisting, with delisting date and reason	ours: unexplained, resumed_or_fragment	present, delisting date within 3 sessions of ours, reason consistent
+D096	COUP	645	last trade 2023-02-27	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D097	CEI	654	last trade 2024-08-07	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D098	AYX	659	last trade 2024-03-18	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D099	AABA	672	last trade 2019-10-02	present after its delisting, with delisting date and reason	ours: unexplained, redeemed	present, delisting date within 3 sessions of ours, reason consistent
+D100	BHGE	674	last trade 2019-10-17	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D101	XELA	675	last trade 2024-11-07	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D102	BKI	680	last trade 2023-09-01	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_stock_and_cash	present, delisting date within 3 sessions of ours, reason consistent
+D103	SAIL	688	last trade 2022-08-15	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D104	CLRG	692	last trade 2023-12-12	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D105	AMR	696	last trade 2019-09-23	present after its delisting, with delisting date and reason	ours: unexplained, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D106	AVLR	715	last trade 2022-10-18	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D107	SOLO	722	last trade 2024-03-25	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D108	BBIG	724	last trade 2023-07-27	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D109	PRNB	725	last trade 2020-09-25	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D110	FTCH	728	last trade 2023-12-15	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D111	FSR	729	last trade 2024-03-25	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D112	PLAN	730	last trade 2022-06-21	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D113	LOGC	732	last trade 2022-11-15	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D114	VLDR	734	last trade 2023-02-10	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D115	APHA	736	last trade 2021-04-30	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D116	SWAV	744	last trade 2024-05-30	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D117	LK	759	last trade 2020-06-26	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D118	WORK	768	last trade 2021-07-20	present after its delisting, with delisting date and reason	ours: stock_and_cash_merger, acquired_stock_and_cash	present, delisting date within 3 sessions of ours, reason consistent
+D119	CHNG	769	last trade 2022-09-30	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D120	MORF	770	last trade 2024-08-15	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D121	KRTX	771	last trade 2024-03-15	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D122	LVGO	773	last trade 2020-10-29	present after its delisting, with delisting date and reason	ours: stock_and_cash_merger, acquired_stock_and_cash	present, delisting date within 3 sessions of ours, reason consistent
+D123	PPD	800	last trade 2021-12-07	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D124	IRNT	802	last trade 2023-08-04	present after its delisting, with delisting date and reason	ours: unexplained, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D125	BIOR	811	last trade 2024-12-10	present after its delisting, with delisting date and reason	ours: bankruptcy_otc, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D126	OSH	814	last trade 2023-05-01	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D127	PSAC	820	last trade 2021-07-21	present after its delisting, with delisting date and reason	ours: unexplained, acquired	present, delisting date within 3 sessions of ours, reason consistent
+D128	VTIQ	843	last trade 2022-12-09	present after its delisting, with delisting date and reason	ours: unexplained, redeemed	present, delisting date within 3 sessions of ours, reason consistent
+D129	RXDX	847	last trade 2023-06-15	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D130	ALLG	848	last trade 2024-08-22	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D131	ALF	853	last trade 2022-10-24	present after its delisting, with delisting date and reason	ours: unexplained, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D132	DIDI	855	last trade 2022-06-10	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D133	AEMB	858	last trade 2024-09-26	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D134	IBIT	872	last trade 2023-04-28	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D135	BTU	913	last trade 2016-04-12	present after its delisting, with delisting date and reason	ours: unexplained, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D136	CLVS	921	last trade 2022-12-20	present after its delisting, with delisting date and reason	ours: unexplained, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D137	COHR	923	last trade 2022-06-30	present after its delisting, with delisting date and reason	ours: stock_and_cash_merger, acquired_stock_and_cash	present, delisting date within 3 sessions of ours, reason consistent
+D138	CXO	925	last trade 2021-01-15	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D139	DGAZ	926	last trade 2020-07-10	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D140	DOC	927	last trade 2024-02-29	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D141	IMGN	954	last trade 2024-02-09	present after its delisting, with delisting date and reason	ours: cash_merger, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D142	MYL	969	last trade 2020-11-16	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D143	RSX	980	last trade 2022-12-13	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D144	TLN	994	last trade 2016-12-05	present after its delisting, with delisting date and reason	ours: unexplained, acquired	present, delisting date within 3 sessions of ours, reason consistent
+D145	XL	1005	last trade 2018-09-11	present after its delisting, with delisting date and reason	ours: unexplained, acquired_cash	present, delisting date within 3 sessions of ours, reason consistent
+D146	MYT	1022	last trade 2021-06-15	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D147	RIDE	1023	last trade 2023-07-06	present after its delisting, with delisting date and reason	ours: bankruptcy_otc, bankruptcy	present, delisting date within 3 sessions of ours, reason consistent
+D148	SI	1033	last trade 2023-05-10	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D149	GMBL	1037	last trade 2024-02-20	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D150	IIVI	1040	last trade 2023-06-30	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+D151	SGAM	1042	last trade 2021-10-22	present after its delisting, with delisting date and reason	ours: unexplained, acquired	present, delisting date within 3 sessions of ours, reason consistent
+D152	BETS	1046	last trade 2024-03-06	present after its delisting, with delisting date and reason	ours: unexplained, unknown	present, delisting date within 3 sessions of ours, reason consistent
+D153	RDBX	1055	last trade 2022-08-10	present after its delisting, with delisting date and reason	ours: stock_merger, acquired_stock	present, delisting date within 3 sessions of ours, reason consistent
+E001	YNDX -> NBIS	616	2022-02-25 .. 2024-10-21	one security across the 665-session suspension	documented merge exception	same id; the gap shown as no trading, not as two securities
+F001	AMRN	35	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F002	ASML	52	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F003	AZN	57	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F004	BABA	60	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F005	BHP	69	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F006	BIDU	70	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F007	BP	80	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F008	EDU	177	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F009	GOLD	238	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F010	GSK	245	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F011	GWPH	246	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F012	HDB	251	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F013	INFY	280	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F014	ITUB	288	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F015	JD	293	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F016	JKS	294	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F017	NOK	383	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F018	NTES	388	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F019	NVO	397	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F020	PBR	416	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F021	RIO	456	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F022	SAP	467	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F023	TEVA	536	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F024	TSM	553	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F025	UL	565	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F026	VALE	577	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F027	VIPS	581	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F028	YY	618	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F029	NNDM	629	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F030	TAL	651	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F031	SOS	665	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F032	ARGX	669	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F033	SE	685	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F034	BILI	704	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F035	IQ	706	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F036	PDD	720	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F037	NIO	723	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F038	TME	740	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F039	TIGR	745	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F040	JMIA	750	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F041	LK	759	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F042	GOTU	762	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F043	AMTD	775	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F044	BNTX	786	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F045	FUTU	787	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F046	TCOM	793	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F047	CAN	794	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F048	EH	797	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F049	LI	813	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F050	BEKE	816	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F051	XPEV	819	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F052	DIDI	855	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F053	SHEL	868	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F054	ARM	881	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F055	BTI	912	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F056	BUD	914	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F057	DQ	930	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F058	IBN	952	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F059	NVS	971	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F060	SQM	989	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F061	STM	990	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F062	RLX	1043	-	security type	ours: adr	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F063	AGQ	20	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F064	AMLP	34	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F065	BIL	72	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F066	BOIL	79	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F067	DIA	156	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F068	ERX	190	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F069	EWJ	197	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F070	EWT	198	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F071	GLD	233	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F072	IAU	267	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F073	IBB	268	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F074	IGV	274	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F075	IJH	275	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F076	IJR	276	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F077	ITOT	287	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F078	IVW	290	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F079	JNK	296	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F080	JNUG	298	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F081	LABD	314	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F082	LABU	315	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F083	MDY	341	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F084	NUGT	392	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F085	OIH	405	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F086	PSQ	438	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F087	QID	445	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F088	QLD	446	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F089	QQQ	447	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F090	SCHD	472	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F091	SCHF	473	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F092	SCHP	474	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F093	SCO	476	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F094	SDOW	477	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F095	SDS	478	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F096	SH	484	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F097	SLV	489	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F098	SMH	491	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F099	SOXL	495	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F100	SOXS	496	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F101	SOXX	497	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F102	SPXL	502	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F103	SPXS	503	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F104	SPXU	504	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F105	SPY	505	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F106	SQQQ	507	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F107	SSO	511	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F108	SVXY	520	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F109	TMF	540	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F110	TNA	543	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F111	TQQQ	545	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F112	TZA	560	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F113	UCO	562	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F114	UDOW	563	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F115	UPRO	569	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F116	USO	573	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F117	UVXY	575	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F118	VTWO	587	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F119	VXX	588	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F120	XOP	613	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F121	YINN	615	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F122	USFR	625	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F123	CLRG	692	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F124	FNGU	694	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F125	BBEU	716	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F126	GLDM	717	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F127	EMCR	738	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F128	CPLB	854	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F129	METV	856	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F130	AEMB	858	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F131	NVDL	875	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F132	SPAQ	878	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F133	FBTC	884	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F134	GBTC	885	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F135	IBIT	886	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F136	MSTX	894	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F137	MSTU	896	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F138	FEAC	899	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F139	DPST	929	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F140	DUST	931	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F141	FAZ	939	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F142	GUSH	944	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F143	JDST	961	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F144	KOLD	963	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F145	RSX	980	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F146	SCHG	983	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F147	SCHX	984	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F148	SPYG	988	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F149	TECL	992	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F150	UNG	996	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F151	VIXY	997	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F152	SARK	1056	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F153	TSLQ	1063	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F154	NVDX	1069	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F155	ETH	1072	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F156	MSTZ	1073	-	security type	ours: etf	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F157	ET	731	-	security type	ours: partnership	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F158	EPD	934	-	security type	ours: partnership	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F159	IIVI	1040	-	security type	ours: preferred	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F160	AXON	55	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F161	BTX	82	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F162	CRH	128	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F163	DOW	164	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F164	EMCR	181	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F165	MSTX	365	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F166	NIO	378	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F167	RXDX	464	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F168	TVIX	556	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F169	UGAZ	564	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F170	WTW	606	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F171	DWAC	641	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F172	AABA	672	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F173	AMR	696	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F174	IBIT	872	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F175	SOFR	883	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F176	INFO	897	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F177	DGAZ	926	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F178	SPI	1008	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F179	MYT	1022	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+F180	UVIX	1061	-	security type	ours: unknown	same type; for 'unknown', any type the vendor gives is recorded as new evidence
+G001	AFL	902	2021-10-25	raw close, volume and trades (an independent record of a known Alpaca defect day)	ours (hybrid): close 56.98, volume 332,794, trades 3	volume and trades from a source independent of Alpaca's defect, or recorded as the same defect
+G002	SPGI	631	2021-10-25	raw close, volume and trades (an independent record of a known Alpaca defect day)	ours (hybrid): close 447.37, volume 134,677, trades 3	volume and trades from a source independent of Alpaca's defect, or recorded as the same defect
+G003	AJG	905	2022-03-08	raw close, volume and trades (an independent record of a known Alpaca defect day)	ours (hybrid): close 150.13, volume 161,099, trades 5	volume and trades from a source independent of Alpaca's defect, or recorded as the same defect
+G004	AME	907	2022-03-08	raw close, volume and trades (an independent record of a known Alpaca defect day)	ours (hybrid): close 128.83, volume 125,700, trades 3	volume and trades from a source independent of Alpaca's defect, or recorded as the same defect
+G005	K	301	2018-03-26	raw close, volume and trades (an independent record of a known Alpaca defect day)	ours (hybrid): close 64.13, volume 183,371, trades 6	volume and trades from a source independent of Alpaca's defect, or recorded as the same defect
+G006	A	1	2021-04-19	raw close, volume and trades (an independent record of a known Alpaca defect day)	ours (hybrid): close 133.5, volume 1,169,739, trades 14931	volume and trades from a source independent of Alpaca's defect, or recorded as the same defect
+G007	AA	2	2021-04-19	raw close, volume and trades (an independent record of a known Alpaca defect day)	ours (hybrid): close 36.03, volume 9,785,959, trades 65795	volume and trades from a source independent of Alpaca's defect, or recorded as the same defect
+G008	AA	2	2020-02-06	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G009	ABT	9	2021-08-30	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G010	ACGL	11	2022-03-23	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G011	ADBE	13	2020-01-27	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G012	AEM	901	2020-07-10	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G013	AIG	23	2022-08-18	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G014	AJG	905	2024-04-08	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G015	ALCC	-	2022-11-04	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G016	ALTM	1070	2020-03-17	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G017	ALXN	29	2021-04-01	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G018	AMAT	30	2021-09-14	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G019	AMD	32	2020-06-15	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G020	AMT	36	2020-04-23	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G021	APPN	1015	2020-04-24	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G022	APPS	49	2023-06-29	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G023	ATVI	53	2023-03-03	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G024	AVB	910	2023-06-15	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G025	AXP	56	2024-08-22	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G026	BAX	63	2022-12-12	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G027	BAX	63	2024-05-17	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G028	BBBY	64	2022-11-15	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G029	CAG	916	2020-04-03	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G030	CDW	95	2022-05-05	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G031	CHTR	102	2020-06-11	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G032	CTXS	139	2021-06-01	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G033	DGAZ	926	2019-10-07	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G034	DOW	749	2023-01-04	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G035	ED	176	2020-07-15	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G036	EH	797	2024-04-01	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G037	EIX	179	2021-01-05	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G038	EXPD	938	2022-02-28	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G039	FAST	206	2022-09-29	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G040	FERG	844	2023-12-08	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G041	FERG	844	2024-01-29	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G042	FICO	215	2023-09-18	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G043	FOXA	942	2021-06-07	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G044	FSR	729	2022-04-21	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G045	GLW	234	2023-02-01	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G046	GM	235	2023-04-18	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G047	GUSH	944	2021-04-15	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G048	GWPH	246	2021-01-06	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G049	HBAN	248	2023-05-05	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G050	HE	948	2022-03-08	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G051	HES	253	2022-11-08	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G052	IBN	952	2021-03-16	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G053	IDXX	272	2022-07-25	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G054	IJH	275	2020-03-27	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G055	IJR	276	2021-11-03	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G056	IP	284	2021-09-08	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G057	IVVD	1050	2024-06-20	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G058	KODK	310	2020-01-13	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G059	LABD	314	2024-02-22	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G060	LABU	315	2020-03-13	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G061	LGVN	842	2022-11-09	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G062	LVS	328	2023-07-11	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G063	LYV	330	2024-10-08	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G064	MARA	334	2022-11-15	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G065	MEGL	1064	2023-12-20	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G066	MELI	342	2021-05-14	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G067	MMC	346	2024-08-09	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G068	MRO	358	2022-11-22	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G069	MSI	363	2023-07-03	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G070	MSTR	364	2024-05-24	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G071	NLSN	380	2021-10-14	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G072	NOK	383	2020-04-02	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G073	NSC	386	2021-04-22	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G074	NUGT	392	2020-04-14	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G075	OCGN	784	2019-10-28	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G076	OMC	973	2022-12-01	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G077	PGR	425	2019-12-16	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G078	PRNB	725	2020-04-16	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G079	REGN	453	2024-09-10	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G080	RIOT	684	2021-06-29	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G081	RMD	457	2023-03-24	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G082	ROP	460	2022-10-19	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G083	SINT	1020	2024-09-30	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G084	SLV	489	2021-09-15	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G085	SLV	489	2022-12-08	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G086	SLV	489	2024-03-04	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G087	SMH	491	2020-09-21	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G088	SOXL	495	2023-08-14	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G089	SPCE	790	2022-05-31	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G090	SPOT	707	2022-11-28	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G091	SPY	505	2020-10-05	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G092	SWAV	744	2023-09-07	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G093	TD	991	2020-05-19	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G094	TJX	539	2020-11-05	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G095	TQQQ	545	2022-03-08	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G096	TWTR	557	2020-05-07	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G097	UDOW	563	2023-03-27	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G098	UPRO	569	2023-01-31	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G099	UPS	570	2023-01-23	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G100	UPST	835	2024-07-02	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G101	V	576	2022-09-29	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G102	VLO	583	2024-09-10	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G103	VRSK	585	2023-10-11	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G104	VRTX	586	2023-12-21	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G105	VTIQ	843	2021-04-15	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G106	WELL	700	2022-05-11	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+G107	WISA	1018	2023-08-14	raw (unadjusted) close and volume	ours: Alpaca SIP raw bar (values in data/phase1m/sample_bar_values.tsv, not in git)	close within 0.5%, volume within 2%, or explained
+H001	100 members	-	2020-01-31	rebuild the decision from the vendor's listings and raw bars with our rule	ours: 100 members (stored)	same members, or every difference explained by data the vendor has and we lack (e.g. a dotted share class)
+H002	100 members	-	2022-06-30	rebuild the decision from the vendor's listings and raw bars with our rule	ours: 100 members (stored)	same members, or every difference explained by data the vendor has and we lack (e.g. a dotted share class)
+H003	100 members	-	2024-11-29	rebuild the decision from the vendor's listings and raw bars with our rule	ours: 100 members (stored)	same members, or every difference explained by data the vendor has and we lack (e.g. a dotted share class)
+I001	DASH	833	2021-10-25	the day's true volume (settles an uncertain decision if independent of Alpaca's defect)	ours: volume 84,166, trades 7	a volume consistent with a full trading day, from an independent record
+I002	SPGI	631	2021-10-25	the day's true volume (settles an uncertain decision if independent of Alpaca's defect)	ours: volume 134,677, trades 3	a volume consistent with a full trading day, from an independent record
+I003	PANW	413	2021-10-25	the day's true volume (settles an uncertain decision if independent of Alpaca's defect)	ours: volume 1,244,599, trades 27416	a volume consistent with a full trading day, from an independent record
+I004	AMC	31	2022-03-08	the day's true volume (settles an uncertain decision if independent of Alpaca's defect)	ours: volume 746,845, trades 2248	a volume consistent with a full trading day, from an independent record
