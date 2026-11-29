@@ -1,0 +1,48 @@
+tickers named by the pool's stored sources but rejected by ^[A-Z]{1,5}$: 1391
+by form: {'other': 44, 'CUSIP-style identifier': 102, 'unit': 95, 'warrant': 400, 'preferred': 556, 'when-issued / when-distributed': 69, 'share class (X.A / X.B ...)': 41, 'right': 55, 'called': 10, '6+ letters': 19}
+by source: {'alpaca actions': 852, 'SEC list (today)': 530, 'wikidata listing': 19}
+
+share-class form (X.A / X.B ...): 41; the form common share classes use, but not proof of common stock
+  ABVE.W   alpaca actions: name_change 2024-07-01
+  AGM.A    SEC list (today): CIK 845877 FEDERAL AGRICULTURAL MORTGAGE CORP
+  AKO.A    SEC list (today): CIK 925261 ANDINA BOTTLING CO INC
+  AKO.B    SEC list (today): CIK 925261 ANDINA BOTTLING CO INC
+  ALP.Q    wikidata listing: Q4705296
+  ARTE.W   alpaca actions: name_change 2021-11-19, name_change 2023-11-06
+  ATH.A    wikidata listing: Q106238577
+  BF.A     alpaca actions: forward_split 2016-08-19; SEC list (today): CIK 14693 BROWN FORMAN CORP
+  BF.B     alpaca actions: forward_split 2016-08-19, forward_split 2018-03-01; wikidata listing: Q392221; SEC list (today): CIK 14693 BROWN FORMAN CORP
+  BH.A     SEC list (today): CIK 1726173 Biglari Holdings Inc.
+  BIO.B    SEC list (today): CIK 12208 BIO-RAD LABORATORIES, INC.
+  BNRE.A   alpaca actions: name_change 2024-08-30
+  BRK.A    wikidata listing: Q217583; SEC list (today): CIK 1067983 BERKSHIRE HATHAWAY INC
+  BRK.B    wikidata listing: Q217583; SEC list (today): CIK 1067983 BERKSHIRE HATHAWAY INC
+  BWL.A    alpaca actions: cash_merger 2021-08-16
+  CBS.A    alpaca actions: name_change 2020-01-10
+  CIG.C    alpaca actions: forward_split 2022-05-19, forward_split 2024-05-24; SEC list (today): CIK 1157557 ENERGY CO OF MINAS GERAIS
+  CRD.A    SEC list (today): CIK 25475 CRAWFORD & CO
+  CRD.B    SEC list (today): CIK 25475 CRAWFORD & CO
+  FCE.A    wikidata listing: Q5468821
+  FCE.B    wikidata listing: Q5468821
+  GATE.W   alpaca actions: name_change 2021-11-19
+  GEF.B    SEC list (today): CIK 43920 GREIF, INC
+  GTN.A    SEC list (today): CIK 43196 GRAY MEDIA, INC
+  HEI.A    alpaca actions: forward_split 2017-04-19, forward_split 2018-01-18, forward_split 2018-06-28; SEC list (today): CIK 46619 HEICO CORP
+  HVT.A    SEC list (today): CIK 216085 HAVERTY FURNITURE COMPANIES INC
+  JW.A     alpaca actions: name_change 2022-04-01
+  JW.B     alpaca actions: name_change 2022-04-01
+  LEN.B    SEC list (today): CIK 920760 LENNAR CORP /NEW/
+  MKC.V    alpaca actions: forward_split 2020-12-01; SEC list (today): CIK 63754 MCCORMICK & CO INC
+  MOG.A    SEC list (today): CIK 67887 MOOG INC.
+  MOG.B    SEC list (today): CIK 67887 MOOG INC.
+  OAK.A    wikidata listing: Q2008551
+  OAK.B    wikidata listing: Q2008551
+  OIBR.C   alpaca actions: reverse_split 2016-02-01
+  PBR.A    SEC list (today): CIK 1119639 PETROBRAS - PETROLEO BRASILEIRO SA
+  RDS.A    wikidata listing: Q154950
+  RDS.B    wikidata listing: Q154950
+  TAP.A    SEC list (today): CIK 24545 MOLSON COORS BEVERAGE CO
+  UHAL.B   alpaca actions: name_change 2022-12-19; wikidata listing: Q106221634; SEC list (today): CIK 4457 U-Haul Holding Co /NV/
+  WSO.B    SEC list (today): CIK 105016 WATSCO INC
+
+other and 6+-letter forms: ['', '0Y37', 'ACP.RTWI', 'ANDINA', 'AT1', 'AT1P', 'AVK.RTWI', 'BCSF.RTWI', 'BST.RTWI', 'CORRLQ', 'DB.RTWI', 'EHI.RTWI', 'FINS.RTWI', 'FTF.RTWI', 'GAB.RTWI', 'GGT.RTWI', 'GLO.RTWI', 'GLQ.RTWI', 'GLU.RTWI', 'GLV.RTWI', 'GUT.RTWI', 'HBAPRD', 'HCDIPQ', 'HIX.RTWI', 'HYDRZZZZ', 'HYT.RTWI', 'IFN.RTWI', 'IGR.RTWI', 'IOC)', 'ITCB.RTWI', 'IVISYS', 'KIO.RTWI', 'LFT.RTWI', 'LGL.WSWI', 'NE-WTA', 'NHS.RTWI', 'NXG.RTWI', 'OPP.RTWI', 'OTCPINK:TFRFF', 'OXY.WSWI', 'PANDORA', 'PLM.RTWI', 'RIV.RTWI', 'RQI.RTWI', 'RSF.RTWI', 'S500', 'SEG.RTWI', 'SPE.RTWI', 'SQM.RTWI', 'SRV.RTWI', 'XZW0', 'ZGEAAX', 'ZGEADX', 'ZGEAEX', 'ZGEAIX', 'ZGEAPX', 'ZGEAQX', 'ZGEASX', 'ZGEATX', 'ZNAVAX', 'ZNAVIX', 'ZNAVSX', 'ZREITX']

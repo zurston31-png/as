@@ -1,0 +1,62 @@
+decision    overall                              within the pool as built   within-pool condition / reason
+2020-01-31  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 7.2 average days in RAD's window months
+2020-02-28  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 5.3 average days in RAD's window months
+2020-03-31  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 5.8 average days in NBL's window months
+2020-04-30  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 6.2 average days in BRZU's window months
+2020-05-29  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 6.8 average days in WBC's window months
+2020-06-30  UNRESOLVED (universe definition)    PASS                       verified on stored data
+2020-07-31  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 8.3 average days in MASI's window months
+2020-08-31  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 8.978 average days in DBX's window months (Phase 1k showed 9.0 from a rounded value and called it PASS)
+2020-09-30  UNRESOLVED (universe definition)    PASS                       verified on stored data
+2020-10-30  UNRESOLVED (universe definition)    PASS                       verified on stored data
+2020-11-30  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 7.2 average days in IPHI's window months
+2020-12-31  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 7.3 average days in IPHI's window months
+2021-01-29  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 4.0 average days in PEN's window months
+2021-02-26  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 4.0 average days in BLDP's window months
+2021-03-31  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 4.4 average days in BLDP's window months
+2021-04-30  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 5.1 average days in TRIP's window months
+2021-05-28  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 7.1 average days in TRIP's window months
+2021-06-30  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 7.8 average days in LAD's window months
+2021-07-30  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 7.7 average days in LAD's window months
+2021-08-31  UNRESOLVED (universe definition)    PASS                       verified on stored data
+2021-09-30  UNRESOLVED (universe definition)    PASS                       verified on stored data
+2021-10-29  UNRESOLVED (universe definition)    PASS                       verified on stored data
+2021-11-30  UNRESOLVED (universe definition)    UNRESOLVED                 membership uncertain (labelled; stored members kept)
+2021-12-31  UNRESOLVED (universe definition)    UNRESOLVED                 membership uncertain (labelled; stored members kept)
+2022-01-31  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 5.9 average days in MTTR's window months
+2022-02-28  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 6.8 average days in CFLT's window months
+2022-03-31  UNRESOLVED (universe definition)    PASS                       verified on stored data
+2022-04-29  UNRESOLVED (universe definition)    UNRESOLVED                 membership uncertain (labelled; stored members kept)
+2022-05-31  UNRESOLVED (universe definition)    PASS                       verified on stored data
+2022-06-30  UNRESOLVED (universe definition)    PASS                       verified on stored data
+2022-07-29  UNRESOLVED (universe definition)    PASS                       verified on stored data
+2022-08-31  UNRESOLVED (universe definition)    PASS                       verified on stored data
+2022-09-30  UNRESOLVED (universe definition)    PASS                       verified on stored data
+2022-10-31  UNRESOLVED (universe definition)    PASS                       verified on stored data
+2022-11-30  UNRESOLVED (universe definition)    PASS                       verified on stored data
+2022-12-30  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 8.7 average days in GTLS's window months; and UHAL.B not a possible entrant (no stored data)
+2023-01-31  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 7.8 average days in GTLS's window months; and UHAL.B not a possible entrant (no stored data)
+2023-02-28  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 7.0 average days in VRSN's window months; and UHAL.B not a possible entrant (no stored data)
+2023-03-31  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 7.5 average days in RIG's window months; and UHAL.B not a possible entrant (no stored data)
+2023-04-28  UNRESOLVED (universe definition)    CONDITIONAL                UHAL.B (renamed from UHALB 2022-12-19) has no stored data: assumed not a possible entrant
+2023-05-31  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 8.6 average days in FL's window months; and UHAL.B not a possible entrant (no stored data)
+2023-06-30  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 5.8 average days in ISEE's window months; and UHAL.B not a possible entrant (no stored data)
+2023-07-31  UNRESOLVED (universe definition)    CONDITIONAL                UHAL.B (renamed from UHALB 2022-12-19) has no stored data: assumed not a possible entrant
+2023-08-31  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 8.9 average days in CFLT's window months; and UHAL.B not a possible entrant (no stored data)
+2023-09-29  UNRESOLVED (universe definition)    CONDITIONAL                UHAL.B (renamed from UHALB 2022-12-19) has no stored data: assumed not a possible entrant
+2023-10-31  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 6.3 average days in TTOO's window months; and UHAL.B not a possible entrant (no stored data)
+2023-11-30  UNRESOLVED (universe definition)    CONDITIONAL                UHAL.B (renamed from UHALB 2022-12-19) has no stored data: assumed not a possible entrant
+2023-12-29  UNRESOLVED (universe definition)    CONDITIONAL                UHAL.B (renamed from UHALB 2022-12-19) has no stored data: assumed not a possible entrant
+2024-01-31  UNRESOLVED (universe definition)    CONDITIONAL                UHAL.B (renamed from UHALB 2022-12-19) has no stored data: assumed not a possible entrant
+2024-02-29  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 7.8 average days in ESTC's window months; and UHAL.B not a possible entrant (no stored data)
+2024-03-28  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 7.5 average days in MBLY's window months; and UHAL.B not a possible entrant (no stored data)
+2024-04-30  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 8.5 average days in RL's window months; and UHAL.B not a possible entrant (no stored data)
+2024-05-31  UNRESOLVED (universe definition)    CONDITIONAL                UHAL.B (renamed from UHALB 2022-12-19) has no stored data: assumed not a possible entrant
+2024-06-28  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 8.6 average days in ARES's window months; and UHAL.B not a possible entrant (no stored data)
+2024-07-31  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 8.8 average days in ARES's window months; and UHAL.B not a possible entrant (no stored data)
+2024-08-30  UNRESOLVED (universe definition)    CONDITIONAL                UHAL.B (renamed from UHALB 2022-12-19) has no stored data: assumed not a possible entrant
+2024-09-30  UNRESOLVED (universe definition)    CONDITIONAL                UHAL.B (renamed from UHALB 2022-12-19) has no stored data: assumed not a possible entrant
+2024-10-31  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 7.9 average days in CBOE's window months; and UHAL.B not a possible entrant (no stored data)
+2024-11-29  UNRESOLVED (universe definition)    CONDITIONAL                no undetected lost day above 3.3 average days in SMR's window months; and UHAL.B not a possible entrant (no stored data)
+
+within the pool: {'CONDITIONAL': 42, 'PASS': 14, 'UNRESOLVED': 3}; overall: UNRESOLVED (universe definition) at all 59: dotted share classes (BRK.B among them) were never considered
