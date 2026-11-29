@@ -1,0 +1,29 @@
+SEC company_tickers_exchange.json (fetched 2026-11-24T02:04:58.937108Z; today's listings, not point in time): 7655 tickers on NYSE/Nasdaq/CBOE
+rejected by the pool's PLAIN_TICKER rule ^[A-Z]{1,5}$: 530; by form: {'share class (-A/-B/-C)': 23, 'preferred (-P)': 377, 'unit (-UN)': 50, 'other': 20, 'warrant (-WT)': 60}
+
+share-class tickers (-A/-B/-C), the forms that can be common stock:
+  AGM-A    CIK   845877  FEDERAL AGRICULTURAL MORTGAGE CORP  (NYSE)
+  AKO-A    CIK   925261  ANDINA BOTTLING CO INC  (NYSE)
+  AKO-B    CIK   925261  ANDINA BOTTLING CO INC  (NYSE)
+  BF-A     CIK    14693  BROWN FORMAN CORP  (NYSE)
+  BF-B     CIK    14693  BROWN FORMAN CORP  (NYSE)
+  BH-A     CIK  1726173  Biglari Holdings Inc.  (NYSE)
+  BIO-B    CIK    12208  BIO-RAD LABORATORIES, INC.  (NYSE)
+  BRK-A    CIK  1067983  BERKSHIRE HATHAWAY INC  (NYSE)
+  BRK-B    CIK  1067983  BERKSHIRE HATHAWAY INC  (NYSE)
+  CIG-C    CIK  1157557  ENERGY CO OF MINAS GERAIS  (NYSE)
+  CRD-A    CIK    25475  CRAWFORD & CO  (NYSE)
+  CRD-B    CIK    25475  CRAWFORD & CO  (NYSE)
+  GEF-B    CIK    43920  GREIF, INC  (NYSE)
+  GTN-A    CIK    43196  GRAY MEDIA, INC  (NYSE)
+  HEI-A    CIK    46619  HEICO CORP  (NYSE)
+  HVT-A    CIK   216085  HAVERTY FURNITURE COMPANIES INC  (NYSE)
+  LEN-B    CIK   920760  LENNAR CORP /NEW/  (NYSE)
+  MOG-A    CIK    67887  MOOG INC.  (NYSE)
+  MOG-B    CIK    67887  MOOG INC.  (NYSE)
+  PBR-A    CIK  1119639  PETROBRAS - PETROLEO BRASILEIRO SA  (NYSE)
+  TAP-A    CIK    24545  MOLSON COORS BEVERAGE CO  (NYSE)
+  UHAL-B   CIK     4457  U-Haul Holding Co /NV/  (NYSE)
+  WSO-B    CIK   105016  WATSCO INC  (NYSE)
+
+other forms not classified: ['AIIA-RI', 'CELG-RI', 'DGAC-RI', 'GLED-RI', 'JACS-RI', 'JENA-RI', 'MKC-V', 'NMZ-RI', 'OCAC-RI', 'OTAI-RI', 'PLUN-RI', 'PNAQ-RI', 'QRED-RI', 'SAGU-RI', 'SOUL-RI', 'TRAD-RI', 'VECA-RI', 'WENC-RI', 'WPAC-RI', 'XFLH-RI']

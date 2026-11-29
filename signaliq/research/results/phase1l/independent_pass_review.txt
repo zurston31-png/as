@@ -1,0 +1,18 @@
+PASS decisions reviewed: 15; candidates without daily data: 17405
+2020-06-30: largest possible median / 100th member = 0.977 (SPR, 9 days every month) -> holds
+2020-08-31: largest possible median / 100th member = 1.001 (DBX, 9 days every month) -> FAILS
+2020-09-30: largest possible median / 100th member = 0.976 (VRSN, 9 days every month) -> holds
+2020-10-30: largest possible median / 100th member = 0.947 (VRSN, 9 days every month) -> holds
+2021-08-31: largest possible median / 100th member = 0.885 (CMS, 9 days every month) -> holds
+2021-09-30: largest possible median / 100th member = 0.902 (YUMC, 9 days every month) -> holds
+2021-10-29: largest possible median / 100th member = 0.870 (INMD, 9 days every month) -> holds
+2022-03-31: largest possible median / 100th member = 0.905 (CFLT, 9 days every month) -> holds
+2022-05-31: largest possible median / 100th member = 0.904 (CHKP, 9 days every month) -> holds
+2022-06-30: largest possible median / 100th member = 0.903 (CWEB, 9 days every month) -> holds
+2022-07-29: largest possible median / 100th member = 0.909 (CE, 9 days every month) -> holds
+2022-08-31: largest possible median / 100th member = 0.935 (HYLB, 9 days every month) -> holds
+2022-09-30: largest possible median / 100th member = 0.942 (MASI, 9 days every month) -> holds
+2022-10-31: largest possible median / 100th member = 0.957 (CSL, 9 days every month) -> holds
+2022-11-30: largest possible median / 100th member = 0.929 (WCN, 9 days every month) -> holds
+
+all PASS decisions hold within the pool as built: False
