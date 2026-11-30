@@ -1,0 +1,5 @@
+Reproducibility of the difficult-case test set (two runs, same seed 20261129):
+both runs produced byte-identical files:
+2b85416659980128e0308e1044600e9fb307520a607a5fb1994ed17b585a94f9  research/results/phase1m/difficult_cases.tsv
+12f704579073b0bfc75d9f4219467da9c6f0aded6593126f30e8f3bc229f2937  data/phase1m/sample_bar_values.tsv
+data/phase1m/sample_bar_values.tsv holds raw Alpaca bar values: kept out of git (data/ is ignored), checksum recorded here.

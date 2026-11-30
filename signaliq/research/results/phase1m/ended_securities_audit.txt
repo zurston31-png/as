@@ -1,0 +1,23 @@
+ended securities: 153
+  confirmed merger or acquisition                    79   with a Form 25 delisting notice: 60
+  merger or acquisition, single source               25   with a Form 25 delisting notice: 16
+  unexplained disappearance                          19   with a Form 25 delisting notice: 7
+  bankruptcy or failure, single source               11   with a Form 25 delisting notice: 5
+  not a disappearance (trades again / fragment)       9   with a Form 25 delisting notice: 0
+  confirmed bankruptcy or failure                     8   with a Form 25 delisting notice: 7
+  redemption, single source                           2   with a Form 25 delisting notice: 2
+delisting confirmed by Form 25: 97 of 153
+model exit_type vs audited class (the earlier 83 / 6 / 64 split was exit_type):
+  bankruptcy_otc         -> bankruptcy or failure, single source             1
+  bankruptcy_otc         -> confirmed bankruptcy or failure                  5
+  cash_merger            -> confirmed merger or acquisition                  50
+  cash_merger            -> merger or acquisition, single source             3
+  stock_and_cash_merger  -> confirmed merger or acquisition                  8
+  stock_and_cash_merger  -> merger or acquisition, single source             1
+  stock_merger           -> confirmed merger or acquisition                  21
+  unexplained            -> bankruptcy or failure, single source             10
+  unexplained            -> confirmed bankruptcy or failure                  3
+  unexplained            -> merger or acquisition, single source             21
+  unexplained            -> not a disappearance (trades again / fragment)    9
+  unexplained            -> redemption, single source                        2
+  unexplained            -> unexplained disappearance                        19
