@@ -1,0 +1,89 @@
+security_id	symbol	type	status	cik	evidence	sec_current_list	test_cases
+72	BIL	etf	unresolved (no dated, security-specific evidence)	-	-	-	F065
+147	DD	common	unresolved (no dated, security-specific evidence)	-	-	lead only, not used: 0001666700 DuPont de Nemours, Inc.	D023
+156	DIA	etf	unresolved (no dated, security-specific evidence)	-	-	lead only, not used: 0001041130 SPDR DOW JONES INDUSTRIAL AVERAGE ETF TRUST	F067
+181	EMCR	unknown	unresolved (no dated, security-specific evidence)	-	-	-	D029,F164
+190	ERX	etf	unresolved (no dated, security-specific evidence)	-	-	-	F068
+197	EWJ	etf	unresolved (no dated, security-specific evidence)	-	-	-	F069
+198	EWT	etf	unresolved (no dated, security-specific evidence)	-	-	-	F070,G038
+222	FRC	common	unresolved (no dated, security-specific evidence)	-	-	-	D033
+268	IBB	etf	unresolved (no dated, security-specific evidence)	-	-	-	F073
+274	IGV	etf	unresolved (no dated, security-specific evidence)	-	-	-	F074
+275	IJH	etf	unresolved (no dated, security-specific evidence)	-	-	-	F075
+276	IJR	etf	unresolved (no dated, security-specific evidence)	-	-	-	F076
+287	ITOT	etf	unresolved (no dated, security-specific evidence)	-	-	-	F077
+290	IVW	etf	unresolved (no dated, security-specific evidence)	-	-	-	F078
+296	JNK	etf	unresolved (no dated, security-specific evidence)	-	-	-	F079,G056
+298	JNUG	etf	unresolved (no dated, security-specific evidence)	-	-	-	F080
+314	LABD	etf	unresolved (no dated, security-specific evidence)	-	-	-	F081
+315	LABU	etf	unresolved (no dated, security-specific evidence)	-	-	-	F082
+341	MDY	etf	unresolved (no dated, security-specific evidence)	-	-	lead only, not used: 0000936958 SPDR S&P MIDCAP 400 ETF TRUST	F083
+365	MSTX	unknown	unresolved (no dated, security-specific evidence)	-	-	-	D048,F165
+378	NIO	unknown	unresolved (no dated, security-specific evidence)	-	-	lead only, not used: 0001736541 NIO Inc.	D051,F166
+392	NUGT	etf	unresolved (no dated, security-specific evidence)	-	-	-	F084,G074
+438	PSQ	etf	unresolved (no dated, security-specific evidence)	-	-	-	F086
+445	QID	etf	unresolved (no dated, security-specific evidence)	-	-	-	F087,G080
+446	QLD	etf	unresolved (no dated, security-specific evidence)	-	-	-	F088
+447	QQQ	etf	unresolved (no dated, security-specific evidence)	-	-	-	F089
+470	SBNY	common	unresolved (no dated, security-specific evidence)	-	-	-	D064
+472	SCHD	etf	unresolved (no dated, security-specific evidence)	-	-	-	F090
+473	SCHF	etf	unresolved (no dated, security-specific evidence)	-	-	-	F091
+474	SCHP	etf	unresolved (no dated, security-specific evidence)	-	-	-	F092,G082,G083,G084
+476	SCO	etf	unresolved (no dated, security-specific evidence)	-	-	lead only, not used: 0001415311 ProShares Trust II	F093
+477	SDOW	etf	unresolved (no dated, security-specific evidence)	-	-	-	F094
+478	SDS	etf	unresolved (no dated, security-specific evidence)	-	-	-	F095
+484	SH	etf	unresolved (no dated, security-specific evidence)	-	-	-	F096,G086
+490	SMCI	common	unresolved (no dated, security-specific evidence)	-	-	lead only, not used: 0001375365 Super Micro Computer, Inc.	D069
+495	SOXL	etf	unresolved (no dated, security-specific evidence)	-	-	-	F099
+496	SOXS	etf	unresolved (no dated, security-specific evidence)	-	-	-	F100
+497	SOXX	etf	unresolved (no dated, security-specific evidence)	-	-	-	F101
+502	SPXL	etf	unresolved (no dated, security-specific evidence)	-	-	-	F102
+503	SPXS	etf	unresolved (no dated, security-specific evidence)	-	-	-	F103
+504	SPXU	etf	unresolved (no dated, security-specific evidence)	-	-	-	F104
+505	SPY	etf	unresolved (no dated, security-specific evidence)	-	-	lead only, not used: 0000884394 SPDR S&P 500 ETF TRUST	F105
+507	SQQQ	etf	unresolved (no dated, security-specific evidence)	-	-	-	F106
+511	SSO	etf	unresolved (no dated, security-specific evidence)	-	-	-	F107
+540	TMF	etf	unresolved (no dated, security-specific evidence)	-	-	-	F109
+543	TNA	etf	unresolved (no dated, security-specific evidence)	-	-	-	F110
+545	TQQQ	etf	unresolved (no dated, security-specific evidence)	-	-	-	F111
+556	TVIX	unknown	unresolved (no dated, security-specific evidence)	-	-	-	D082,F168
+560	TZA	etf	unresolved (no dated, security-specific evidence)	-	-	-	F112
+563	UDOW	etf	unresolved (no dated, security-specific evidence)	-	-	-	F114
+564	UGAZ	unknown	unresolved (no dated, security-specific evidence)	-	-	-	D084,F169
+569	UPRO	etf	unresolved (no dated, security-specific evidence)	-	-	-	F115
+587	VTWO	etf	unresolved (no dated, security-specific evidence)	-	-	-	F118
+588	VXX	etf	unresolved (no dated, security-specific evidence)	-	-	lead only, not used: 0000312070 BARCLAYS BANK PLC	F119
+613	XOP	etf	unresolved (no dated, security-specific evidence)	-	-	-	F120
+615	YINN	etf	unresolved (no dated, security-specific evidence)	-	-	-	F121
+625	USFR	etf	unresolved (no dated, security-specific evidence)	-	-	-	F122
+641	DWAC	unknown	unresolved (no dated, security-specific evidence)	-	-	-	D095,F171
+692	CLRG	etf	unresolved (no dated, security-specific evidence)	-	-	-	D104,F123
+694	FNGU	etf	unresolved (no dated, security-specific evidence)	-	-	lead only, not used: 0000927971 BANK OF MONTREAL /CAN/	F124
+716	BBEU	etf	unresolved (no dated, security-specific evidence)	-	-	-	F125,G027
+738	EMCR	etf	unresolved (no dated, security-specific evidence)	-	-	-	B045,F127
+816	BEKE	adr	unresolved (no dated, security-specific evidence)	-	-	lead only, not used: 0001809587 KE Holdings Inc.	F050
+854	CPLB	etf	unresolved (no dated, security-specific evidence)	-	-	-	B073,F128
+856	METV	etf	unresolved (no dated, security-specific evidence)	-	-	-	B074,C025,F129
+858	AEMB	etf	unresolved (no dated, security-specific evidence)	-	-	-	D133,F130
+872	IBIT	unknown	unresolved (no dated, security-specific evidence)	-	-	lead only, not used: 0001980994 iShares Bitcoin Trust ETF	D134,F174
+878	SPAQ	etf	unresolved (no dated, security-specific evidence)	-	-	-	F132
+883	SOFR	unknown	unresolved (no dated, security-specific evidence)	-	-	-	B081,F175
+894	MSTX	etf	unresolved (no dated, security-specific evidence)	-	-	-	F136,G070
+896	MSTU	etf	unresolved (no dated, security-specific evidence)	-	-	-	F137
+897	INFO	unknown	unresolved (no dated, security-specific evidence)	-	-	-	F176
+899	FEAC	etf	unresolved (no dated, security-specific evidence)	-	-	-	F138
+926	DGAZ	unknown	unresolved (no dated, security-specific evidence)	-	-	-	D139,F177
+929	DPST	etf	unresolved (no dated, security-specific evidence)	-	-	-	F139
+931	DUST	etf	unresolved (no dated, security-specific evidence)	-	-	-	F140
+939	FAZ	etf	unresolved (no dated, security-specific evidence)	-	-	-	F141
+944	GUSH	etf	unresolved (no dated, security-specific evidence)	-	-	-	F142,G049
+961	JDST	etf	unresolved (no dated, security-specific evidence)	-	-	-	F143
+983	SCHG	etf	unresolved (no dated, security-specific evidence)	-	-	-	F146
+984	SCHX	etf	unresolved (no dated, security-specific evidence)	-	-	-	F147
+988	SPYG	etf	unresolved (no dated, security-specific evidence)	-	-	-	F148
+992	TECL	etf	unresolved (no dated, security-specific evidence)	-	-	-	F149
+997	VIXY	etf	unresolved (no dated, security-specific evidence)	-	-	lead only, not used: 0001415311 ProShares Trust II	F151
+1056	SARK	etf	unresolved (no dated, security-specific evidence)	-	-	-	F152
+1063	TSLQ	etf	unresolved (no dated, security-specific evidence)	-	-	-	F153
+1069	NVDX	etf	unresolved (no dated, security-specific evidence)	-	-	-	F154
+1073	MSTZ	etf	unresolved (no dated, security-specific evidence)	-	-	-	F156

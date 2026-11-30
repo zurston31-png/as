@@ -1,0 +1,4 @@
+test-set rows without a CIK: 114; distinct securities: 88
+by status: {'unresolved (no dated, security-specific evidence)': 88}
+by status and type: {('unresolved', 'etf'): 73, ('unresolved', 'common'): 4, ('unresolved', 'unknown'): 10, ('unresolved', 'adr'): 1}
+SEC current list has a lead for: 12 (not used as identity)

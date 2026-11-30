@@ -1,0 +1,24 @@
+OK   test set checksum = recorded                                     2b85416659980128
+OK   sample values checksum = recorded                                12f704579073b0bf
+OK   sample values not tracked by git                                 
+OK   regenerated test set is byte-identical                           
+OK   regenerated sample values are byte-identical                     
+OK   686 cases                                                        686
+OK   by category A44 B102 C36 D153 E1 F180 G107 H59 I4                {'A': 44, 'B': 102, 'C': 36, 'D': 153, 'E': 1, 'F': 180, 'G': 107, 'H': 59, 'I': 4}
+OK   327 FAIL-class / 359 CONDITIONAL-class, nothing else             (327, 359)
+OK   D: 117 FAIL-class                                                
+OK   A: 13 FAIL-class (7 pairs + 6 SEC-confirmed common)              
+OK   every B and C row is FAIL-class (identity)                       
+OK   every H row is FAIL-class                                        
+OK   H rows are exactly the 59 stored decisions                       59
+OK   the 3 uncertain decisions are flagged in H and analysed in I     
+OK   FIGIs labelled as ticker lookups (column name)                   
+OK   ended audit: 153 securities                                      
+OK   ended audit classes 79/25/8/11/2/19/9                            {'merger or acquisition, single source': 25, 'confirmed merger or acquisition': 79, 'not a disappearance (trades again / fragment)': 9, 'bankruptcy or failure, single source': 11, 'unexplained disappearance': 19, 'confirmed bankruptcy or failure': 8, 'redemption, single source': 2}
+OK   ended audit: 97 with a Form 25                                   
+OK   ended audit keeps event class and evidence sources               
+OK   missing-CIK audit: 88 securities, all unresolved, none invented  
+OK   missing-CIK audit covers the 114 rows                            
+OK   no missing-CIK security was ever a member                        
+
+22 of 22 checks passed

@@ -1,173 +1,226 @@
-# Provider evaluation plan: Sharadar first, CRSP quote second, Massive as fallback (revised)
+# Vendor evaluation package (final, for your approval)
 
-Status: **for your approval. Nothing purchased, no account, no vendor contacted, no sample
-requested, no dataset changed.** Every step that touches a vendor needs your approval, and any
-account or contact is made by you.
+Status: **research only. No vendor contacted, no account, no API call, no sample requested,
+nothing purchased, no protected dataset changed.**
 
-The acceptance tests decide, not the brand. A vendor is chosen only after its **actual records**
-pass our difficult cases.
+The order: evaluate Sharadar first, get a CRSP quote second, keep Massive as the fallback. The
+acceptance tests decide, not the brand.
 
-**Changes in this revision (your review):**
-1. All **59** decisions are rebuilt, not 3. The three uncertain decisions get extra focused
-   analysis.
-2. Every outcome is **PASS, CONDITIONAL or FAIL**. The hard failures are defined below, in
-   advance, and cannot be waived by documenting them.
-3. The 153 ended securities are **audited**. Unexplained disappearances are not treated as
-   confirmed delistings.
+**Contents:**
+1. Outcome classes and hard failures
+2. Security-type thresholds: denominators and weighting
+3. Identity rules
+4. Event definitions for ended securities
+5. The test set
+6. The SEC verification layer
+7. Order of work
+8. Questions for Sharadar
+9. Everything still unresolved
 
-## 1. Outcome classes (fixed before any vendor data is seen)
+Supporting files are in `research/results/phase1m/`. **Verification:** `verify_package.txt`, 22 of
+22 checks passed.
+
+## 1. Outcome classes and hard failures (fixed before any vendor data is seen)
 
 | Class | Meaning |
 | --- | --- |
-| **PASS** | the vendor's record agrees with ours, and where our record is confirmed, with the independent evidence too (a Form 25 date, an 8-K, an SEC cover page) |
-| **CONDITIONAL** | a known limitation with a defensible, written treatment. Only allowed where the test row says `CONDITIONAL` |
-| **FAIL** | a critical requirement not met. A FAIL is **never** turned into CONDITIONAL by documenting it |
+| **PASS** | the vendor's record agrees with ours, and, where ours is confirmed, with the independent evidence too (a Form 25, an 8-K, an SEC cover page) |
+| **CONDITIONAL** | a known limitation with a defensible, written treatment. Allowed only where the test row says `CONDITIONAL` |
+| **FAIL** | a critical requirement not met. **Never** turned into CONDITIONAL by documenting it |
 
-**Hard failures**: any one of these rejects the vendor:
+**Hard failures**: any one rejects the vendor, **whatever its accuracy elsewhere**:
 
-| # | Hard failure | Measured by |
+| # | Hard failure |
+| --- | --- |
+| H1 | **Missing delisted securities**: any of the 117 ended securities whose end is confirmed (a confirmed event or a Form 25) absent, or with a delisting date more than 3 sessions off |
+| H2 | **Distinct companies merged, or one security split**: one id across two different securities (ticker reuse, C rows), or one security broken into two ids across a rename (B rows) |
+| H3 | **Distinct share classes merged**: two classes of one company under one id, or a share class missing among the 7 pairs or the 6 SEC-confirmed common classes (AGM.A, GTN.A, JW.A, JW.B, LEN.B, TAP.A) |
+| H4 | **No historical reconstruction**: no dated listing and delisting history; any of the 59 decisions that cannot be rebuilt; or a rebuilt decision with a difference that has no traceable cause |
+| H5 | **No unadjusted daily OHLCV and volume** |
+| H6 | **Unacceptable licence**: no written permission for a business's internal research **and** for a paid product built on derived data; personal use only; or no right to keep delivered data for reproducing past results. **A licence for internal research does not permit redistributing data through a paid scanner.** That use needs its own written permission |
+| H7 | **A type category below its minimum** (section 2) |
+
+**H2 and H3 override any accuracy rate.** A vendor that merges distinct share classes or distinct
+companies cannot pass, even with type accuracy above 98%.
+
+**Acceptance:** zero hard failures. Every CONDITIONAL is written down with its treatment. Then the
+SEC verification (section 6) must also pass.
+
+## 2. Security-type thresholds: denominators and weighting
+
+The old "more than 2% of established types" rule is replaced by these:
+
+- **No pooled average.** Each category is judged on its own; a category below its minimum is a
+  hard failure (H7), whatever the others score.
+- **Errors are counted per security, unweighted, within a category.** Critical subsets have zero
+  tolerance.
+- **A disagreement counts as the vendor's error only where our type is independently confirmed**
+  (two or more agreeing sources, or resolved by the documented rules).
+- **Where our type rests on a single source, a disagreement is recorded and settled with SEC
+  evidence.** If the vendor proves right, that is a finding about our data and is reported.
+
+| Category | Denominator (from our data) | Minimum agreement | Below minimum |
+| --- | --- | --- | --- |
+| **Every security that was ever a member** (critical) | **208** securities, all common stock, all confirmed | **100%**. A vendor that types a member as non-common must be shown wrong by SEC evidence, or our membership is wrong and that is reported | FAIL |
+| **Common stock**, confirmed or resolved | **813** | **99%** (at most 8 disagreements, each investigated) | FAIL |
+| **ADR**, confirmed or resolved | **36** | **97%** (at most 1) | FAIL |
+| **ETF** | 94 (2 confirmed, 92 single-source) | no percentage on a single-source base. **Critical direction: any of our ETFs that the vendor types as common stock** is investigated with SEC evidence; a confirmed vendor error is a FAIL, since it would admit a fund to the universe | FAIL in the critical direction |
+| **Preferred, partnership** | 3 (single-source) | recorded; settled with SEC evidence | recorded |
+| **Share classes** | the 7 pairs, the 6 SEC-confirmed common classes, and every class pair the SEC verification finds | **100% distinguished** (H3) | FAIL |
+| **Unknown** (ours) | 21 | not scored; any vendor type is new evidence | n/a |
+
+## 3. Identity rules
+
+A historical security's identity is decided by this order of evidence, never by a current ticker
+or a current FIGI alone:
+
+1. **A permanent security id with documented continuity** (the vendor's: Sharadar `permaticker`,
+   CRSP PERMNO), checked against our renames (B) and ticker reuse (C).
+2. **A historical CUSIP with effective dates** (from corporate actions or the vendor).
+3. **The historical ticker and exchange, with dates.**
+4. **The CIK, as issuer-level supporting evidence only.** It never identifies a share class, and
+   for an ETF it usually identifies a trust holding many funds.
+
+**Never used as proof of identity:**
+- **Today's ticker:** SEC's current list, or any current lookup.
+- **The FIGIs in the test set:** they were looked up by ticker in 2026 and may belong to today's
+  holder of a reused ticker. They are labelled `figi_by_ticker`, as a cross-check only.
+- **Massive's identifiers:** its documentation says none survives every change.
+
+## 4. Event definitions for ended securities
+
+These are different facts and are recorded separately (`ended_securities_audit.tsv` keeps the
+event class **and** the evidence sources for each security):
+
+| Term | What it is | Evidence that establishes it |
 | --- | --- | --- |
-| H1 | **Missing delisted securities**: any ended security whose end is confirmed (a confirmed merger, bankruptcy or failure, or a Form 25 on file) absent from the vendor, or with a wrong delisting date (more than 3 sessions off) | D rows marked `FAIL`: 117 in all (97 have a Form 25, 87 have a confirmed event; most have both) |
-| H2 | **Incorrect security identity**: one permanent id split across a rename, or two different securities merged under one id (ticker reuse) | all B (102) and C (36) rows |
-| H3 | **Share classes not distinguished**: two classes of one company under one id, or an SEC-confirmed common class missing (AGM.A, GTN.A, JW.A, JW.B, LEN.B, TAP.A) | A rows marked `FAIL` |
-| H4 | **Cannot reconstruct historical listings**: no dated listing and delisting history, or a month-end decision that cannot be rebuilt, or a rebuilt decision with a difference that has no traceable cause | all H rows (59) |
-| H5 | **No unadjusted OHLCV and volume** | G category as a whole |
-| H6 | **Unacceptable commercial licence**: no written permission for internal research by a business **and** for a paid product built on derived data (rankings, signals, membership), or personal-use only, or no right to keep delivered data for reproducing past results | the licence answers (section 5) |
-| H7 | **Systematic type errors**: more than 2% of established types (ETF, ADR, partnership, preferred) disagree, since types decide eligibility | F category as a whole |
+| **Trading cessation** | the last session with a real trade in our data | our daily bars |
+| **Form 25 withdrawal** | the exchange's formal withdrawal of the class from listing and registration | an SEC Form 25 notice (97 of 153). It confirms the delisting, **not the economic reason** |
+| **Merger or acquisition** | the security was exchanged for cash and/or shares | an 8-K, Alpaca corporate action, deal terms; "confirmed" needs at least two sources |
+| **Bankruptcy or failure** | the issuer entered bankruptcy, liquidation or receivership | SEC filings, Alpaca, Wikidata; "confirmed" needs at least two sources |
+| **Economic disappearance** | the holders' position ended, with or without value; the economic outcome | the event above **plus** its terms (cash per share, exchange ratio, recovery) |
+| **Not a disappearance** | the ticker trades again later, or the run is a fragment | later bars |
+| **Unexplained disappearance** | trading stopped and no source explains it | absence of evidence. **Never treated as a confirmed delisting** unless a Form 25 exists, and even then the reason stays unknown |
 
-**A licence that permits internal research does not permit redistributing data through a paid
-scanner.** H6 needs written permission for the paid-product use specifically. Display of raw data
-in the product (a price on a chart) is a separate question.
+**Audited (153):**
 
-**Acceptance:** zero hard failures. Every CONDITIONAL is written down with its treatment. Then
-the SEC verification (section 4) must also pass.
+| Event class | Count |
+| --- | --- |
+| Confirmed merger or acquisition | 79 |
+| Merger or acquisition, single source | 25 |
+| Confirmed bankruptcy or failure | 8 |
+| Bankruptcy or failure, single source | 11 |
+| Redemption, single source | 2 |
+| **Unexplained** | **19** |
+| Not a disappearance | 9 |
 
-## 2. The test set
+**97 have a Form 25** (in every class except the last).
 
-`research/results/phase1m/difficult_cases.tsv`, **686 cases**, generated from stored data by
-`scripts/difficult_cases.py`. Each row has:
-- the symbols and dates;
-- our permanent security id;
-- the issuer **CIK**, **CUSIPs** and **FIGIs** where stored;
-- what to verify, our record, the PASS criterion, and the class a mismatch falls into.
+## 5. The test set
+
+`difficult_cases.tsv`: **686 cases**, generated by `scripts/difficult_cases.py`. Each row has the
+symbols, dates, our security id, CIK, CUSIPs and `figi_by_ticker` where stored; what to verify;
+our record; the PASS criterion; and the class a mismatch falls into.
 
 | Category | Cases | Mismatch is |
 | --- | --- | --- |
-| A share classes | 44 (7 pairs + the 37 rejected classes) | FAIL for the pairs and the 6 SEC-confirmed common classes; CONDITIONAL for the 31 of unknown type |
+| A share classes | 44 (7 pairs + 37 rejected classes) | FAIL for the pairs and the 6 SEC-confirmed classes (13); CONDITIONAL for 31 of unknown type |
 | B renames | 102 | FAIL |
 | C ticker reuse | 36 | FAIL |
-| D ended securities | 153 | FAIL where confirmed (see 3); CONDITIONAL where our own record is single-source or unexplained |
-| E long gap (YNDX to NBIS) | 1 | CONDITIONAL (two ids are defensible) |
-| F security types | 180 | CONDITIONAL per row; H7 as a whole |
+| D ended securities | 153 | FAIL for 117 (confirmed event or Form 25); CONDITIONAL for 36 |
+| E long gap (YNDX to NBIS) | 1 | CONDITIONAL |
+| F security types | 180 | per section 2 |
 | G raw bars | 107 (7 defect-day + 100 fixed-seed) | CONDITIONAL per row; H5 as a whole |
-| H decisions | **59** (all) | FAIL |
-| I uncertain decisions | 4 (focused: see 6) | CONDITIONAL |
-| **Total** | **686** | 327 FAIL-class, 359 CONDITIONAL-class |
+| H decisions | **59, all** | FAIL |
+| I uncertain decisions | 4 (DASH, SPGI, AMC, and PANW as the conservative variant's second candidate) | CONDITIONAL |
+| **Total** | **686** | **327 FAIL-class, 359 CONDITIONAL-class** |
 
-**Identifier caveats:**
-- **Our security id** is our own permanent registry id.
-- **CIKs** are the dated issuer on file (465 of the 579 rows with a security id).
-- **CUSIPs** come from stored corporate actions (360).
-- **FIGIs** come from stored OpenFIGI lookups made **by ticker in 2026** (537). For a renamed or
-  reused ticker they may belong to the ticker's current holder, so they are a cross-check, not
-  ground truth.
+**Reproducible:**
+- The 100 bars are drawn with seed 20261129 from a fixed ordering. A regeneration is
+  byte-identical.
+- `difficult_cases.tsv`: sha256 `2b854166…`.
+- Raw sample values: sha256 `12f70457…`, kept outside git in `data/phase1m/sample_bar_values.tsv`
+  (verified not tracked).
 
-**Reproducibility** (`research/results/phase1m/reproducibility.txt`): the 100 bars are drawn with
-seed 20261129 from a fixed ordering. Two runs gave byte-identical files:
-- `difficult_cases.tsv`: sha256 2b854166…
-- the raw sample values: sha256 12f70457…, kept **outside git** in `data/phase1m/sample_bar_values.tsv`.
+**Identifier coverage** (579 rows with our security id): CIK 465, CUSIP 360, figi_by_ticker 537.
+The missing CIKs are audited in section 9.
 
-## 3. The 153 ended securities, audited
+## 6. The SEC verification layer (separate from the vendor)
 
-`research/results/phase1m/ended_securities_audit.tsv` (script `scripts/ended_securities_audit.py`).
-The earlier "83 mergers / 6 bankruptcies / 64 unexplained" was the modelling field `exit_type`,
-not the evidence. Audited from the stored outcome, its confirmation status and the evidence rows:
-
-| Event class | Count | With a Form 25 delisting notice | Mismatch is |
-| --- | --- | --- | --- |
-| Confirmed merger or acquisition (at least two sources) | 79 | 60 | FAIL |
-| Merger or acquisition, single source | 25 | 16 | FAIL if a Form 25 is on file, else CONDITIONAL |
-| Confirmed bankruptcy or failure | 8 | 7 | FAIL |
-| Bankruptcy or failure, single source | 11 | 5 | FAIL if a Form 25 is on file, else CONDITIONAL |
-| Redemption, single source | 2 | 2 | FAIL (Form 25 on file) |
-| **Unexplained disappearance** | **19** | 7 | FAIL if a Form 25 is on file (the delisting is confirmed even though the reason is not), else CONDITIONAL. **Never treated as a confirmed delisting otherwise**; the vendor's reason is recorded as new evidence |
-| Not a disappearance (trades again later, or a fragment) | 9 | 0 | CONDITIONAL: investigate if the vendor shows a permanent delisting |
-
-**A confirmed delisting** means a Form 25 notice: 97 of 153. A merger confirmed by an 8-K and
-Alpaca without a Form 25 is a confirmed event, not a confirmed delisting record.
-
-## 4. The SEC verification stays separate
-
-- **Built only from EDGAR:** cover-page XBRL for 10-K / 10-Q / 20-F / 40-F / 8-K (2019-2024),
-  and Form 25 notices (2016-2024). It never uses the vendor's records.
-- **Compared with the vendor only afterwards:** every registered common class and every delisting
-  must appear in the vendor's master. Each miss is classified with the rules in section 1.
+- **Built only from EDGAR:** cover-page XBRL for 10-K / 10-Q / 20-F / 40-F / 8-K (2019-2024) and
+  Form 25 notices (2016-2024). It never uses vendor records.
+- **Compared with the vendor afterwards:** every registered common class and every delisting must
+  appear in the vendor's master, and each miss is classified by section 1.
 - **It catches securities neither we nor the vendor flagged.** It needs your approval for the SEC
-  requests (fair-access rates).
+  requests.
 
-## 5. Order of work
+## 7. Order of work (each step needs your approval)
 
-| Step | What | Needs from you | Cost |
-| --- | --- | --- | --- |
-| 1 | **Send Sharadar the questions below**, and get written answers | approval; you send them | none |
-| 2 | If the answers do not already trigger H1-H7: **a Sharadar evaluation sample**, only if its terms allow evaluation, covering the 686 cases and all 59 decisions | approval; an account in your name; any key added by you as a credential (never in chat or git) | sample / trial terms |
-| 3 | **A CRSP quote and licence terms** for the same use | approval; you contact CRSP | none |
-| 4 | **Massive**, only if Sharadar has a hard failure or unworkable terms. Its own documented caveats (no permanent id that survives every change, experimental ticker events, older records without type) are tested against H2 and H7 | approval | per terms ($2,499/month listed for Stocks Business) |
-| 5 | **The decision**: hard failures, CONDITIONAL list, licence and cost compared, and one source recommended | your decision | n/a |
-| 6 | **The acquisition** (only after your approval): the listing master plus raw daily OHLCV, 2019-07 to 2024-12 | approval | per quote |
-| 7 | **The rebuild** as a new dataset version, every audit rerun, and a decision-by-decision comparison with Stage 1.1 (protected datasets unchanged) | approval | none |
+| Step | What | From you |
+| --- | --- | --- |
+| 1 | Send the Sharadar questions (section 8); get written answers | approval; you send them |
+| 2 | If no hard failure is already evident: a Sharadar evaluation sample under its evaluation terms, covering the 686 cases and all 59 decisions | approval; an account in your name; any key added by you as a credential |
+| 3 | A CRSP quote and licence terms for the same use | approval; you contact CRSP |
+| 4 | Massive, only if Sharadar has a hard failure or unworkable terms ($2,499/month listed for Stocks Business) | approval |
+| 5 | The decision: hard failures, the CONDITIONAL list, licence and cost | your decision |
+| 6 | The acquisition: listing master plus raw daily OHLCV, 2019-07 to 2024-12 | approval |
+| 7 | The rebuild as a new dataset version, every audit rerun, decision-by-decision comparison with Stage 1.1 (protected datasets unchanged) | approval |
 
-## 6. The three uncertain decisions (focused analysis)
-
-| Decision | Stored member kept | Possible entrant | Day to check | What settles it |
-| --- | --- | --- | --- | --- |
-| 2021-11-30 | FDX | DASH | 2021-10-25 | DASH's full-day volume from a record independent of Alpaca's defect, then the decision recomputed |
-| 2021-12-31 | TMUS | SPGI (and PANW in the conservative variant) | 2021-10-25 | the same for SPGI and PANW |
-| 2022-04-29 | ATVI | AMC | 2022-03-08 | the same for AMC |
-
-If the vendor shows the same defect on those days, the decisions stay uncertain and labelled. A
-vendor's volume is evidence only if it is a full-day record, which the test checks against the
-day's trade count and its neighbouring days.
-
-## 7. Questions for Sharadar (exact wording, to send only after your approval)
+## 8. Questions for Sharadar (to send only after your approval)
 
 1. **Permanent identifiers.**
    - Does each security keep one `permaticker` for its whole life, across every ticker change,
      name change, exchange move and share-class change?
    - Is a `permaticker` ever reused, or ever assigned to two securities?
 2. **Historical ticker mapping.**
-   - Can we get, for each `permaticker`, every ticker it used with start and end dates, so we can
+   - For each `permaticker`, can we get every ticker it used with start and end dates, so we can
      resolve which security a ticker meant on any date from 2016 to 2024?
-   - How do you represent a ticker that a different company used earlier (for example META before
-     2022, CTRA, FI, DOC)?
-3. **Delisted coverage.**
+   - How is a ticker that another company used earlier represented (e.g. META before 2022, CTRA,
+     FI, DOC)?
+3. **Historical CUSIPs.** Are CUSIPs provided per security with effective dates?
+4. **Delisted coverage.**
    - Are all US-listed securities that delisted, went bankrupt or were acquired between 2016 and
-     2024 in the tickers table, with their delisting date and reason?
-   - Is there any period, exchange or security type where delisted coverage is incomplete?
-4. **Point-in-time listings.**
-   - Do `firstpricedate` and `lastpricedate` (or other fields) give listing and delisting dates?
-   - Can we reconstruct exactly which securities were listed on NYSE, Nasdaq and NYSE American on
+     2024 included, with delisting date and reason?
+   - Is coverage incomplete for any period, exchange or security type?
+5. **Point-in-time listings.**
+   - Which fields give listing and delisting dates?
+   - Can we reconstruct exactly which securities were listed on NYSE, Nasdaq and NYSE American at
      any month-end since 2016?
-5. **Share classes and types.**
-   - Are secondary share classes (e.g. BRK.B, BF.B, LEN.B, UHAL.B) separate securities with
-     their own `permaticker`?
+6. **Share classes and types.**
+   - Are secondary share classes (e.g. BRK.B, BF.B, LEN.B, UHAL.B) separate securities with their
+     own `permaticker`?
    - What are all values of `category`, and how are ADRs, preferred shares, ETFs, warrants, units
      and rights identified?
-6. **Prices.**
-   - Are unadjusted (raw) daily open, high, low, close and volume available for 2016-2024, for
-     active and delisted securities, in addition to adjusted prices?
+7. **Prices.**
+   - Are unadjusted daily open, high, low, close and volume available for 2016-2024, for active
+     and delisted securities, alongside adjusted prices?
    - Is the volume consolidated across all US venues?
-7. **Licensing.**
-   - Under which licence may a business (not an individual) use the data for internal research
-     and backtesting?
-   - May we offer a **paid product** whose outputs are derived from the data (rankings, signals,
-     universe membership, performance statistics) without redistributing the raw data? What
+8. **Licensing.**
+   - Under which licence may a business use the data for internal research and backtesting?
+   - May we offer a **paid product** whose outputs derive from the data (rankings, signals,
+     universe membership, performance statistics) without redistributing raw data? What
      attribution is required?
-   - **Is redistribution or display of any raw data in that product permitted**, and under which
-     terms?
-8. **Retention.** After a subscription ends, may we keep and use the data already delivered, to
-   reproduce past results?
-9. **Evaluation.** Is there an evaluation licence or sample for testing before purchase, and what
-   may we do with results obtained under it?
-10. **Price.** For (a) internal research only and (b) research plus a paid product built on
-    derived data. Is a one-off historical purchase (2016-2024) possible?
+   - Is any display or redistribution of raw data in that product permitted, and on what terms?
+9. **Retention.** After a subscription ends, may we keep and use delivered data to reproduce past
+   results?
+10. **Evaluation and price.**
+    - Is there an evaluation licence or sample, and what may we do with its results?
+    - The price for (a) internal research only and (b) research plus a paid product built on
+      derived data.
+    - Is a one-off historical purchase (2016-2024) possible?
+
+## 9. Everything still unresolved (kept visible)
+
+| Item | Status |
+| --- | --- |
+| **Universe definition** | all 59 decisions unresolved: dotted share classes were never considered; 37 known, the full set unknown. **0 membership changes demonstrated** |
+| **Three uncertain decisions** (2021-11-30, 2021-12-31, 2022-04-29) | labelled in every report; settled only by an independent full-day record |
+| **Missing CIKs** (`missing_cik_audit.tsv`) | **88 securities (114 test rows), all unresolved from stored evidence; none invented.** 73 ETFs (issuers were never resolved for funds), 10 of unknown type, 1 ADR (BEKE), and 4 common stocks: DD (old DuPont, ended 2017 before the first decision), FRC and SBNY (failed banks, 2023; US banks often file with their bank regulator rather than the SEC, a public-knowledge explanation, not stored evidence) and SMCI (a 2016-2018 fragment). **None was ever a member.** SEC's current list has a lead for 12, recorded as a lead only |
+| **Unexplained disappearances** | 19 (7 with a Form 25: delisting confirmed, reason unknown) |
+| **Single-source events** | 25 mergers, 11 bankruptcies or failures, 2 redemptions |
+| **Types resting on one source** | 92 ETFs, 26 ADRs, 43 common, 3 preferred or partnership; 21 unknown |
+| **Defect days** | 2021-10-25 and 2022-03-08 unrepaired; K 2018-03-26 likely a defect, unconfirmed |
+| **Completeness conditions within the pool** | 14 PASS, 42 CONDITIONAL, 3 UNRESOLVED (Phase 1l) |
+| **Independent source** | none yet; this package is how one would be chosen |
+| **External backup** | not started (waiting for your setup) |
+| **Vendor facts** | your documentation check is the basis. This session could not open the vendors' pages; every price and licence term needs written confirmation |
