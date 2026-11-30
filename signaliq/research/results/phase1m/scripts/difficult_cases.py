@@ -174,7 +174,7 @@ def main() -> int:
         else:
             verify, passes = (
                 "present after its delisting, with delisting date and reason",
-                "present; delisting within 3 sessions of our last trade; reason consistent",
+                "present; last trading date exact (rationale 3a); delisting date within the Form 25 filing-to-effective window, or within 10 sessions after our last trade without a Form 25 (3b); reason consistent",
             )
             fail = (
                 "FAIL (confirmed ended security missing or wrong)"

@@ -1,0 +1,7 @@
+Acceptance rules, version 1. Frozen candidate: binding once you approve it, and before any vendor data exists.
+Recorded 2026-11-30T17:25Z. No vendor data has been requested or seen.
+A change needs a new, dated version with its reason, made before vendor results are looked at.
+
+e85d3f16e618468785ae13e4ae2a1f664e2319facbf998cb85cd90a05ce9dfd6  research/plans/acceptance_threshold_rationale.md
+b721ad2f4ef02ac17a2af4903c1268eecabd769880e0096d1e59e9a66330ca23  research/plans/provider_evaluation_plan.md
+74543e00689bf60e252b86383b5e3f2add80a62a2aeec21ca525a7785fd212ee  research/results/phase1m/difficult_cases.tsv

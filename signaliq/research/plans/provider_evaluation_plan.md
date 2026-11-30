@@ -32,7 +32,7 @@ Supporting files are in `research/results/phase1m/`. **Verification:** `verify_p
 
 | # | Hard failure |
 | --- | --- |
-| H1 | **Missing delisted securities**: any of the 117 ended securities whose end is confirmed (a confirmed event or a Form 25) absent, or with a delisting date more than 3 sessions off |
+| H1 | **Missing delisted securities**: any of the 117 ended securities whose end is confirmed (a confirmed event or a Form 25) absent, or with a last trading date or official delisting date outside the rules of `acceptance_threshold_rationale.md` section 3 |
 | H2 | **Distinct companies merged, or one security split**: one id across two different securities (ticker reuse, C rows), or one security broken into two ids across a rename (B rows) |
 | H3 | **Distinct share classes merged**: two classes of one company under one id, or a share class missing among the 7 pairs or the 6 SEC-confirmed common classes (AGM.A, GTN.A, JW.A, JW.B, LEN.B, TAP.A) |
 | H4 | **No historical reconstruction**: no dated listing and delisting history; any of the 59 decisions that cannot be rebuilt; or a rebuilt decision with a difference that has no traceable cause |
@@ -47,6 +47,14 @@ companies cannot pass, even with type accuracy above 98%.
 SEC verification (section 6) must also pass.
 
 ## 2. Security-type thresholds: denominators and weighting
+
+> **Superseded in detail by `acceptance_threshold_rationale.md`**, which prevails where they differ:
+> - the 813 confirmed common stocks are split into 303 membership-relevant (100%) and 510 others
+>   (99%);
+> - the 76 large ADRs, ETFs and unknown-type securities are zero-tolerance in the critical
+>   direction;
+> - the 36-ADR threshold is a screen only;
+> - the single 3-session delisting tolerance is replaced by three separate date comparisons.
 
 The old "more than 2% of established types" rule is replaced by these:
 
@@ -138,7 +146,7 @@ our record; the PASS criterion; and the class a mismatch falls into.
 **Reproducible:**
 - The 100 bars are drawn with seed 20261129 from a fixed ordering. A regeneration is
   byte-identical.
-- `difficult_cases.tsv`: sha256 `2b854166…`.
+- `difficult_cases.tsv`: sha256 `74543e00…`.
 - Raw sample values: sha256 `12f70457…`, kept outside git in `data/phase1m/sample_bar_values.tsv`
   (verified not tracked).
 

@@ -145,6 +145,14 @@ def main() -> int:
     check("no missing-CIK security was ever a member",
           all(db.execute("select count(*) from membership where member = 1 and security_id = ?", (int(r["security_id"]),)).fetchone()[0] == 0 for r in cik))  # fmt: skip
 
+    frozen = ROOT / "research/plans/acceptance_rules_frozen.txt"
+    for line in frozen.read_text().splitlines():
+        parts = line.split()
+        if len(parts) == 2 and len(parts[0]) == 64:
+            check(
+                f"frozen rules unchanged: {Path(parts[1]).name}", sha(ROOT / parts[1]) == parts[0]
+            )
+
     width = max(len(n) for n, *_ in results)
     for name, ok, detail in results:
         print(f"{'OK  ' if ok else 'FAIL'} {name:{width}}  {detail}")

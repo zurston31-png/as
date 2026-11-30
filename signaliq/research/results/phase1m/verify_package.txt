@@ -1,4 +1,4 @@
-OK   test set checksum = recorded                                     2b85416659980128
+OK   test set checksum = recorded                                     74543e00689bf60e
 OK   sample values checksum = recorded                                12f704579073b0bf
 OK   sample values not tracked by git                                 
 OK   regenerated test set is byte-identical                           
@@ -20,5 +20,8 @@ OK   ended audit keeps event class and evidence sources
 OK   missing-CIK audit: 88 securities, all unresolved, none invented  
 OK   missing-CIK audit covers the 114 rows                            
 OK   no missing-CIK security was ever a member                        
+OK   frozen rules unchanged: acceptance_threshold_rationale.md        
+OK   frozen rules unchanged: provider_evaluation_plan.md              
+OK   frozen rules unchanged: difficult_cases.tsv                      
 
-22 of 22 checks passed
+25 of 25 checks passed

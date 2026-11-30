@@ -1,0 +1,20 @@
+1. Exact (Clopper-Pearson) 95% upper bound on the true error rate, given k errors in n confirmed cases
+   ever-members                                     n= 208 allowed=0:  0 errors -> 1.43%;  at the limit (0) -> 1.43%
+   common, confirmed                                n= 813 allowed=8:  0 errors -> 0.37%;  at the limit (8) -> 1.77%
+   ADR, confirmed                                   n=  36 allowed=1:  0 errors -> 7.98%;  at the limit (1) -> 12.51%
+   share-class pairs (7) + SEC-confirmed classes (6) n=  13 allowed=0:  0 errors -> 20.58%;  at the limit (0) -> 20.58%
+
+2. Last trade (our bars) vs Form 25 filing date, the 97 ended securities with a Form 25 (trading sessions)
+   n=97; min 0, p10 1, median 1, p90 15, max 54; distribution {0: 9, 1: 69, 2: 1, 3: 4, 6: 1, 11: 1, 12: 1, 13: 1, 15: 2, 16: 1, 20: 1, 22: 1, 25: 1, 35: 1, 37: 1, 46: 1, 54: 1}
+   (Form 25 removal takes effect 10 days after filing, so the official delisting effective date is about 7 sessions after the filing)
+
+3. Membership-relevant securities: eligible and ranked within the top 150 at some decision
+   ever members 208; ranked 101-150 at some decision but never a member 95; together 303
+   their types: {'common': 303}
+
+4. Non-common securities whose 63-session median reached the 150th eligible rank at some decision
+   (if a vendor wrongly typed one of these as common stock, it would be membership-relevant)
+   by our type: {'adr': 27, 'etf': 46, 'unknown': 3} of {'etf': 94, 'adr': 62, 'unknown': 21, 'partnership': 2, 'preferred': 1}
+   adr: ['ARM', 'ASML', 'AZN', 'BABA', 'BIDU', 'BILI', 'BNTX', 'BP', 'FUTU', 'GOTU', 'JD', 'JMIA', 'LI', 'LK', 'NIO', 'NTES', 'NVO', 'PBR', 'PDD', 'SE', 'SHEL', 'TAL', 'TME', 'TSM', 'VALE', 'VIPS', 'XPEV']
+   etf: ['BIL', 'BOIL', 'DIA', 'EWJ', 'FBTC', 'FNGU', 'GBTC', 'GLD', 'IAU', 'IBB', 'IBIT', 'IGV', 'IJH', 'IJR', 'JNK', 'LABU', 'MDY', 'NUGT', 'NVDL', 'PSQ', 'QLD', 'QQQ', 'SDOW', 'SDS', 'SH', 'SLV', 'SMH', 'SOXL', 'SOXS', 'SOXX', 'SPXL', 'SPXS', 'SPXU', 'SPY', 'SQQQ', 'SSO', 'TMF', 'TNA', 'TQQQ', 'TZA', 'UDOW', 'UPRO', 'USO', 'UVXY', 'VXX', 'XOP']
+   unknown: ['CRH', 'TVIX', 'UGAZ']
