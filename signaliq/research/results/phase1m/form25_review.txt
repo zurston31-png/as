@@ -1,0 +1,4 @@
+Form 25 records: 103 (97 securities); amended: 1
+by status: {'notice read, no effective date stated: CALCULATED': 33, 'notice index only: effective date CALCULATED': 66, 'effective date confirmed by the notice': 4}
+suspension date stated (a different event): 4
+securities with more than one Form 25 record: {'DISCA': 3, 'DISCK': 3, 'TCO': 2, 'TIF': 2}

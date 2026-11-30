@@ -1,0 +1,5 @@
+original list reproduced: 47 securities {'adr': 18, 'etf': 28, 'unknown': 1}
+revised: {'CONFIRMED on stored data': 47}
+   QQQ    etf     capable 59, clean 50, defect/repaired 9: CONFIRMED on stored data; IEX-only volume below the 100th member at every capable decision (a lower bound: proves nothing either way)
+   SPY    etf     capable 59, clean 50, defect/repaired 9: CONFIRMED on stored data; IEX-only volume reaches the 100th member at 21 of 59 capable decisions
+independent volume evidence: only IEX exchange data for SPY and QQQ is stored; none for the other 45
