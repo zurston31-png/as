@@ -48,13 +48,15 @@ SEC verification (section 6) must also pass.
 
 ## 2. Security-type thresholds: denominators and weighting
 
-> **Superseded in detail by `acceptance_threshold_rationale.md`**, which prevails where they differ:
-> - the 813 confirmed common stocks are split into 303 membership-relevant (100%) and 510 others
->   (99%);
-> - the 76 large ADRs, ETFs and unknown-type securities are zero-tolerance in the critical
->   direction;
-> - the 36-ADR threshold is a screen only;
-> - the single 3-session delisting tolerance is replaced by three separate date comparisons.
+> **Superseded in detail by `acceptance_threshold_rationale.md` (revision 2)**, which prevails where they differ:
+> - the 303 membership-relevant commons get 100% and the other 510 get 99%;
+> - 47 large ADRs, ETFs and unknown-type securities are shown capable of entering and are
+>   zero-tolerance; 29 are plausible only, investigated individually;
+> - the ADR rate is a screen;
+> - there are five separate delisting fields, each compared only with its own event (no windows);
+> - there is no price or volume tolerance where membership is at stake;
+> - UNRESOLVED is never a pass;
+> - the concise rules are R1-R15.
 
 The old "more than 2% of established types" rule is replaced by these:
 
@@ -199,19 +201,26 @@ The missing CIKs are audited in section 9.
      own `permaticker`?
    - What are all values of `category`, and how are ADRs, preferred shares, ETFs, warrants, units
      and rights identified?
-7. **Prices.**
+7. **Date fields.**
+   - For each date field you provide, which event does it record: the last exchange trading day,
+     the Form 25 filing date, the delisting effective date, the end of OTC trading, or an internal
+     inactive date?
+   - Is OTC trading after delisting included in your prices, and is it marked as such?
+8. **Prices.**
    - Are unadjusted daily open, high, low, close and volume available for 2016-2024, for active
      and delisted securities, alongside adjusted prices?
    - Is the volume consolidated across all US venues?
-8. **Licensing.**
+   - Which session definition, closing price (official closing auction or last sale), and odd-lot
+     treatment apply?
+9. **Licensing.**
    - Under which licence may a business use the data for internal research and backtesting?
    - May we offer a **paid product** whose outputs derive from the data (rankings, signals,
      universe membership, performance statistics) without redistributing raw data? What
      attribution is required?
    - Is any display or redistribution of raw data in that product permitted, and on what terms?
-9. **Retention.** After a subscription ends, may we keep and use delivered data to reproduce past
+10. **Retention.** After a subscription ends, may we keep and use delivered data to reproduce past
    results?
-10. **Evaluation and price.**
+11. **Evaluation and price.**
     - Is there an evaluation licence or sample, and what may we do with its results?
     - The price for (a) internal research only and (b) research plus a paid product built on
       derived data.

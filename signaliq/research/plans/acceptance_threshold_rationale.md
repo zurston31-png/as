@@ -1,91 +1,161 @@
-# Acceptance threshold rationale (to be frozen before any vendor data is seen)
+# Acceptance threshold rationale (revision 2: for review; the freeze is NOT active)
 
-Every number below is measured from stored data (`research/results/phase1m/threshold_evidence.txt`)
-or follows from the consequence of an error. Once you approve it, the rules are frozen
-(`acceptance_rules_frozen.txt`). A later change needs a new, dated version with its reason,
-written **before** any vendor result is looked at.
+Every number is measured from stored data:
+- `research/results/phase1m/threshold_evidence.txt` (bounds, Form 25 gaps, the 303 set);
+- `research/results/phase1m/threshold_evidence_v2.txt` (the 76 split, cutoff sensitivity).
 
-**What the checks so far do and don't show:**
-- The package's 22 of 22 checks show the test set is **reproducible and internally consistent**.
-- The 994 passing tests show the **software passes its current tests**.
-- **Neither shows that the historical universe is complete or that the data is accurate.** Only
-  independent data can show that, and these thresholds decide whether a source qualifies.
+**The freeze stays a candidate until you approve it explicitly** (section 7).
 
-## 1. Three principles
+**What the checks so far show:** the package's checks show the test set is reproducible and
+internally consistent, and the 994 tests show the software passes its current tests. **Neither
+shows the historical universe is complete or accurate.** Only independent data can, and these
+rules decide whether a source qualifies.
 
-1. **Thresholds apply only to independently confirmed cases** (our type confirmed by two or more
-   agreeing sources, or resolved by the documented rules).
-   - A disagreement on a single-source case is not counted for or against the vendor. It is
-     recorded and settled with SEC evidence.
-   - If the vendor proves right, that is a finding about our data, and it is reported.
-2. **Where an error changes the universe, the tolerance is zero.** It is a hard failure,
-   whatever the sample size and whatever the vendor scores elsewhere.
-3. **A pass on a small sample is a screen, not a proof.** Each threshold below states what a pass
-   proves, as an exact 95% upper bound on the vendor's true error rate (Clopper-Pearson).
+## 1. Principles
 
-## 2. Type thresholds
+1. **The vendor is never the authority on whether the vendor is right.** Disagreements are settled
+   only by independent evidence, in this order:
+   1. SEC filings (Form 25, 8-K, cover pages);
+   2. exchange records;
+   3. historical data sourced independently of the vendor.
 
-| Category | Confirmed cases (n) | Rule | What a pass proves (95% upper bound on true error) | Why |
+   Our Alpaca data is independent of the vendor but is **not ground truth**. Where Alpaca and the
+   vendor disagree and nothing else settles it, the case is **UNRESOLVED**.
+2. **Every disagreement is investigated individually** and written down: the case, both values,
+   the evidence consulted, and the outcome.
+3. **Four outcomes:**
+   - **PASS:** agrees, and is confirmed by independent evidence where our record is confirmed.
+   - **CONDITIONAL:** a known limitation with a written, defensible treatment, only where the
+     rules allow it.
+   - **FAIL:** a critical requirement not met.
+   - **UNRESOLVED:** no independent evidence settles it. **UNRESOLVED is never a pass.**
+4. **Thresholds apply only to independently confirmed cases.** A single-source case is never
+   scored for or against the vendor: it is investigated, and is PASS, FAIL (if independent
+   evidence shows the vendor wrong) or UNRESOLVED.
+5. **Where an error can change the universe, the tolerance is zero.**
+6. **A pass on a small sample is a screen, not a proof.** Each threshold states what a pass proves
+   (exact 95% upper bound on the true error rate).
+7. **Passing the test cases validates those cases only,** not the completeness of the whole
+   historical universe. Completeness comes from the 59 rebuilds plus the SEC layer, and is reported
+   as such.
+
+## 2. Types
+
+### The 76 large non-common securities, split by evidence
+
+The test: their own 63-session median (stored Alpaca SIP raw bars) against each decision's
+cutoffs.
+
+| Group | Count | Evidence | Rule |
+| --- | --- | --- | --- |
+| **Shown capable of entering the top 100** | **47**: 18 ADRs (BABA 59 decisions, TSM 55, PDD 46, ASML 38, NIO 34, JD 30, SE 21, BIDU 16, ARM 9, BNTX 6, VALE 5, FUTU 4, BILI 3, XPEV 3, AZN 2, LK 2, LI 2, NVO 1); 28 ETFs (DIA, GLD, QQQ, SPY, TQQQ 59 each; SQQQ 57; SMH 53; JNK 49; SPXL 41; SOXL 40; XOP 34; VXX 27; SOXS 25; TNA 25; UVXY 23; BIL 19; SLV 16; SOXX 13; SPXS 10; SH 9; NVDL 7; UPRO 6; EWJ 5; SPXU 5; IBIT 5; SDS 3; MDY 2; TZA 2); 1 of unknown type (TVIX, 4) | stored volume reached the actual 100th member's median at those decisions, **and** every other eligibility condition held (a trade and a raw close of at least $5 on the decision day, 126 sessions of history, 50 active sessions in the window). Only the type keeps them out | **Zero tolerance.** If the vendor types one as common stock: FAIL if independent evidence shows the vendor is wrong; UNRESOLVED if no independent evidence exists. **Never accepted on the vendor's word** |
+| **Plausible candidates only** | **29**: 9 ADRs (BP, GOTU, JMIA, NTES, PBR, SHEL, TAL, TME, VIPS), 18 ETFs (BOIL, FBTC, FNGU, IAU, IBB, IGV, IJH, IJR, LABU, NUGT, PSQ, QLD, SDOW, SSO, TMF, UDOW, USO; plus GBTC, whose volume reached the 100th member but which failed another eligibility condition), 2 of unknown type (CRH, UGAZ) | reached the 150th eligible rank, never the 100th member (best 0.71-0.98x), or failed another condition | **Investigated individually.** A type disagreement is settled by independent evidence. It is **not described as a membership threat**; its effect, if any, appears in the rebuild of the decisions (section 4) |
+
+### The other type rules
+
+| Category | n (confirmed) | Rule | What a pass proves (95% upper bound on error) |
+| --- | --- | --- | --- |
+| **Membership-relevant common stocks** (208 ever members + 95 ranked 101-150) | **303** | **100%**. Each disagreement settled independently: vendor wrong = FAIL; we are wrong = a reported membership correction; no evidence = UNRESOLVED | 0 errors in 208 members: 1.43% |
+| **Other confirmed common stocks** | **510** | **99%**: at most 5 confirmed vendor errors (each investigated) | 0 errors: 0.59%; 5 errors: 2.05% |
+| **Confirmed ADRs** (outside the 47) | 36 confirmed in all | **97%: a screen only.** Not reported as evidence of accurate ADR typing | 0 errors: 7.98%; 1 error: 12.51% |
+| **ETFs** (outside the 47) | 2 confirmed, 92 single-source | no rate; each disagreement settled individually | n/a |
+| **Share classes** | 13, extended by every pair the SEC layer finds | **100% distinguished**. A merged class is a FAIL (identity) | 0 errors in 13: 20.58%. Too small to prove anything alone, hence an identity rule plus the SEC extension |
+| **Our unknown types** | 21 (18 outside the 47) | not scored; the vendor's type is recorded, then settled independently | n/a |
+
+**Identity errors (merged companies or share classes, or a security split across a rename) are a
+FAIL at any accuracy.** They are never part of a type rate.
+
+## 3. Delisting: five separate fields, each compared only with its own event
+
+**No broad window may excuse a mismatch on a different event.** The vendor must state which event
+each of its date fields means. A field whose meaning is not documented is **UNRESOLVED**, never
+matched to whichever date is closest.
+
+| Field | Definition | Our independent reference | How it is verified | Comparison |
 | --- | --- | --- | --- | --- |
-| **Membership-relevant common stocks**: ever a member (208), or ranked 101-150 at some decision (95) | **303** | **100%**. Any disagreement is investigated with SEC evidence. A confirmed vendor error is a FAIL; a confirmed error of ours is reported as a membership correction | 0 errors in the 208 members: at most **1.43%** | A wrong type here changes who is in the top 100, directly or at the margin. A large pool of ordinary stocks cannot dilute an error in this set: it is judged alone |
-| **Other confirmed common stocks** | **510** (813 confirmed minus 303) | **99%**: at most 5 disagreements, each investigated individually | 0 errors: **0.59%**; 5 errors: **2.05%** | These affect the pool, not current membership. One percent leaves room for genuine classification disputes (e.g. REIT or tracking-stock edge cases) without hiding a pattern; every disagreement is still listed |
-| **Non-common securities large enough to matter**: 27 ADRs, 46 ETFs, 3 of unknown type whose 63-session median reached the 150th eligible rank at some decision | **76** | **0 tolerance in the critical direction.** If the vendor types any of them as common stock and SEC evidence confirms the vendor is wrong, it is a FAIL: that error would admit a fund or an ADR to the universe | n/a (each case judged) | These are the securities where a type error would actually change membership (e.g. TSM, ASML, BABA, PDD, NVO; SPY, QQQ, TQQQ) |
-| **Other confirmed ADRs** | **36** (all confirmed ADRs; those also in the 76 are judged by that row first) | **97%: at most 1 disagreement. A screen only** | 0 errors: up to **7.98%**; 1 error: up to **12.51%** | 36 cases cannot prove good ADR classification. They can only catch a vendor that is plainly bad. Strength comes from the critical row above and from the SEC check: 20-F covers list the ADS. Passing this row is **not** reported as evidence of accurate ADR typing |
-| **ETFs** (outside the 76) | 2 confirmed, 92 single-source | no percentage. Disagreements recorded and settled with SEC evidence | n/a | Too few confirmed cases for any rate |
-| **Share classes** | **13**: the 7 pairs and the 6 SEC-confirmed common classes, extended by every class pair the SEC verification finds | **100% distinguished: a hard failure** (H3) | 0 errors in 13: up to **20.58%**. **The sample is too small to prove anything by itself**; that is why it is a zero-tolerance identity rule, and why the SEC layer must add every registered class pair to the denominator | A merged share class is an identity error, not a classification dispute. It corrupts every window it touches |
-| **Our unknown-type securities** | 21 (18 outside the 76) | not scored; the vendor's type is new evidence | n/a | We have no confirmed type to compare with |
+| **1. Last exchange trading date** | the last session with a regular-way trade on a US exchange | our last session with a real trade in the consolidated SIP bars (stored) | the SIP record is independent of the vendor. Where the vendor's date differs, the exchange's suspension or delisting notice (SEC filing, Form 25 text) is checked | **exact** (0 sessions). Earlier than ours: FAIL for the 117 confirmed ended securities (it would drop real trading from a window). Later than ours: must be explained by field 4, else FAIL. No independent evidence either way: UNRESOLVED |
+| **2. Form 25 filing date** | the date the exchange filed Form 25 with the SEC | the Form 25 filing in EDGAR (stored for 97 of 153: `exit_evidence`) | EDGAR's filing record | **exact**, if the vendor states its date is the filing date |
+| **3. Form 25 effective date** | the date the removal from listing takes effect: 10 days after filing under Rule 12d2-2(d)(1), unless the notice states otherwise | derived from field 2. Marked **derived** until checked against the notice text where stored | the notice text; otherwise the rule | **exact**, if the vendor states its date is the effective date |
+| **4. OTC trading period** | trading after exchange delisting, on OTC markets | **none stored**: the consolidated SIP covers exchange-listed trading, not OTC | only independent OTC data | a vendor's OTC period is **UNRESOLVED** unless independently confirmed. It can explain a later field 1 only once confirmed |
+| **5. Vendor inactive date** | when the vendor marked the security inactive | none: an administrative date | consistency only: not before the vendor's own last price date | never compared with our data, never used as evidence of a market event |
 
-**Identity errors are never part of a type rate.** A merged company or a merged share class
-(H2, H3) fails the vendor even at 100% type accuracy.
+**Changes from revision 1:**
+- **Withdrawn:** the "within the filing-to-effective window" rule (it let a date for one event pass
+  for another) and the 10-session rule for cases without a Form 25.
+- **Without a Form 25:** field 1 is compared exactly, and the official delisting date is
+  UNRESOLVED unless independent official evidence exists.
 
-## 3. Delisting dates: three different events, three comparisons
+**Measured context:** the gap from our last trade to the Form 25 filing, for the 97 with a notice,
+is median 1 session, 90th percentile 15, maximum 54. These are different events. That is why each
+is compared only with itself.
 
-The proposed single "3 sessions" tolerance is withdrawn. It compared different events with one
-number.
+## 4. Price and volume tolerances, and the cutoff
 
-**Measured:** for the 97 ended securities with a Form 25, the gap from our last trade to the
-Form 25 filing was:
-- 0 sessions (9), 1 session (69), 2-6 sessions (6), and 11-54 sessions (13);
-- median 1, 90th percentile 15, maximum 54.
+**Measured:** at the 59 decisions, the gap between the 100th and 101st median is:
+- minimum 0.017% (2020-11-30, 2022-09-30), 10th percentile 0.057%, median 0.469%, maximum 2.66%.
 
-A Form 25 takes effect 10 calendar days after filing (about 7 sessions). The long tail is
-securities whose trading stopped well before the notice: suspensions, bankruptcies, late
-filings.
-
-| Comparison | Our reference | Vendor field | Rule | Why |
-| --- | --- | --- | --- | --- |
-| **(a) Last trading date** | our last session with a real trade (consolidated SIP bars) | the vendor's last price date | **exact: 0 sessions.** A later vendor date is CONDITIONAL only if it is shown to be over-the-counter trading after the exchange delisting. **An earlier vendor date is a FAIL** for the 117 confirmed cases: it would leave out real trading and shorten a median window | Both come from the consolidated tape of the same days. There is no measurement reason for any gap |
-| **(b) Official delisting date** | the Form 25 notice: its filing date and its effective date (filing + 10 calendar days) | the vendor's delisting or effective date | **within that window** (filing date to effective date, inclusive). Outside it, a FAIL for the 97 cases with a Form 25, unless the vendor's date matches another documented event (e.g. a trading suspension date from an SEC filing), which is then CONDITIONAL | Vendors record either the filing or the effective date. Both are official; anything else is not that event |
-| **(c) Vendor inactive date** | none (an administrative date) | when the vendor marked the security inactive | **consistency only**: it must not precede the vendor's own last price date. Not compared with our data | It records when the vendor updated its database, not a market event |
-| **Cases without a Form 25** (confirmed mergers or bankruptcies only) | the event date from the confirming 8-K / Alpaca record | the vendor's delisting date | within **10 sessions** after our last trade, otherwise CONDITIONAL with the vendor's reason recorded | Without an official notice there is no exact date to test against. Ten sessions spans the Form 25 effective lag measured above for the typical case. A bigger gap is investigated, not automatically failed, because the reference itself is weaker |
-| **Unexplained and single-source cases** | none confirmed | any | recorded as new evidence; never scored | We cannot test a vendor against a fact we do not have |
-
-## 4. The other zero-tolerance rules
-
-| Rule | Why zero |
+| Shift in one security's median | Decisions where it could swap ranks 100 and 101 |
 | --- | --- |
-| **All 59 decisions rebuilt** (H4), each difference traced to a cause | One untraceable difference means the vendor's universe and ours disagree for a reason nobody knows. That is the question this whole evaluation exists to answer |
-| **Renames and ticker reuse** (H2: 102 + 36 cases) | One identity error puts another company's prices into a security's window |
-| **Licence** (H6) | A paid SignalIQ built on data licensed only for internal research, or for personal use, would breach the licence whatever the data's quality |
-| **Unadjusted OHLCV** (H5) | The membership rule uses raw prices (the $5 filter) and raw volume. Adjusted data cannot reproduce it |
+| 0.5% | 32 of 59 |
+| 2% | 57 of 59 |
+| 2.5% (both tolerances together) | 58 of 59 |
 
-## 5. Price samples (G)
+**So no tolerance is acceptable where membership is at stake.**
 
-**Rule:** close within **0.5%** and volume within **2%** of our Alpaca SIP raw bar. A mismatch is
-CONDITIONAL with its cause recorded; the absence of unadjusted data is a FAIL (H5).
+| Use | Rule | Why |
+| --- | --- | --- |
+| **Membership decisions** (all 59, H4) | **no tolerance.** The decision is rebuilt from the vendor's listings and raw bars with our rule. **Every member difference is traced to the exact bars or listings that cause it.** Then the right value is settled by independent evidence: vendor wrong = FAIL; we are wrong = a reported correction; no evidence = the decision is **UNRESOLVED** for that member | a 0.02% data difference can change a member. A tolerance would hide exactly the errors that matter |
+| **The 100 random bars** (G; a data-definition screen, not a membership test) | close within **0.5%**, volume within **2%**. Any mismatch beyond that is investigated as a possible definition difference: official closing auction price vs last sale; whether odd lots, late or corrected trades count; consolidated vs primary-venue volume. **The bars inside the tolerance still enter the rebuilds with their exact values** | the screen only flags systematic definition differences, so we know what the vendor's numbers mean before the rebuilds. These are **not measured** vendor norms: no second source is stored to measure them. If the vendor's definitions differ, they are documented, and the rebuild shows whether membership changes |
+| **Comparison conditions** | identical sessions (the exchange calendar used by the membership rule), the same session definition (regular-hours daily bars), consolidated volume, **unadjusted** prices on both sides | the vendor must state its session, venue and adjustment conventions. Undocumented conventions mean UNRESOLVED |
 
-**Why these numbers:**
-- **Close:** consolidated closing prices should agree exactly. 0.5% leaves room only for a
-  different official-close convention, such as the closing auction price versus the last trade.
-- **Volume:** vendors differ legitimately on whether odd lots and some late or corrected trades
-  count. 2% covers that and no more.
-- **The real check is the cause:** a systematic pattern (many mismatches in one direction) is
-  investigated as a data-definition difference before any decision.
+**Expectation to state plainly:** because the cutoff is this fragile, an honest rebuild will
+probably show marginal member differences at some decisions that no independent source can
+settle. Those decisions are reported **UNRESOLVED at the margin**. They do not count as a vendor
+FAIL, and they do not pass.
 
-## 6. Freeze procedure
+## 5. Concise acceptance rules
 
-1. You approve this rationale and the package (`provider_evaluation_plan.md`).
-2. Both files' sha256 are recorded in `acceptance_rules_frozen.txt` and committed **before any
-   vendor data exists**. `verify_package.py` checks the frozen hashes on every run.
-3. A later change is a new, dated rules version with its reason, made before vendor results are
-   seen. The vendor report states which version it was judged by.
+| # | Rule | Denominator | Threshold | Result if not met |
+| --- | --- | --- | --- | --- |
+| R1 | Confirmed ended securities present, fields 1-3 exact per their definitions | 117 (87 confirmed events, 97 Form 25s; most both) | 100% | FAIL. UNRESOLVED where no independent evidence |
+| R2 | Renames: one id across each change | 102 | 100% | FAIL |
+| R3 | Ticker reuse: each ticker-date attributed to the right security | 36 | 100% | FAIL |
+| R4 | Share classes kept separate, SEC-confirmed classes present | 13 + every pair the SEC layer finds | 100% | FAIL |
+| R5 | All 59 decisions rebuilt, every member difference traced to bars or listings | 59 | 100% rebuilt and traced | FAIL if not rebuilt or not traced; a traced difference with no independent evidence = UNRESOLVED |
+| R6 | Membership-relevant common stocks typed common | 303 | 100% | FAIL (vendor wrong) / correction (we are wrong) / UNRESOLVED |
+| R7 | Large non-common securities not typed common | 47 shown capable | 0 vendor errors | FAIL / UNRESOLVED |
+| R8 | Plausible large non-common securities | 29 | investigated individually | effect via R5 |
+| R9 | Other confirmed common stocks | 510 | 99% (at most 5 confirmed vendor errors) | FAIL |
+| R10 | Confirmed ADRs (screen) | 36 | 97% (at most 1) | FAIL; a pass is not proof |
+| R11 | ETFs, preferred, partnership, our unknown types | 94 + 3 + 21 | no rate; each settled independently | PASS / FAIL / UNRESOLVED per case |
+| R12 | Unadjusted daily OHLCV and volume available | n/a | required | FAIL |
+| R13 | Random-bar screen | 100 | 0.5% close, 2% volume | investigated; definitions documented; never a membership tolerance |
+| R14 | Licence: business research, a paid product on derived data, retention | n/a | written permission | FAIL |
+| R15 | Every disagreement | all | investigated individually, written down | an uninvestigated disagreement makes the evaluation incomplete |
+
+**Accepted** = zero FAIL, every CONDITIONAL written down, and the SEC layer passed. **Every
+UNRESOLVED case is listed.** An UNRESOLVED case in R1-R7 blocks acceptance until it is resolved or
+you decide that case explicitly, in writing.
+
+## 6. Unresolved-case treatment
+
+- UNRESOLVED is a result of its own, **never counted as a pass**.
+- An UNRESOLVED case in a zero-tolerance rule (R1-R7) blocks acceptance until resolved or until
+  you decide it case by case. Each such decision is recorded with its reason.
+- Decisions with UNRESOLVED marginal members are labelled in every report, like the three
+  uncertain decisions today.
+
+## 7. Freeze: candidate, not active
+
+`acceptance_rules_frozen.txt` lists the files the freeze covers and their sha256:
+- this rationale;
+- the evaluation package;
+- the test set;
+- the verification script;
+- the test-set generator.
+
+`verify_package.py` checks them on every run.
+
+**The freeze becomes active only on your explicit approval.** After that, a frozen file is never
+modified in place. A change is a new, dated version with its reason, made before any vendor result
+is seen, and the vendor report names the version it was judged by.

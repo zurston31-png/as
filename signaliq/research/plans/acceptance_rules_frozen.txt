@@ -1,7 +1,10 @@
-Acceptance rules, version 1. Frozen candidate: binding once you approve it, and before any vendor data exists.
-Recorded 2026-11-30T17:25Z. No vendor data has been requested or seen.
-A change needs a new, dated version with its reason, made before vendor results are looked at.
+Acceptance rules, revision 2. FREEZE CANDIDATE: NOT ACTIVE.
+Becomes binding only on the owner's explicit approval, and before any vendor data exists.
+Recorded 2026-11-30T22:17Z. No vendor has been contacted; no vendor data has been requested or seen.
+After activation a covered file is never modified in place: a change is a new, dated version with its reason.
 
-e85d3f16e618468785ae13e4ae2a1f664e2319facbf998cb85cd90a05ce9dfd6  research/plans/acceptance_threshold_rationale.md
-b721ad2f4ef02ac17a2af4903c1268eecabd769880e0096d1e59e9a66330ca23  research/plans/provider_evaluation_plan.md
+ccce1ae181f2d774dc8d6237d8b62c1ab53b3a56de95ea5632329c65eaa4d16e  research/plans/acceptance_threshold_rationale.md
+a16fbe2cd9123111a5295d3173f2df63e3333155f05a943bd9360757ea839b74  research/plans/provider_evaluation_plan.md
 74543e00689bf60e252b86383b5e3f2add80a62a2aeec21ca525a7785fd212ee  research/results/phase1m/difficult_cases.tsv
+a1d93be8d5a2ca2ad979efcdeaffda57bf192c16009b14c273ba9106d60da8a7  research/results/phase1m/scripts/verify_package.py
+d65f2c585672b23a8050626c4aeb3dd2e296458a515f8d97e0b3453738d77ae3  research/results/phase1m/scripts/difficult_cases.py

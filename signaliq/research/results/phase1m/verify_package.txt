@@ -23,5 +23,7 @@ OK   no missing-CIK security was ever a member
 OK   frozen rules unchanged: acceptance_threshold_rationale.md        
 OK   frozen rules unchanged: provider_evaluation_plan.md              
 OK   frozen rules unchanged: difficult_cases.tsv                      
+OK   frozen rules unchanged: verify_package.py                        
+OK   frozen rules unchanged: difficult_cases.py                       
 
-25 of 25 checks passed
+27 of 27 checks passed
