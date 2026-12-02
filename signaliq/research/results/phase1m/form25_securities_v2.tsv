@@ -1,0 +1,98 @@
+security_id	symbol	our_type	notices	form25_result	best_evidence	filing_date	stated_effective	stated_suspension	effective_date_status
+8	ABMD	common	1	own class	2 unique title	2022-12-22	-	-	calculated only
+10	ACC	common	1	own class	2 unique title	2022-08-10	-	-	calculated only
+19	AGN	common	1	own class	2 unique title	2020-05-11	-	-	calculated only
+22	AAIC	common	1	own class	1 direct	2023-12-14	-	-	calculated only
+29	ALXN	common	1	own class	2 unique title	2021-07-21	-	-	calculated only
+53	ATVI	common	1	own class	2 unique title	2023-10-13	-	-	calculated only
+64	BBBY	common	1	own class	2 unique title	2023-07-10	July 20, 2023	May 3, 2023	confirmed by own-class notice
+93	CCXI	common	1	own class	2 unique title	2022-10-20	-	-	calculated only
+96	CELG	common	1	own class	2 unique title	2019-11-20	-	-	calculated only
+97	CERN	common	1	own class	2 unique title	2022-06-08	-	-	calculated only
+101	CHK	common	1	own class	2 unique title	2020-07-20	-	-	calculated only
+108	CLR	common	1	own class	2 unique title	2022-11-23	-	-	calculated only
+120	CONE	common	1	own class	2 unique title	2022-03-25	-	-	calculated only
+137	CTLT	common	1	own class	2 unique title	2024-12-18	-	-	calculated only
+139	CTXS	common	1	own class	2 unique title	2022-09-30	-	-	calculated only
+142	CY	common	1	own class	2 unique title	2020-04-16	-	-	calculated only
+144	CZR	common	1	own class	2 unique title	2020-07-20	-	-	calculated only
+158	DISCA	common	3	own class	1 direct	2022-04-08	-	-	calculated only
+159	DISCK	common	3	own class	1 direct	2022-04-08	-	-	calculated only
+166	DRE	common	1	own class	2 unique title	2022-10-03	-	-	calculated only
+192	ETFC	common	1	own class	2 unique title	2020-10-02	-	-	calculated only
+213	MNDT	common	1	own class	2 unique title	2022-09-12	-	-	calculated only
+225	GBT	common	1	own class	2 unique title	2022-10-05	-	-	calculated only
+238	GOLD	adr	1	own class	2 unique title	2018-12-31	-	-	calculated only
+246	GWPH	adr	1	own class	2 unique title	2021-05-05	-	-	calculated only
+258	HR	common	1	own class	2 unique title	2022-07-21	-	-	calculated only
+262	HTZ	common	1	own class	2 unique title	2020-10-30	-	-	calculated only
+266	HZNP	common	1	own class	2 unique title	2023-10-06	-	-	calculated only
+313	KSU	common	1	own class	2 unique title	2021-12-14	-	-	calculated only
+349	MNTA	common	1	own class	2 unique title	2020-10-01	-	-	calculated only
+370	MXIM	common	1	own class	2 unique title	2021-08-26	-	-	calculated only
+371	MYOK	common	1	own class	1 direct	2020-11-17	-	-	calculated only
+402	OAS	common	1	own class	1 direct	2020-10-27	November 6, 2020	-	confirmed by own-class notice
+423	PFPT	common	1	own class	1 direct	2021-08-31	-	-	calculated only
+441	PXD	common	1	own class	2 unique title	2024-05-03	-	-	calculated only
+450	QTS	common	1	another class only	-	-	-	-	not applicable
+462	RTN	common	1	own class	2 unique title	2020-04-03	-	-	calculated only
+465	S	common	1	own class	2 unique title	2020-04-01	-	-	calculated only
+468	SAVE	common	1	own class	2 unique title	2024-12-05	-	-	calculated only
+479	SE	common	1	own class	2 unique title	2017-02-27	-	-	calculated only
+481	TMX	common	1	own class	2 unique title	2022-10-12	-	-	calculated only
+482	SGEN	common	1	own class	2 unique title	2023-12-14	-	-	calculated only
+487	SIVB	common	1	own class	2 unique title	2023-05-02	May 12, 2023	March 28, 2023	confirmed by own-class notice
+492	SNOW	common	1	own class	2 unique title	2017-08-01	-	-	calculated only
+499	SPLK	common	1	own class	2 unique title	2024-03-18	-	-	calculated only
+501	SPWR	common	1	own class	1 direct	2024-09-20	September 30, 2024	August 16, 2024	confirmed by own-class notice
+513	STI	common	1	own class	1 direct	2019-12-09	-	-	calculated only
+529	TCO	common	2	another class only	-	-	-	-	not applicable
+538	TIF	common	2	own class	2 unique title	2021-01-07	-	-	calculated only
+546	MMAT	common	1	own class	2 unique title	2024-09-20	September 30, 2024	August 21, 2024	confirmed by own-class notice
+557	TWTR	common	1	own class	2 unique title	2022-10-28	-	-	calculated only
+584	VMW	common	1	own class	1 direct	2023-11-22	-	-	calculated only
+593	WCG	common	1	own class	2 unique title	2020-01-24	-	-	calculated only
+600	WMGI	common	1	own class	2 unique title	2020-11-12	-	-	calculated only
+611	XLNX	common	1	own class	2 unique title	2022-02-14	-	-	calculated only
+623	ZNGA	common	1	own class	1 direct	2022-05-23	-	-	calculated only
+659	AYX	common	1	own class	2 unique title	2024-03-19	-	-	calculated only
+672	AABA	unknown	1	UNRESOLVED (class match not established)	-	-	-	-	not applicable
+680	BKI	common	1	own class	2 unique title	2023-09-05	-	-	calculated only
+715	AVLR	common	1	own class	2 unique title	2022-10-19	-	-	calculated only
+722	SOLO	common	1	own class	2 unique title	2024-03-26	-	-	calculated only
+724	BBIG	common	1	own class	2 unique title	2023-10-12	October 23, 2023	July 28, 2023	confirmed by own-class notice
+725	PRNB	common	1	own class	2 unique title	2020-09-28	-	-	calculated only
+728	FTCH	common	1	own class	2 unique title	2023-12-20	-	-	calculated only
+729	FSR	common	1	own class	2 unique title	2024-04-10	-	-	calculated only
+730	PLAN	common	1	own class	2 unique title	2022-06-22	-	-	calculated only
+732	LOGC	common	1	own class	2 unique title	2022-11-16	-	-	calculated only
+734	VLDR	common	1	own class	2 unique title	2023-02-13	-	-	calculated only
+736	APHA	common	1	own class	1 direct	2021-04-30	-	-	calculated only
+744	SWAV	common	1	own class	2 unique title	2024-05-31	-	-	calculated only
+759	LK	adr	1	own class	2 unique title	2020-07-01	July 13, 2020	-	confirmed by own-class notice
+768	WORK	common	1	own class	2 unique title	2021-07-21	-	-	calculated only
+769	CHNG	common	1	own class	2 unique title	2022-10-03	-	-	calculated only
+770	MORF	common	1	own class	2 unique title	2024-08-16	-	-	calculated only
+771	KRTX	common	1	own class	2 unique title	2024-03-18	-	-	calculated only
+773	LVGO	common	1	own class	2 unique title	2020-10-30	-	-	calculated only
+800	PPD	common	1	own class	1 direct	2021-12-08	-	-	calculated only
+814	OSH	common	1	own class	2 unique title	2023-05-02	-	-	calculated only
+820	PSAC	common	1	another class only	-	-	-	-	not applicable
+843	VTIQ	common	1	own class	2 unique title	2022-12-09	-	-	calculated only
+847	RXDX	common	1	own class	2 unique title	2023-06-16	-	-	calculated only
+853	ALF	common	1	own class	2 unique title	2022-10-27	November 7, 2022	-	confirmed by own-class notice
+913	BTU	common	1	own class	2 unique title	2016-05-04	-	-	calculated only
+921	CLVS	common	1	own class	2 unique title	2022-12-29	January 9, 2023	-	confirmed by own-class notice
+925	CXO	common	1	own class	2 unique title	2021-01-19	-	-	calculated only
+927	DOC	common	1	own class	2 unique title	2024-03-01	-	-	calculated only
+954	IMGN	common	1	own class	2 unique title	2024-02-12	-	-	calculated only
+969	MYL	common	1	own class	2 unique title	2020-11-16	-	-	calculated only
+980	RSX	etf	1	own class	1 direct	2023-01-12	January 23, 2023	January 12, 2023	confirmed by own-class notice
+994	TLN	common	1	own class	2 unique title	2016-12-06	-	-	calculated only
+1005	XL	common	1	own class	1 direct	2018-09-12	-	-	calculated only
+1023	RIDE	common	1	own class	2 unique title	2023-07-27	August 7, 2023	July 7, 2023	confirmed by own-class notice
+1033	SI	common	1	own class	2 unique title	2023-05-11	-	-	calculated only
+1040	IIVI	preferred	1	own class	2 unique title	2023-07-03	-	-	calculated only
+1042	SGAM	common	1	another class only	-	-	-	-	not applicable
+1046	BETS	common	1	own class	2 unique title	2024-04-25	May 6, 2024	March 7, 2024	confirmed by own-class notice
+1055	RDBX	common	1	own class	2 unique title	2022-08-11	-	-	calculated only

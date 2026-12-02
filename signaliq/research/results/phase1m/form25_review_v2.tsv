@@ -1,0 +1,104 @@
+security_id	symbol	our_type	accession	form25_filed	kind	class_title	docs_read	class_evidence	link	filename_clue	stated_effective	stated_suspension	calculated_effective_never_evidence
+8	ABMD	common	0001354457-22-000772	2022-12-22	original	Common Stock	2	2 unique title	-	yes	-	-	2023-01-01
+10	ACC	common	0000876661-22-000619	2022-08-10	original	Common Stock	1	2 unique title	-	no	-	-	2022-08-20
+19	AGN	common	0000876661-20-000384	2020-05-11	original	Ordinary Shares	1	2 unique title	-	no	-	-	2020-05-21
+22	AAIC	common	0000876661-23-000970	2023-12-14	original	Class A Common Stock; 7.00% Series B Cumulative Perpetual Redeemable Preferred Stock; 8.250% Series C Fixed-to-Floating Rate Cumulative Redeemable Preferred Stock	1	1 direct	issuer filing 000095017023069882 links title to ticker	no	-	-	2023-12-24
+29	ALXN	common	0001354457-21-000820	2021-07-21	original	Common Stock	2	2 unique title	-	yes	-	-	2021-07-31
+53	ATVI	common	0001354457-23-000768	2023-10-13	original	Common Stock	2	2 unique title	-	no	-	-	2023-10-23
+64	BBBY	common	0001354457-23-000478	2023-07-10	original	Common stock	2	2 unique title	-	no	July 20, 2023	May 3, 2023	2023-07-20
+93	CCXI	common	0001354457-22-000581	2022-10-20	original	Common Stock	2	2 unique title	-	yes	-	-	2022-10-30
+96	CELG	common	0001354457-19-000613	2019-11-20	original	Common Stock	3	2 unique title	-	yes	-	-	2019-11-30
+97	CERN	common	0001354457-22-000333	2022-06-08	original	Common Stock	2	2 unique title	-	yes	-	-	2022-06-18
+101	CHK	common	0000876661-20-000569	2020-07-20	original	Common Stock; 6.625% SR NTS due 2020; 6.875% SR NTS due 2020; 6.125% SR NTS due 2021; 5.375% SR NTS due 2021; 4.875% Sr. Notes due 2022; 5.75% SR NTS due 2023; 4.5% Cumulative Conv. Preferred Stock	1	2 unique title	-	no	-	-	2020-07-30
+108	CLR	common	0000876661-22-001025	2022-11-23	original	Common Stock	1	2 unique title	-	no	-	-	2022-12-03
+120	CONE	common	0001354457-22-000200	2022-03-25	original	Common Stock	2	2 unique title	-	yes	-	-	2022-04-04
+137	CTLT	common	0000876661-24-001185	2024-12-18	original	Common Stock	1	2 unique title	-	no	-	-	2024-12-28
+139	CTXS	common	0001354457-22-000553	2022-09-30	original	Common Stock	2	2 unique title	-	yes	-	-	2022-10-10
+142	CY	common	0001354457-20-000146	2020-04-16	original	Common Stock	2	2 unique title	-	yes	-	-	2020-04-26
+144	CZR	common	0001354457-20-000344	2020-07-20	original	Common Stock	3	2 unique title	-	yes	-	-	2020-07-30
+158	DISCA	common	0001354457-22-000229	2022-04-08	original	Series A Common Stock	2	1 direct	issuer filing 000119312519152765 links title to ticker	yes	-	-	2022-04-18
+158	DISCA	common	0001354457-22-000230	2022-04-08	original	Series B Common Stock	2	3 unresolved	3 fitting class titles	no	-	-	2022-04-18
+158	DISCA	common	0001354457-22-000231	2022-04-08	original	Series C Common Stock	2	3 unresolved	3 fitting class titles	no	-	-	2022-04-18
+159	DISCK	common	0001354457-22-000229	2022-04-08	original	Series A Common Stock	2	3 unresolved	3 fitting class titles	no	-	-	2022-04-18
+159	DISCK	common	0001354457-22-000230	2022-04-08	original	Series B Common Stock	2	3 unresolved	3 fitting class titles	no	-	-	2022-04-18
+159	DISCK	common	0001354457-22-000231	2022-04-08	original	Series C Common Stock	2	1 direct	issuer filing 000119312519152765 links title to ticker	yes	-	-	2022-04-18
+166	DRE	common	0000876661-22-000803	2022-10-03	original	Common Stock	1	2 unique title	-	no	-	-	2022-10-13
+192	ETFC	common	0001354457-20-000554	2020-10-02	original	Common Stock	2	2 unique title	-	yes	-	-	2020-10-12
+213	MNDT	common	0001354457-22-000510	2022-09-12	original	Common stock	2	2 unique title	-	yes	-	-	2022-09-22
+225	GBT	common	0001354457-22-000558	2022-10-05	original	Common Stock	2	2 unique title	-	yes	-	-	2022-10-15
+238	GOLD	adr	0001354457-18-000548	2018-12-31	original	American Depositary Shares each represented by one Ordinary Share	2	2 unique title	-	yes	-	-	2019-01-10
+246	GWPH	adr	0001354457-21-000538	2021-05-05	original	American Depositary Shares	2	2 unique title	-	yes	-	-	2021-05-15
+258	HR	common	0000876661-22-000574	2022-07-21	original	Common Stock	1	2 unique title	-	no	-	-	2022-07-31
+262	HTZ	common	0000876661-20-001005	2020-10-30	original	Common Stock	1	2 unique title	-	no	-	-	2020-11-09
+266	HZNP	common	0001354457-23-000726	2023-10-06	original	Ordinary Shares	2	2 unique title	-	yes	-	-	2023-10-16
+313	KSU	common	0000876661-21-001748	2021-12-14	original	Common Stock	1	2 unique title	-	no	-	-	2021-12-24
+349	MNTA	common	0001354457-20-000548	2020-10-01	original	Common Stock	2	2 unique title	-	yes	-	-	2020-10-11
+370	MXIM	common	0001354457-21-000970	2021-08-26	original	Common Stock	2	2 unique title	-	no	-	-	2021-09-05
+371	MYOK	common	0001354457-20-000698	2020-11-17	original	Common Stock	2	1 direct	issuer filing 000156459020051420 links title to ticker	yes	-	-	2020-11-27
+402	OAS	common	0001354457-20-000638	2020-10-27	original	Common Stock	2	1 direct	issuer filing 000148615919000017 links title to ticker	no	November 6, 2020	-	2020-11-06
+423	PFPT	common	0001354457-21-000996	2021-08-31	original	Common Stock	2	1 direct	issuer filing 000119312521256543 links title to ticker	no	-	-	2021-09-10
+441	PXD	common	0000876661-24-000321	2024-05-03	original	Common Stock	1	2 unique title	-	no	-	-	2024-05-13
+450	QTS	common	0000876661-21-001268	2021-09-01	original	7.125% Series A Cumulative Redeemable Perpetual Preferred Stock	1	4 other class	-	no	-	-	2021-09-11
+462	RTN	common	0000876661-20-000291	2020-04-03	original	Common Stock	1	2 unique title	-	no	-	-	2020-04-13
+465	S	common	0000876661-20-000282	2020-04-01	original	Common Stock	1	2 unique title	-	no	-	-	2020-04-11
+468	SAVE	common	0000876661-24-001142	2024-12-05	original	Common Stock	1	2 unique title	-	no	-	-	2024-12-15
+479	SE	common	0000876661-17-000089	2017-02-27	original	Common Stock	1	2 unique title	-	no	-	-	2017-03-09
+481	TMX	common	0000876661-22-000822	2022-10-12	original	Common Stock	1	2 unique title	-	no	-	-	2022-10-22
+482	SGEN	common	0001354457-23-000938	2023-12-14	original	Common Stock	2	2 unique title	-	no	-	-	2023-12-24
+487	SIVB	common	0001354457-23-000327	2023-05-02	original	Common stock and preferred stock	2	2 unique title	-	no	May 12, 2023	March 28, 2023	2023-05-12
+492	SNOW	common	0000876661-17-000435	2017-08-01	original	Common Stock, $0.01 par value per share	1	2 unique title	-	no	-	-	2017-08-11
+499	SPLK	common	0001354457-24-000151	2024-03-18	original	Common Stock	2	2 unique title	-	no	-	-	2024-03-28
+501	SPWR	common	0001354457-24-000708	2024-09-20	original	Common stock	2	1 direct	issuer filing 000086777319000023 links title to ticker	no	September 30, 2024	August 16, 2024	2024-09-30
+513	STI	common	0000876661-19-001232	2019-12-09	original	Common Stock	1	1 direct	issuer filing 000075055619000143 links title to ticker	no	-	-	2019-12-19
+529	TCO	common	0000876661-20-001275	2020-12-29	original	6.500% Series J Cumulative Redeemable Preferred Stock	1	4 other class	-	no	-	-	2021-01-08
+529	TCO	common	0000876661-20-001276	2020-12-29	original	6.25% Series K Cumulative Redeemable Preferred Stock	1	4 other class	-	no	-	-	2021-01-08
+538	TIF	common	0000876661-21-000016	2021-01-07	original	Common Stock	1	2 unique title	-	no	-	-	2021-01-17
+538	TIF	common	0000876661-21-000024	2021-01-07	amended	Common Stock	1	2 unique title	-	no	-	-	2021-01-17
+546	MMAT	common	0001354457-24-000709	2024-09-20	original	Common stock	2	2 unique title	-	no	September 30, 2024	August 21, 2024	2024-09-30
+557	TWTR	common	0000876661-22-000890	2022-10-28	original	Common Stock	1	2 unique title	-	no	-	-	2022-11-07
+584	VMW	common	0000876661-23-000887	2023-11-22	original	Class A Common Stock	1	1 direct	issuer filing 000119312519161313 links title to ticker	no	-	-	2023-12-02
+593	WCG	common	0000876661-20-000047	2020-01-24	original	Common Stock	1	2 unique title	-	no	-	-	2020-02-03
+600	WMGI	common	0001354457-20-000681	2020-11-12	original	Ordinary Shares	2	2 unique title	-	no	-	-	2020-11-22
+611	XLNX	common	0001354457-22-000131	2022-02-14	original	Common Stock	2	2 unique title	-	no	-	-	2022-02-24
+623	ZNGA	common	0001354457-22-000311	2022-05-23	original	Class A Common Stock	2	1 direct	issuer filing 000119312522155012 links title to ticker	yes	-	-	2022-06-02
+659	AYX	common	0000876661-24-000195	2024-03-19	original	Class A Common Stock	1	2 unique title	-	no	-	-	2024-03-29
+672	AABA	unknown	0001354457-19-000499	2019-10-07	original	Common Stock	2	3 unresolved	our type unknown: only direct evidence can match	yes	-	-	2019-10-17
+680	BKI	common	0000876661-23-000696	2023-09-05	original	Common Stock	1	2 unique title	-	no	-	-	2023-09-15
+715	AVLR	common	0000876661-22-000861	2022-10-19	original	Common Stock	1	2 unique title	-	no	-	-	2022-10-29
+722	SOLO	common	0001354457-24-000204	2024-03-26	original	Common Stock	2	2 unique title	-	yes	-	-	2024-04-05
+724	BBIG	common	0001354457-23-000763	2023-10-12	original	Common stock	2	2 unique title	-	no	October 23, 2023	July 28, 2023	2023-10-22
+725	PRNB	common	0001354457-20-000530	2020-09-28	original	Common Stock	2	2 unique title	-	no	-	-	2020-10-08
+728	FTCH	common	0000876661-23-001010	2023-12-20	original	Class A ordinary shares	1	2 unique title	-	no	-	-	2023-12-30
+729	FSR	common	0000876661-24-000265	2024-04-10	original	Class A common stock	1	2 unique title	-	no	-	-	2024-04-20
+730	PLAN	common	0000876661-22-000504	2022-06-22	original	Common Stock	1	2 unique title	-	no	-	-	2022-07-02
+732	LOGC	common	0001354457-22-000651	2022-11-16	original	Common stock	2	2 unique title	-	yes	-	-	2022-11-26
+734	VLDR	common	0001354457-23-000085	2023-02-13	original	Common Stock & Warrant	2	2 unique title	-	no	-	-	2023-02-23
+736	APHA	common	0001354457-21-000531	2021-04-30	original	Common Shares	3	1 direct	issuer filing 000119312520201787 links title to ticker	yes	-	-	2021-05-10
+744	SWAV	common	0001354457-24-000366	2024-05-31	original	Common Stock	2	2 unique title	-	no	-	-	2024-06-10
+759	LK	adr	0001354457-20-000301	2020-07-01	original	American Depositary Shares	2	2 unique title	-	no	July 13, 2020	-	2020-07-11
+768	WORK	common	0000876661-21-001096	2021-07-21	original	Class A Common Stock	1	2 unique title	-	no	-	-	2021-07-31
+769	CHNG	common	0001354457-22-000557	2022-10-03	original	Common Stock	2	2 unique title	-	yes	-	-	2022-10-13
+770	MORF	common	0001354457-24-000577	2024-08-16	original	Common Stock	2	2 unique title	-	yes	-	-	2024-08-26
+771	KRTX	common	0001354457-24-000152	2024-03-18	original	Common Stock	2	2 unique title	-	yes	-	-	2024-03-28
+773	LVGO	common	0001354457-20-000658	2020-10-30	original	Common Stock	2	2 unique title	-	yes	-	-	2020-11-09
+800	PPD	common	0001354457-21-001427	2021-12-08	original	Common Stock	2	1 direct	ticker in notice text	no	-	-	2021-12-18
+814	OSH	common	0000876661-23-000369	2023-05-02	original	Common Stock	1	2 unique title	-	no	-	-	2023-05-12
+820	PSAC	common	0001354457-21-000826	2021-07-21	original	Property Solutions Acquisition Corp. Unit	2	4 other class	-	no	-	-	2021-07-31
+843	VTIQ	common	0001354457-22-000709	2022-12-09	original	Class A Common Stock, Warrant, and Unit	3	2 unique title	-	no	-	-	2022-12-19
+847	RXDX	common	0001354457-23-000406	2023-06-16	original	Common Stock	2	2 unique title	-	no	-	-	2023-06-26
+853	ALF	common	0001354457-22-000601	2022-10-27	original	Common Stock and warrant	2	2 unique title	-	no	November 7, 2022	-	2022-11-06
+913	BTU	common	0000876661-16-000954	2016-05-04	original	Common Stock	1	2 unique title	-	no	-	-	2016-05-14
+921	CLVS	common	0001354457-22-000797	2022-12-29	original	Common Stock	2	2 unique title	-	no	January 9, 2023	-	2023-01-08
+925	CXO	common	0000876661-21-000081	2021-01-19	original	Common Stock	1	2 unique title	-	no	-	-	2021-01-29
+927	DOC	common	0000876661-24-000123	2024-03-01	original	Common Shares of Beneficial Interest, $0.01 par value per share	1	2 unique title	-	no	-	-	2024-03-11
+954	IMGN	common	0001354457-24-000070	2024-02-12	original	Common Stock	2	2 unique title	-	yes	-	-	2024-02-22
+969	MYL	common	0001354457-20-000696	2020-11-16	original	Common Stock	3	2 unique title	-	yes	-	-	2020-11-26
+980	RSX	etf	0001417835-23-000004	2023-01-12	original	VanEck Russia ETF (RSX) and VanEck Russia Small-Cap ETF (RSXJ)	2	1 direct	ticker in notice text	no	January 23, 2023	January 12, 2023	2023-01-22
+994	TLN	common	0000876661-16-001452	2016-12-06	original	Common Stock	1	2 unique title	-	no	-	-	2016-12-16
+1005	XL	common	0000876661-18-000978	2018-09-12	original	Common Shares	1	1 direct	ticker in notice text	no	-	-	2018-09-22
+1023	RIDE	common	0001354457-23-000539	2023-07-27	original	Class A Common Stock	2	2 unique title	-	no	August 7, 2023	July 7, 2023	2023-08-06
+1033	SI	common	0000876661-23-000397	2023-05-11	original	Class A Common Stock and Depositary Shares	1	2 unique title	-	no	-	-	2023-05-21
+1040	IIVI	preferred	0000876661-23-000552	2023-07-03	original	6.00% Series A Mandatory Convertible Preferred Stock	1	2 unique title	-	no	-	-	2023-07-13
+1042	SGAM	common	0001354457-21-001209	2021-10-22	original	Seaport Global AcquisitionCorp. Units	3	4 other class	-	no	-	-	2021-11-01
+1046	BETS	common	0001354457-24-000300	2024-04-25	original	Common stock	2	2 unique title	-	no	May 6, 2024	March 7, 2024	2024-05-05
+1055	RDBX	common	0001354457-22-000457	2022-08-11	original	Class A Common Stock & Warrants	2	2 unique title	-	no	-	-	2022-08-21
