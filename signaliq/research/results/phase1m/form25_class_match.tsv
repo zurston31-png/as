@@ -1,0 +1,98 @@
+security_id	symbol	our_type	records	notice_class	matched_class	classes_named	r1_field2	fail_class_basis
+8	ABMD	common	1	own class	Common Stock	Common Stock	scored	Form 25 (own class)
+10	ACC	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+19	AGN	common	1	own class	Ordinary Shares	Ordinary Shares	scored	confirmed event
+22	AAIC	common	1	own class	Class A Common Stock; 7.00% Series B Cumulative Perpetual Redeemable Preferred Stock; 8.250% Series C Fixed-to-Floating Rate Cumulative Redeemable Preferred Stock	Class A Common Stock; 7.00% Series B Cumulative Perpetual Redeemable Preferred Stock; 8.250% Series C Fixed-to-Floating Rate Cumulative Redeemable Preferred Stock	scored	confirmed event
+29	ALXN	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+53	ATVI	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+64	BBBY	common	1	own class	Common stock	Common stock	scored	Form 25 (own class)
+93	CCXI	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+96	CELG	common	1	own class	Common Stock	Common Stock	scored	Form 25 (own class)
+97	CERN	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+101	CHK	common	1	own class	Common Stock; 6.625% SR NTS due 2020; 6.875% SR NTS due 2020; 6.125% SR NTS due 2021; 5.375% SR NTS due 2021; 4.875% Sr. Notes due 2022; 5.75% SR NTS due 2023; 4.5% Cumulative Conv. Preferred Stock	Common Stock; 6.625% SR NTS due 2020; 6.875% SR NTS due 2020; 6.125% SR NTS due 2021; 5.375% SR NTS due 2021; 4.875% Sr. Notes due 2022; 5.75% SR NTS due 2023; 4.5% Cumulative Conv. Preferred Stock	scored	confirmed event
+108	CLR	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+120	CONE	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+137	CTLT	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+139	CTXS	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+142	CY	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+144	CZR	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+158	DISCA	common	3	own class	Series A Common Stock	Series A Common Stock | Series B Common Stock | Series C Common Stock	scored	Form 25 (own class)
+159	DISCK	common	3	own class	Series C Common Stock	Series A Common Stock | Series B Common Stock | Series C Common Stock	scored	Form 25 (own class)
+166	DRE	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+192	ETFC	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+213	MNDT	common	1	own class	Common stock	Common stock	scored	confirmed event
+225	GBT	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+238	GOLD	adr	1	own class	American Depositary Shares each represented by one Ordinary Share	American Depositary Shares each represented by one Ordinary Share	scored	Form 25 (own class)
+246	GWPH	adr	1	own class	American Depositary Shares	American Depositary Shares	scored	confirmed event
+258	HR	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+262	HTZ	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+266	HZNP	common	1	own class	Ordinary Shares	Ordinary Shares	scored	confirmed event
+313	KSU	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+349	MNTA	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+370	MXIM	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+371	MYOK	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+402	OAS	common	1	own class	Common Stock	Common Stock	scored	Form 25 (own class)
+423	PFPT	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+441	PXD	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+450	QTS	common	1	another class only	-	7.125% Series A Cumulative Redeemable Perpetual Preferred Stock	not scored: own-class notice not stored	confirmed event
+462	RTN	common	1	own class	Common Stock	Common Stock	scored	Form 25 (own class)
+465	S	common	1	own class	Common Stock	Common Stock	scored	Form 25 (own class)
+468	SAVE	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+479	SE	common	1	own class	Common Stock	Common Stock	scored	Form 25 (own class)
+481	TMX	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+482	SGEN	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+487	SIVB	common	1	own class	Common stock and preferred stock	Common stock and preferred stock	scored	confirmed event
+492	SNOW	common	1	own class	Common Stock, $0.01 par value per share	Common Stock, $0.01 par value per share	scored	Form 25 (own class)
+499	SPLK	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+501	SPWR	common	1	own class	Common stock	Common stock	scored	confirmed event
+513	STI	common	1	own class	Common Stock	Common Stock	scored	Form 25 (own class)
+529	TCO	common	2	another class only	-	6.25% Series K Cumulative Redeemable Preferred Stock | 6.500% Series J Cumulative Redeemable Preferred Stock	not scored: own-class notice not stored	confirmed event
+538	TIF	common	2	own class	Common Stock; Common Stock	Common Stock	scored	confirmed event
+546	MMAT	common	1	own class	Common stock	Common stock	scored	confirmed event
+557	TWTR	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+584	VMW	common	1	own class	Class A Common Stock	Class A Common Stock	scored	confirmed event
+593	WCG	common	1	own class	Common Stock	Common Stock	scored	Form 25 (own class)
+600	WMGI	common	1	own class	Ordinary Shares	Ordinary Shares	scored	confirmed event
+611	XLNX	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+623	ZNGA	common	1	own class	Class A Common Stock	Class A Common Stock	scored	Form 25 (own class)
+659	AYX	common	1	own class	Class A Common Stock	Class A Common Stock	scored	confirmed event
+672	AABA	unknown	1	own class	Common Stock	Common Stock	scored	Form 25 (own class)
+680	BKI	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+715	AVLR	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+722	SOLO	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+724	BBIG	common	1	own class	Common stock	Common stock	scored	Form 25 (own class)
+725	PRNB	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+728	FTCH	common	1	own class	Class A ordinary shares	Class A ordinary shares	scored	Form 25 (own class)
+729	FSR	common	1	own class	Class A common stock	Class A common stock	scored	Form 25 (own class)
+730	PLAN	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+732	LOGC	common	1	own class	Common stock	Common stock	scored	confirmed event
+734	VLDR	common	1	own class	Common Stock & Warrant	Common Stock & Warrant	scored	confirmed event
+736	APHA	common	1	own class	Common Shares	Common Shares	scored	confirmed event
+744	SWAV	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+759	LK	adr	1	own class	American Depositary Shares	American Depositary Shares	scored	Form 25 (own class)
+768	WORK	common	1	own class	Class A Common Stock	Class A Common Stock	scored	confirmed event
+769	CHNG	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+770	MORF	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+771	KRTX	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+773	LVGO	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+800	PPD	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+814	OSH	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+820	PSAC	common	1	another class only	-	Property Solutions Acquisition Corp. Unit	not scored: own-class notice not stored	Form 25 of another class only: NOT a confirmed end
+843	VTIQ	common	1	own class	Class A Common Stock, Warrant, and Unit	Class A Common Stock, Warrant, and Unit	scored	Form 25 (own class)
+847	RXDX	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+853	ALF	common	1	own class	Common Stock and warrant	Common Stock and warrant	scored	Form 25 (own class)
+913	BTU	common	1	own class	Common Stock	Common Stock	scored	Form 25 (own class)
+921	CLVS	common	1	own class	Common Stock	Common Stock	scored	Form 25 (own class)
+925	CXO	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+927	DOC	common	1	own class	Common Shares of Beneficial Interest, $0.01 par value per share	Common Shares of Beneficial Interest, $0.01 par value per share	scored	confirmed event
+954	IMGN	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+969	MYL	common	1	own class	Common Stock	Common Stock	scored	confirmed event
+980	RSX	etf	1	own class	VanEck Russia ETF (RSX) and VanEck Russia Small-Cap ETF (RSXJ)	VanEck Russia ETF (RSX) and VanEck Russia Small-Cap ETF (RSXJ)	scored	Form 25 (own class)
+994	TLN	common	1	own class	Common Stock	Common Stock	scored	Form 25 (own class)
+1005	XL	common	1	own class	Common Shares	Common Shares	scored	Form 25 (own class)
+1023	RIDE	common	1	own class	Class A Common Stock	Class A Common Stock	scored	confirmed event
+1033	SI	common	1	own class	Class A Common Stock and Depositary Shares	Class A Common Stock and Depositary Shares	scored	Form 25 (own class)
+1040	IIVI	preferred	1	own class	6.00% Series A Mandatory Convertible Preferred Stock	6.00% Series A Mandatory Convertible Preferred Stock	scored	confirmed event
+1042	SGAM	common	1	another class only	-	Seaport Global AcquisitionCorp. Units	not scored: own-class notice not stored	Form 25 of another class only: NOT a confirmed end
+1046	BETS	common	1	own class	Common stock	Common stock	scored	Form 25 (own class)
+1055	RDBX	common	1	own class	Class A Common Stock & Warrants	Class A Common Stock & Warrants	scored	confirmed event

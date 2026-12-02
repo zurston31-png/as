@@ -1,0 +1,15 @@
+Exact two-sided sign test, p < 0.01: minimum bars in one direction, for n bars that differ
+  n= 10: at least 10 in one direction (100%); p = 0.0020
+  n= 15: at least 13 in one direction (87%); p = 0.0074
+  n= 20: at least 17 in one direction (85%); p = 0.0026
+  n= 25: at least 20 in one direction (80%); p = 0.0041
+  n= 30: at least 23 in one direction (77%); p = 0.0052
+  n= 40: at least 29 in one direction (72%); p = 0.0064
+  n= 50: at least 35 in one direction (70%); p = 0.0066
+  n= 60: at least 41 in one direction (68%); p = 0.0062
+  n= 80: at least 52 in one direction (65%); p = 0.0097
+  n=100: at least 64 in one direction (64%); p = 0.0066
+
+Tolerance breaches in one direction by chance (each bar breaching with prob q, direction 50/50):
+  breach rate 2%: P(at least 5 same-direction breaches in one direction) ~ 0.0069
+  breach rate 5%: P(at least 5 same-direction breaches in one direction) ~ 0.2125
