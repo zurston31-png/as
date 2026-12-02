@@ -1,0 +1,154 @@
+security_id	symbol	last_trade	event_class	outcome	outcome_status	form25_delisting	evidence_sources	model_exit_type
+8	ABMD	2022-12-21	merger or acquisition, single source	acquired	single_source	yes 2022-12-22 (own class, confirmed: issuer 12(b) list 000095017022021880: one common class under our ticker)	sec	unexplained
+10	ACC	2022-08-09	confirmed merger or acquisition	acquired_cash	confirmed	yes 2022-08-10 (own class, confirmed: issuer 12(b) list 000119312522216177: one common class under our ticker)	alpaca,sec	cash_merger
+19	AGN	2020-05-08	confirmed merger or acquisition	acquired_stock_and_cash	confirmed	yes 2020-05-11 (own class, confirmed: issuer 12(b) list 000114420419024034: one common class under our ticker)	alpaca,sec	stock_and_cash_merger
+22	AAIC	2023-12-13	confirmed merger or acquisition	acquired_stock_and_cash	confirmed	yes 2023-12-14 (own class, confirmed: issuer filing 000095017023069882 links title to ticker)	alpaca,sec	stock_and_cash_merger
+29	ALXN	2021-07-20	confirmed merger or acquisition	acquired_stock_and_cash	confirmed	yes 2021-07-21 (own class, confirmed: issuer 12(b) list 000089986621000061: one common class under our ticker)	alpaca,sec,wikidata	stock_and_cash_merger
+37	AMTD	2020-10-05	confirmed merger or acquisition	acquired_stock	confirmed	no	alpaca,alpaca_bars,sec	stock_merger
+53	ATVI	2023-10-12	confirmed merger or acquisition	acquired_cash	confirmed	yes 2023-10-13 (own class, confirmed: issuer 12(b) list 000110465923108985: one common class under our ticker)	alpaca,sec,wikidata	cash_merger
+55	AXON	2019-02-13	not a disappearance (trades again / fragment)	resumed_or_fragment	unresolved	no	alpaca_bars	unexplained
+64	BBBY	2023-05-02	bankruptcy or failure, single source	bankruptcy	single_source	yes 2023-07-10 (own class, confirmed: issuer 12(b) list 000119312523115523: one common class under our ticker)	sec,wikidata	unexplained
+82	BTX	2019-08-09	not a disappearance (trades again / fragment)	resumed_or_fragment	unresolved	no	alpaca_bars	unexplained
+90	CBS	2019-12-04	unexplained disappearance	unknown	unresolved	no	wikidata	unexplained
+93	CCXI	2022-10-19	confirmed merger or acquisition	acquired_cash	confirmed	yes 2022-10-20 (own class, confirmed: issuer 12(b) list 000119312522264461: one common class under our ticker)	alpaca,sec	cash_merger
+96	CELG	2019-11-20	merger or acquisition, single source	acquired_stock_and_cash	single_source	yes 2019-11-20 (own class, confirmed: issuer 12(b) list 000081628419000039: one common class under our ticker)	sec	unexplained
+97	CERN	2022-06-07	confirmed merger or acquisition	acquired_cash	confirmed	yes 2022-06-08 (own class, confirmed: issuer 12(b) list 000080475322000029: one common class under our ticker)	alpaca,sec	cash_merger
+101	CHK	2020-06-26	confirmed bankruptcy or failure	bankruptcy	confirmed	yes 2020-07-20 (own class, confirmed: issuer 12(b) list 000089512620000120: one common class under our ticker)	alpaca_bars,sec,wikidata	unexplained
+108	CLR	2022-11-22	confirmed merger or acquisition	acquired_cash	confirmed	yes 2022-11-23 (own class, confirmed: issuer 12(b) list 000119312522291094: one common class under our ticker)	alpaca,sec	cash_merger
+120	CONE	2022-03-24	confirmed merger or acquisition	acquired_cash	confirmed	yes 2022-03-25 (own class, confirmed: issuer 12(b) list 000110465922037016: one common class under our ticker)	alpaca,sec	cash_merger
+122	COR	2021-12-27	confirmed merger or acquisition	acquired_cash	confirmed	no	alpaca,alpaca_bars,sec	cash_merger
+137	CTLT	2024-12-17	confirmed merger or acquisition	acquired_cash	confirmed	yes 2024-12-18 (own class, confirmed: issuer 12(b) list 000119312524280922: one common class under our ticker)	alpaca,sec	cash_merger
+139	CTXS	2022-09-29	confirmed merger or acquisition	acquired_cash	confirmed	yes 2022-09-30 (own class, confirmed: issuer 12(b) list 000119312522248803: one common class under our ticker)	alpaca,sec	cash_merger
+142	CY	2020-04-15	confirmed merger or acquisition	acquired_cash	confirmed	yes 2020-04-16 (own class, confirmed: issuer 12(b) list 000110465920046529: one common class under our ticker)	alpaca,sec	cash_merger
+144	CZR	2020-07-20	confirmed merger or acquisition	acquired_stock_and_cash	confirmed	yes 2020-07-20 (own class, confirmed: issuer 12(b) list 000085833920000025: one common class under our ticker)	alpaca,alpaca_bars,sec	cash_merger
+147	DD	2017-08-31	merger or acquisition, single source	acquired	single_source	no	alpaca_bars,sec	unexplained
+158	DISCA	2022-04-08	merger or acquisition, single source	acquired_stock	single_source	yes 2022-04-08 (own class, confirmed: issuer filing 000119312519152765 links title to ticker)	sec,wikidata	unexplained
+159	DISCK	2022-04-08	merger or acquisition, single source	acquired	single_source	yes 2022-04-08 (own class, confirmed: issuer filing 000119312519152765 links title to ticker)	sec,wikidata	unexplained
+163	DNKN	2020-12-14	confirmed merger or acquisition	acquired_cash	confirmed	no	alpaca,sec,wikidata	cash_merger
+164	DOW	2017-08-31	merger or acquisition, single source	acquired	single_source	no	alpaca_bars,sec	unexplained
+166	DRE	2022-09-30	confirmed merger or acquisition	acquired_stock	confirmed	yes 2022-10-03 (own class, confirmed: issuer 12(b) list 000110465922105242: one common class under our ticker)	alpaca,sec	stock_merger
+181	EMCR	2017-07-21	not a disappearance (trades again / fragment)	resumed_or_fragment	unresolved	no	alpaca_bars	unexplained
+192	ETFC	2020-10-01	confirmed merger or acquisition	acquired_stock	confirmed	yes 2020-10-02 (own class, confirmed: issuer 12(b) list 000101578020000166: one common class under our ticker)	alpaca,sec	stock_merger
+203	EYES	2022-08-30	merger or acquisition, single source	acquired	single_source	no	sec	unexplained
+213	MNDT	2022-09-09	confirmed merger or acquisition	acquired_cash	confirmed	yes 2022-09-12 (own class, confirmed: issuer 12(b) list 000110465922099178: one common class under our ticker)	alpaca,sec	cash_merger
+222	FRC	2023-04-28	bankruptcy or failure, single source	failure	single_source	no	sec,wikidata	unexplained
+225	GBT	2022-10-04	confirmed merger or acquisition	acquired_cash	confirmed	yes 2022-10-05 (own class, confirmed: issuer 12(b) list 000095015722001076: one common class under our ticker)	alpaca,sec	cash_merger
+229	GEN	2021-03-25	not a disappearance (trades again / fragment)	resumed_or_fragment	unresolved	no	alpaca_bars	unexplained
+238	GOLD	2018-12-28	merger or acquisition, single source	acquired_stock	single_source	not confirmed: own class, CONDITIONAL (rests on our universe)	alpaca_bars,sec	unexplained
+243	GRUB	2022-03-11	unexplained disappearance	unknown	unresolved	no	none	unexplained
+246	GWPH	2021-05-04	confirmed merger or acquisition	acquired_stock_and_cash	confirmed	yes 2021-05-05 (own class, confirmed: issuer 12(b) list 000119312521151938: one adr class under our ticker)	alpaca,sec	stock_and_cash_merger
+252	HDS	2020-12-23	confirmed merger or acquisition	acquired_cash	confirmed	no	alpaca,sec	cash_merger
+258	HR	2022-07-20	confirmed merger or acquisition	acquired_stock	confirmed	yes 2022-07-21 (own class, confirmed: issuer 12(b) list 000089974922000049: one common class under our ticker)	alpaca,alpaca_bars,sec	stock_merger
+259	HRC	2021-12-10	confirmed merger or acquisition	acquired_cash	confirmed	no	alpaca,sec	cash_merger
+262	HTZ	2020-10-29	confirmed bankruptcy or failure	bankruptcy	confirmed	yes 2020-10-30 (own class, confirmed: issuer 12(b) list 000110465920065674: one common class under our ticker)	alpaca_bars,sec,wikidata	unexplained
+266	HZNP	2023-10-05	confirmed merger or acquisition	acquired_cash	confirmed	yes 2023-10-06 (own class, confirmed: issuer 12(b) list 000119312523251085: one common class under our ticker)	alpaca,sec,wikidata	cash_merger
+278	IMMU	2020-10-22	confirmed merger or acquisition	acquired_cash	confirmed	no	alpaca,sec	cash_merger
+313	KSU	2021-12-13	confirmed merger or acquisition	acquired_stock_and_cash	confirmed	yes 2021-12-14 (own class, confirmed: issuer 12(b) list 000005448021000021: one common class under our ticker)	alpaca,sec	stock_and_cash_merger
+349	MNTA	2020-09-30	confirmed merger or acquisition	acquired_cash	confirmed	yes 2020-10-01 (own class, confirmed: issuer 12(b) list 000110465920096687: one common class under our ticker)	alpaca,sec	cash_merger
+358	MRO	2024-11-21	confirmed merger or acquisition	acquired_stock	confirmed	no	alpaca,sec	stock_merger
+365	MSTX	2017-04-27	not a disappearance (trades again / fragment)	resumed_or_fragment	unresolved	no	alpaca_bars	unexplained
+370	MXIM	2021-08-25	confirmed merger or acquisition	acquired_stock	confirmed	yes 2021-08-26 (own class, confirmed: issuer 12(b) list 000119312521257603: one common class under our ticker)	alpaca,sec,wikidata	stock_merger
+371	MYOK	2020-11-16	confirmed merger or acquisition	acquired_cash	confirmed	yes 2020-11-17 (own class, confirmed: issuer filing 000156459020051420 links title to ticker)	alpaca,sec	cash_merger
+378	NIO	2016-04-08	not a disappearance (trades again / fragment)	resumed_or_fragment	unresolved	no	alpaca_bars	unexplained
+380	NLSN	2022-10-11	confirmed merger or acquisition	acquired_cash	confirmed	no	alpaca,sec	cash_merger
+390	NUAN	2022-03-03	confirmed merger or acquisition	acquired_cash	confirmed	no	alpaca,sec	cash_merger
+399	NVTA	2024-02-05	confirmed bankruptcy or failure	bankruptcy	confirmed	no	alpaca,sec	bankruptcy_otc
+402	OAS	2020-10-09	bankruptcy or failure, single source	bankruptcy	single_source	yes 2020-10-27 (own class, confirmed: issuer filing 000148615919000017 links title to ticker)	alpaca_bars,sec	unexplained
+412	PACW	2023-11-30	confirmed merger or acquisition	acquired_stock	confirmed	no	alpaca,sec	stock_merger
+423	PFPT	2021-08-30	confirmed merger or acquisition	acquired_cash	confirmed	yes 2021-08-31 (own class, confirmed: issuer filing 000119312521256543 links title to ticker)	alpaca,sec	cash_merger
+441	PXD	2024-05-02	confirmed merger or acquisition	acquired_stock	confirmed	yes 2024-05-03 (own class, confirmed: issuer 12(b) list 000103835724000043: one common class under our ticker)	alpaca,sec	stock_merger
+450	QTS	2021-08-31	confirmed merger or acquisition	acquired_cash	confirmed	not confirmed: another class only	alpaca,sec	cash_merger
+462	RTN	2020-04-02	merger or acquisition, single source	acquired_stock	single_source	yes 2020-04-03 (own class, confirmed: issuer 12(b) list 000104712220000079: one common class under our ticker)	sec,wikidata	unexplained
+464	RXDX	2018-02-07	merger or acquisition, single source	acquired	single_source	no	alpaca_bars,sec	unexplained
+465	S	2020-03-31	merger or acquisition, single source	acquired	single_source	yes 2020-04-01 (own class, confirmed: issuer 12(b) list 000119312520043758: one common class under our ticker)	alpaca_bars,sec,wikidata	unexplained
+468	SAVE	2024-11-15	confirmed bankruptcy or failure	bankruptcy	confirmed	yes 2024-12-05 (own class, confirmed: issuer 12(b) list 000149871024000216: one common class under our ticker)	alpaca,sec	bankruptcy_otc
+470	SBNY	2023-03-10	bankruptcy or failure, single source	failure	single_source	no	wikidata	unexplained
+479	SE	2017-02-24	merger or acquisition, single source	acquired	single_source	not confirmed: own class, CONDITIONAL (rests on our universe)	alpaca_bars,sec	unexplained
+481	TMX	2022-10-11	confirmed merger or acquisition	acquired_stock_and_cash	confirmed	yes 2022-10-12 (own class, confirmed: issuer 12(b) list 000110465922106824: one common class under our ticker)	alpaca,sec	stock_and_cash_merger
+482	SGEN	2023-12-13	confirmed merger or acquisition	acquired_cash	confirmed	yes 2023-12-14 (own class, confirmed: issuer 12(b) list 000119312523293038: one common class under our ticker)	alpaca,sec	cash_merger
+487	SIVB	2023-03-09	confirmed bankruptcy or failure	failure	confirmed	yes 2023-05-02 (own class, confirmed: issuer 12(b) list 000119312523064680: one common class under our ticker)	sec,wikidata	unexplained
+490	SMCI	2018-08-22	not a disappearance (trades again / fragment)	resumed_or_fragment	unresolved	no	alpaca_bars	unexplained
+492	SNOW	2017-07-31	merger or acquisition, single source	acquired_cash	single_source	not confirmed: own class, CONDITIONAL (rests on our universe)	alpaca_bars,sec	unexplained
+499	SPLK	2024-03-15	confirmed merger or acquisition	acquired_cash	confirmed	yes 2024-03-18 (own class, confirmed: issuer 12(b) list 000110465924035289: one common class under our ticker)	alpaca,sec	cash_merger
+500	SPRT	2021-09-14	confirmed merger or acquisition	acquired_stock	confirmed	no	alpaca,sec	stock_merger
+501	SPWR	2024-08-15	confirmed bankruptcy or failure	bankruptcy	confirmed	yes 2024-09-20 (own class, confirmed: issuer filing 000086777319000023 links title to ticker)	alpaca,sec	bankruptcy_otc
+509	SRNE	2023-02-22	bankruptcy or failure, single source	bankruptcy	single_source	no	sec	unexplained
+513	STI	2019-12-06	merger or acquisition, single source	acquired	single_source	yes 2019-12-09 (own class, confirmed: issuer filing 000075055619000143 links title to ticker)	alpaca_bars,sec,wikidata	unexplained
+515	STOR	2023-02-02	confirmed merger or acquisition	acquired_cash	confirmed	no	alpaca,sec	cash_merger
+523	SWN	2024-09-30	confirmed merger or acquisition	acquired_stock	confirmed	no	alpaca,sec	stock_merger
+528	TAL	2016-07-12	merger or acquisition, single source	acquired	single_source	no	alpaca_bars,sec	unexplained
+529	TCO	2020-12-28	confirmed merger or acquisition	acquired_cash	confirmed	not confirmed: another class only	alpaca,sec	cash_merger
+538	TIF	2021-01-06	confirmed merger or acquisition	acquired_cash	confirmed	yes 2021-01-07 (own class, confirmed: issuer 12(b) list 000119312521004213: one common class under our ticker)	alpaca,sec	cash_merger
+546	MMAT	2024-08-20	confirmed bankruptcy or failure	bankruptcy	confirmed	yes 2024-09-20 (own class, confirmed: issuer 12(b) list 000095017024071906: one common class under our ticker)	alpaca,sec	bankruptcy_otc
+556	TVIX	2020-07-02	unexplained disappearance	unknown	unresolved	no	none	unexplained
+557	TWTR	2022-10-27	confirmed merger or acquisition	acquired_cash	confirmed	yes 2022-10-28 (own class, confirmed: issuer 12(b) list 000119312522244289: one common class under our ticker)	alpaca,sec,wikidata	cash_merger
+564	UGAZ	2020-07-10	unexplained disappearance	unknown	unresolved	no	none	unexplained
+578	VAR	2021-04-14	confirmed merger or acquisition	acquired_cash	confirmed	no	alpaca,sec	cash_merger
+584	VMW	2023-11-21	confirmed merger or acquisition	acquired_cash	confirmed	yes 2023-11-22 (own class, confirmed: issuer filing 000119312519161313 links title to ticker)	alpaca,sec,wikidata	cash_merger
+593	WCG	2020-01-23	merger or acquisition, single source	acquired	single_source	yes 2020-01-24 (own class, confirmed: issuer 12(b) list 000114036120001340: one common class under our ticker)	sec	unexplained
+600	WMGI	2020-11-10	confirmed merger or acquisition	acquired_cash	confirmed	yes 2020-11-12 (own class, confirmed: issuer 12(b) list 000149265820000016: one common class under our ticker)	alpaca,sec	cash_merger
+606	WTW	2019-04-18	not a disappearance (trades again / fragment)	resumed_or_fragment	unresolved	no	alpaca_bars	unexplained
+611	XLNX	2022-02-11	confirmed merger or acquisition	acquired_stock	confirmed	yes 2022-02-14 (own class, confirmed: issuer 12(b) list 000074398822000008: one common class under our ticker)	alpaca,sec	stock_merger
+622	ZEN	2022-11-21	confirmed merger or acquisition	acquired_cash	confirmed	no	alpaca,sec	cash_merger
+623	ZNGA	2022-05-20	merger or acquisition, single source	acquired	single_source	yes 2022-05-23 (own class, confirmed: issuer filing 000119312522155012 links title to ticker)	sec	unexplained
+637	INFO	2022-02-25	confirmed merger or acquisition	acquired_stock	confirmed	no	alpaca,alpaca_bars,sec	stock_merger
+640	LSI	2023-07-19	confirmed merger or acquisition	acquired_stock	confirmed	no	alpaca,sec	stock_merger
+641	DWAC	2018-04-04	not a disappearance (trades again / fragment)	resumed_or_fragment	unresolved	no	alpaca_bars	unexplained
+645	COUP	2023-02-27	confirmed merger or acquisition	acquired_cash	confirmed	no	alpaca,sec	cash_merger
+654	CEI	2024-08-07	unexplained disappearance	unknown	unresolved	no	none	unexplained
+659	AYX	2024-03-18	confirmed merger or acquisition	acquired_cash	confirmed	yes 2024-03-19 (own class, confirmed: issuer 12(b) list 000119312524070837: one common class under our ticker)	alpaca,sec	cash_merger
+672	AABA	2019-10-02	redemption, single source	redeemed	single_source	not confirmed: UNRESOLVED (class match not established)	sec,wikidata	unexplained
+674	BHGE	2019-10-17	unexplained disappearance	unknown	unresolved	no	wikidata	unexplained
+675	XELA	2024-11-07	unexplained disappearance	unknown	unresolved	no	none	unexplained
+680	BKI	2023-09-01	confirmed merger or acquisition	acquired_stock_and_cash	confirmed	yes 2023-09-05 (own class, confirmed: issuer 12(b) list 000119312523221828: one common class under our ticker)	alpaca,sec	cash_merger
+688	SAIL	2022-08-15	confirmed merger or acquisition	acquired_cash	confirmed	no	alpaca,sec	cash_merger
+692	CLRG	2023-12-12	merger or acquisition, single source	acquired_cash	single_source	no	alpaca	cash_merger
+696	AMR	2019-09-23	bankruptcy or failure, single source	bankruptcy	single_source	no	alpaca_bars,sec	unexplained
+715	AVLR	2022-10-18	confirmed merger or acquisition	acquired_cash	confirmed	yes 2022-10-19 (own class, confirmed: issuer 12(b) list 000119312522262978: one common class under our ticker)	alpaca,sec	cash_merger
+722	SOLO	2024-03-25	confirmed merger or acquisition	acquired_stock	confirmed	yes 2024-03-26 (own class, confirmed: issuer 12(b) list 000110465924036784: one common class under our ticker)	alpaca,sec	stock_merger
+724	BBIG	2023-07-27	unexplained disappearance	unknown	unresolved	yes 2023-10-12 (own class, confirmed: issuer 12(b) list 000149315223025134: one common class under our ticker)	sec	unexplained
+725	PRNB	2020-09-25	confirmed merger or acquisition	acquired_cash	confirmed	yes 2020-09-28 (own class, confirmed: issuer 12(b) list 000119312520221651: one common class under our ticker)	alpaca,sec	cash_merger
+728	FTCH	2023-12-15	unexplained disappearance	unknown	unresolved	not confirmed: own class, CONDITIONAL (rests on our universe)	sec	unexplained
+729	FSR	2024-03-25	unexplained disappearance	unknown	unresolved	yes 2024-04-10 (own class, confirmed: issuer 12(b) list 000172099023000020: one common class under our ticker)	sec	unexplained
+730	PLAN	2022-06-21	confirmed merger or acquisition	acquired_cash	confirmed	yes 2022-06-22 (own class, confirmed: issuer 12(b) list 000119312522174816: one common class under our ticker)	alpaca,sec	cash_merger
+732	LOGC	2022-11-15	confirmed merger or acquisition	acquired_cash	confirmed	yes 2022-11-16 (own class, confirmed: issuer 12(b) list 000110465922119520: one common class under our ticker)	alpaca,alpaca_bars,sec	cash_merger
+734	VLDR	2023-02-10	confirmed merger or acquisition	acquired_stock	confirmed	yes 2023-02-13 (own class, confirmed: issuer 12(b) list 000119312523032553: one common class under our ticker)	alpaca,sec	stock_merger
+736	APHA	2021-04-30	confirmed merger or acquisition	acquired_stock	confirmed	yes 2021-04-30 (own class, confirmed: issuer filing 000119312520201787 links title to ticker)	alpaca,sec	stock_merger
+744	SWAV	2024-05-30	confirmed merger or acquisition	acquired_cash	confirmed	yes 2024-05-31 (own class, confirmed: issuer 12(b) list 000119312524117984: one common class under our ticker)	alpaca,sec	cash_merger
+759	LK	2020-06-26	unexplained disappearance	unknown	unresolved	not confirmed: own class, CONDITIONAL (rests on our universe)	sec,wikidata	unexplained
+768	WORK	2021-07-20	confirmed merger or acquisition	acquired_stock_and_cash	confirmed	yes 2021-07-21 (own class, confirmed: issuer 12(b) list 000119312521217961: one common class under our ticker)	alpaca,sec,wikidata	stock_and_cash_merger
+769	CHNG	2022-09-30	confirmed merger or acquisition	acquired_cash	confirmed	yes 2022-10-03 (own class, confirmed: issuer 12(b) list 000119312522247904: one common class under our ticker)	alpaca,sec	cash_merger
+770	MORF	2024-08-15	confirmed merger or acquisition	acquired_cash	confirmed	yes 2024-08-16 (own class, confirmed: issuer 12(b) list 000119312524202123: one common class under our ticker)	alpaca,sec	cash_merger
+771	KRTX	2024-03-15	confirmed merger or acquisition	acquired_cash	confirmed	yes 2024-03-18 (own class, confirmed: issuer 12(b) list 000114036124013155: one common class under our ticker)	alpaca,sec	cash_merger
+773	LVGO	2020-10-29	confirmed merger or acquisition	acquired_stock_and_cash	confirmed	yes 2020-10-30 (own class, confirmed: issuer 12(b) list 000110465920119767: one common class under our ticker)	alpaca,sec	stock_and_cash_merger
+800	PPD	2021-12-07	confirmed merger or acquisition	acquired_cash	confirmed	yes 2021-12-08 (own class, confirmed: ticker in notice text)	alpaca,sec	cash_merger
+802	IRNT	2023-08-04	bankruptcy or failure, single source	bankruptcy	single_source	no	sec	unexplained
+811	BIOR	2024-12-10	bankruptcy or failure, single source	bankruptcy	single_source	no	alpaca	bankruptcy_otc
+814	OSH	2023-05-01	confirmed merger or acquisition	acquired_cash	confirmed	yes 2023-05-02 (own class, confirmed: issuer 12(b) list 000119312523128006: one common class under our ticker)	alpaca,sec	cash_merger
+820	PSAC	2021-07-21	merger or acquisition, single source	acquired	single_source	not confirmed: another class only	sec	unexplained
+843	VTIQ	2022-12-09	redemption, single source	redeemed	single_source	yes 2022-12-09 (own class, confirmed: issuer 12(b) list 000110465922124142: one common class under our ticker)	sec	unexplained
+847	RXDX	2023-06-15	confirmed merger or acquisition	acquired_cash	confirmed	yes 2023-06-16 (own class, confirmed: issuer 12(b) list 000119312523167895: one common class under our ticker)	alpaca,sec	cash_merger
+848	ALLG	2024-08-22	unexplained disappearance	unknown	unresolved	no	none	unexplained
+853	ALF	2022-10-24	bankruptcy or failure, single source	bankruptcy	single_source	yes 2022-10-27 (own class, confirmed: issuer 12(b) list 000110465922110297: one common class under our ticker)	alpaca_bars,sec	unexplained
+855	DIDI	2022-06-10	unexplained disappearance	unknown	unresolved	no	wikidata	unexplained
+858	AEMB	2024-09-26	merger or acquisition, single source	acquired_cash	single_source	no	alpaca	cash_merger
+872	IBIT	2023-04-28	merger or acquisition, single source	acquired_cash	single_source	no	alpaca,alpaca_bars	cash_merger
+913	BTU	2016-04-12	bankruptcy or failure, single source	bankruptcy	single_source	not confirmed: own class, CONDITIONAL (rests on our universe)	alpaca_bars,sec	unexplained
+921	CLVS	2022-12-20	bankruptcy or failure, single source	bankruptcy	single_source	yes 2022-12-29 (own class, confirmed: issuer 12(b) list 000119312522308420: one common class under our ticker)	sec	unexplained
+923	COHR	2022-06-30	merger or acquisition, single source	acquired_stock_and_cash	single_source	no	alpaca,alpaca_bars	stock_and_cash_merger
+925	CXO	2021-01-15	confirmed merger or acquisition	acquired_stock	confirmed	yes 2021-01-19 (own class, confirmed: issuer 12(b) list 000110465921004795: one common class under our ticker)	alpaca,sec	stock_merger
+926	DGAZ	2020-07-10	unexplained disappearance	unknown	unresolved	no	none	unexplained
+927	DOC	2024-02-29	confirmed merger or acquisition	acquired_stock	confirmed	yes 2024-03-01 (own class, confirmed: issuer 12(b) list 000110465924029662: one common class under our ticker)	alpaca,alpaca_bars,sec	stock_merger
+954	IMGN	2024-02-09	confirmed merger or acquisition	acquired_cash	confirmed	yes 2024-02-12 (own class, confirmed: issuer 12(b) list 000110465924011926: one common class under our ticker)	alpaca,sec	cash_merger
+969	MYL	2020-11-16	confirmed merger or acquisition	acquired_stock	confirmed	yes 2020-11-16 (own class, confirmed: issuer 12(b) list 000162361320000035: one common class under our ticker)	alpaca,sec	stock_merger
+980	RSX	2022-12-13	unexplained disappearance	unknown	unresolved	yes 2023-01-12 (own class, confirmed: ticker in notice text)	sec	unexplained
+994	TLN	2016-12-05	merger or acquisition, single source	acquired	single_source	not confirmed: own class, CONDITIONAL (rests on our universe)	alpaca_bars,sec	unexplained
+1005	XL	2018-09-11	merger or acquisition, single source	acquired_cash	single_source	yes 2018-09-12 (own class, confirmed: ticker in notice text)	alpaca_bars,sec	unexplained
+1022	MYT	2021-06-15	unexplained disappearance	unknown	unresolved	no	none	unexplained
+1023	RIDE	2023-07-06	confirmed bankruptcy or failure	bankruptcy	confirmed	yes 2023-07-27 (own class, confirmed: issuer 12(b) list 000110465923077301: one common class under our ticker)	alpaca,sec	bankruptcy_otc
+1033	SI	2023-05-10	unexplained disappearance	unknown	unresolved	yes 2023-05-11 (own class, confirmed: issuer 12(b) list 000110465923036885: one common class under our ticker)	sec	unexplained
+1037	GMBL	2024-02-20	unexplained disappearance	unknown	unresolved	no	none	unexplained
+1040	IIVI	2023-06-30	confirmed merger or acquisition	acquired_stock	confirmed	yes 2023-07-03 (own class, confirmed: issuer 12(b) list 000119312523027572: one preferred class (listed as IIVIP; our symbol IIVI))	alpaca,sec	stock_merger
+1042	SGAM	2021-10-22	merger or acquisition, single source	acquired	single_source	not confirmed: another class only	sec	unexplained
+1046	BETS	2024-03-06	unexplained disappearance	unknown	unresolved	not confirmed: own class, CONDITIONAL (rests on our universe)	sec	unexplained
+1055	RDBX	2022-08-10	confirmed merger or acquisition	acquired_stock	confirmed	yes 2022-08-11 (own class, confirmed: issuer 12(b) list 000110465922088057: one common class under our ticker)	alpaca,sec	stock_merger

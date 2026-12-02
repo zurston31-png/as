@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+# ruff: noqa: E501
+"""Verify the acceptance rules' current version and its evaluation package (read-only). Version 3.
+
+Versions 1 and 2 are kept unchanged. Version 3 is version 2 for revision 4.2: it also regenerates
+form25_evidence_v3 (match strength, every notice date), reconciles test set v3 against v2 (only
+the 8 conditional Form 25 matches change class), and re-proves revision 4.1: its audit and test set
+regenerate byte for byte with 371 FAIL-class / 315 CONDITIONAL-class. Otherwise as version 2:
+- reads the version pointer: the single current row of research/plans/rules_versions.txt;
+- checks every checksum in that row's manifest, and that the manifest, the ledger and the package
+  all name the same rationale (the package exactly one);
+- regenerates the Form 25 review, the ended-securities audit and the test set into a scratch
+  directory and compares them byte for byte; the 100 sample bars must equal version 1's;
+- recomputes every count, checks every test row's rule reference against the rationale's table,
+  checks that no withdrawn rule text remains, that the date fields are named consistently, and
+  that the D4 test reproduces its worked examples;
+- checks the earlier manifests are unchanged (they are records);
+- tamper test: on a scratch copy, changing any covered file, the package's rationale link, or the
+  pointer must make verification fail.
+
+    python research/results/phase1m/scripts/verify_package_v3.py SCRATCH_DIR
+"""
+
+import csv
+import hashlib
+import re
+import shutil
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[4]
+R = ROOT / "research/results/phase1m"
+CURRENT = ("preferred candidate (NOT ACTIVE)", "ACTIVE")
+WITHDRAWN = [r"filing-to-effective", r"\b(10|ten|3|three) sessions?\b", r"\bwindow\b", r"more than 2%",
+             r"2% on established", r"rationale 3[ab]", r"\(3[ab]\)", r"calculated"]  # fmt: skip
+ALLOWED = [r"a calculated date is never a reference", r"window day"]  # explanatory, not a rule
+results = []
+
+
+def check(name, ok, detail=""):
+    results.append((name, bool(ok), detail))
+
+
+def sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def pointer(root: Path):
+    rows = [
+        [c.strip() for c in line.split("|")]
+        for line in (root / "research/plans/rules_versions.txt").read_text().splitlines()
+        if line.strip() and not line.startswith(("#", "revision"))
+    ]
+    return rows, [r for r in rows if r[3] in CURRENT]
+
+
+def manifest(root: Path, path: str):
+    return [
+        line.split(None, 1)
+        for line in (root / path).read_text().splitlines()
+        if len(line.split()) == 2 and len(line.split()[0]) == 64
+    ]
+
+
+def integrity(root: Path) -> list[str]:
+    """Pointer, manifest and linkage problems under root (empty = sound)."""
+    problems = []
+    _, current = pointer(root)
+    if len(current) != 1:
+        return [f"{len(current)} current rows in the ledger (exactly 1 required)"]
+    rationale, man = current[0][1], current[0][2]
+    entries = manifest(root, man)
+    for digest, path in entries:
+        if not (root / path).exists() or sha(root / path) != digest:
+            problems.append(f"checksum differs: {path}")
+    paths = {p for _, p in entries}
+    if rationale not in paths:
+        problems.append("the manifest does not cover the pointer's rationale")
+    package = [p for p in paths if "provider_evaluation_plan" in p]
+    if len(package) != 1:
+        problems.append("the manifest must cover exactly one package")
+    else:
+        named = set(
+            re.findall(r"acceptance_threshold_rationale\w*\.md", (root / package[0]).read_text())
+        )
+        if named != {Path(rationale).name}:
+            problems.append(
+                f"the package names {sorted(named)}, the pointer {Path(rationale).name}"
+            )
+    for need in (
+        "difficult_cases_v3.tsv",
+        "difficult_cases_v3.py",
+        "verify_package_v3.py",
+        "form25_evidence_v3.py",
+    ):
+        if not any(p.endswith(need) for p in paths):
+            problems.append(f"the manifest does not cover {need}")
+    return problems
+
+
+def run(script, *args):
+    subprocess.run(
+        [sys.executable, str(R / "scripts" / script), *map(str, args)],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+    )
+
+
+def main() -> int:
+    scratch = Path(sys.argv[1])
+    scratch.mkdir(parents=True, exist_ok=True)
+
+    # 1. pointer, manifest, linkage
+    rows, current = pointer(ROOT)
+    check(
+        "ledger lists revisions 2, 3, 4, 4.1, 4.2",
+        [r[0] for r in rows] == ["2", "3", "4", "4.1", "4.2"],
+        [r[0] for r in rows],
+    )
+    check("exactly one current row (the pointer)", len(current) == 1, [r[0] for r in current])
+    status = current[0][3] if current else "-"
+    check(
+        f"current rules: revision {current[0][0] if current else '-'}, {status}", status in CURRENT
+    )
+    problems = integrity(ROOT)
+    check(
+        "manifest checksums, rationale link and package link all consistent",
+        not problems,
+        "; ".join(problems),
+    )
+    for r in rows:
+        if r[3] == "superseded":
+            ok = all((ROOT / p).exists() and sha(ROOT / p) == d for d, p in manifest(ROOT, r[2]))
+            check(f"superseded revision {r[0]}: manifest still matches its files", ok)
+
+    # 2. byte-for-byte regeneration
+    recorded_sample = "12f704579073b0bfc75d9f4219467da9c6f0aded6593126f30e8f3bc229f2937"
+    sample = ROOT / "data/phase1m/sample_bar_values_v3.tsv"
+    run("form25_review_v2.py", scratch / "f25n.tsv", scratch / "f25s.tsv")
+    check(
+        "Form 25 review v2 regenerates byte for byte",
+        sha(scratch / "f25n.tsv") == sha(R / "form25_review_v2.tsv"),
+    )
+    check(
+        "Form 25 securities v2 regenerates byte for byte",
+        sha(scratch / "f25s.tsv") == sha(R / "form25_securities_v2.tsv"),
+    )
+    run(
+        "form25_evidence_v3.py", scratch / "f25n3.tsv", scratch / "f25s3.tsv"
+    )  # asserts 0 missed dates
+    check(
+        "Form 25 evidence v3 (notices, securities) regenerates byte for byte; 0 effective dates missed",
+        sha(scratch / "f25n3.tsv") == sha(R / "form25_notices_v3.tsv")
+        and sha(scratch / "f25s3.tsv") == sha(R / "form25_securities_v3.tsv"),
+    )
+    run("ended_securities_audit_v3.py", scratch / "audit.tsv")
+    check(
+        "ended audit v3 regenerates byte for byte",
+        sha(scratch / "audit.tsv") == sha(R / "ended_securities_audit_v3.tsv"),
+    )
+    run("difficult_cases_v3.py", scratch / "cases.tsv")
+    check(
+        "test set v3 regenerates byte for byte",
+        sha(scratch / "cases.tsv") == sha(R / "difficult_cases_v3.tsv"),
+    )
+    # revision 4.1 (superseded) still reproduces: 371 / 315
+    run("ended_securities_audit_v2.py", scratch / "audit2.tsv")
+    run("difficult_cases_v2.py", scratch / "cases2.tsv")
+    with (scratch / "cases2.tsv").open() as f:
+        c2 = Counter(r["if_failed"].split(" ")[0] for r in csv.DictReader(f, delimiter="\t"))
+    check(
+        "revision 4.1: audit v2 and test set v2 regenerate byte for byte, 371 FAIL / 315 CONDITIONAL",
+        sha(scratch / "audit2.tsv") == sha(R / "ended_securities_audit_v2.tsv")
+        and sha(scratch / "cases2.tsv") == sha(R / "difficult_cases_v2.tsv")
+        and (c2["FAIL"], c2["CONDITIONAL"]) == (371, 315),
+        dict(c2),
+    )
+    check(
+        "100 sample bars identical to version 1 (12f70457...)",
+        sha(sample) == recorded_sample == sha(ROOT / "data/phase1m/sample_bar_values.tsv"),
+    )
+    check("sample values not tracked by git",
+          subprocess.run(["git", "ls-files", "--error-unmatch", str(sample)], cwd=ROOT, capture_output=True).returncode != 0)  # fmt: skip
+
+    # 3. counts and reconciliation with version 1
+    with (R / "difficult_cases_v3.tsv").open() as f:
+        rows2 = list(csv.DictReader(f, delimiter="\t"))
+    with (R / "difficult_cases_v2.tsv").open() as f:
+        rows1 = list(csv.DictReader(f, delimiter="\t"))
+    cls = lambda r: r["if_failed"].split(" ")[0]  # noqa: E731
+    check("686 cases; same cases, order and securities as version 2",
+          len(rows2) == 686 and [(r["case"], r["symbols"], r["our_security_id"]) for r in rows1] == [(r["case"], r["symbols"], r["our_security_id"]) for r in rows2])  # fmt: skip
+    check("by category A44 B102 C36 D153 E1 F180 G107 H59 I4",
+          dict(Counter(r["case"][0] for r in rows2)) == {"A": 44, "B": 102, "C": 36, "D": 153, "E": 1, "F": 180, "G": 107, "H": 59, "I": 4})  # fmt: skip
+    fails = sum(cls(r) == "FAIL" for r in rows2)
+    check("363 FAIL-class / 323 CONDITIONAL-class, nothing else",
+          (fails, sum(cls(r) == "CONDITIONAL" for r in rows2)) == (363, 323), fails)  # fmt: skip
+    changed = Counter(
+        (r1["case"][0], cls(r1), cls(r2))
+        for r1, r2 in zip(rows1, rows2, strict=True)
+        if cls(r1) != cls(r2)
+    )
+    check("every class change vs v2 explained: 8 D FAIL->CONDITIONAL (D9)",
+          changed == {("D", "FAIL", "CONDITIONAL"): 8}, dict(changed))  # fmt: skip
+    with (R / "form25_securities_v3.tsv").open() as f:
+        cond = sorted(
+            r["symbol"]
+            for r in csv.DictReader(f, delimiter="\t")
+            if r["form25_result"].startswith("own class, CONDITIONAL")
+        )
+    check("the 8 D changes are exactly the conditional Form 25 matches",
+          sorted(r2["symbols"] for r1, r2 in zip(rows1, rows2, strict=True) if cls(r1) != cls(r2)) == cond == sorted(["GOLD", "SE", "SNOW", "FTCH", "LK", "BTU", "TLN", "BETS"]))  # fmt: skip
+    check("D: 106 FAIL-class", sum(r["case"][0] == "D" and cls(r) == "FAIL" for r in rows2) == 106)
+    with (R / "critical_47_review.tsv").open() as f:
+        c47 = {r["security_id"] for r in csv.DictReader(f, delimiter="\t")}
+    check("the 47 are exactly the R7 rows, all FAIL-class",
+          {r["our_security_id"] for r in rows2 if r["rule"] == "R7"} == c47 and all(cls(r) == "FAIL" for r in rows2 if r["rule"] == "R7"))  # fmt: skip
+    check("F rules: R7 47, R8 29, R10 16, R11 88",
+          dict(Counter(r["rule"] for r in rows2 if r["case"][0] == "F")) == {"R7": 47, "R8": 29, "R10": 16, "R11": 88})  # fmt: skip
+
+    # 4. rule references
+    rationale = (ROOT / current[0][1]).read_text() if current else ""
+    defined = set(re.findall(r"^\| \*\*(R\d+)\*\* \|", rationale, re.M))
+    check(
+        "rationale table defines R1-R16", defined == {f"R{i}" for i in range(1, 17)}, len(defined)
+    )
+    refs = [set(r["rule"].split(", ")) for r in rows2]
+    check(
+        "every test row names a rule defined in the rationale",
+        all(x and x <= defined for x in refs),
+    )
+    package = (ROOT / "research/plans/provider_evaluation_plan_v3.md").read_text()
+    check("every package hard failure cites a defined rule",
+          all(set(re.findall(r"R\d+", line)) <= defined and re.search(r"R\d+", line) for line in package.splitlines() if re.match(r"\| H\d \|", line)))  # fmt: skip
+
+    # 5. withdrawn rules: none active in the test set or the package
+    hits = []
+    for r in rows2:
+        for col in ("verify", "pass_if", "if_failed", "our_record", "dates"):
+            text = r[col]
+            for a in ALLOWED:
+                text = re.sub(a, "", text, flags=re.I)
+            hits += [(r["case"], col, p) for p in WITHDRAWN if re.search(p, text, re.I)]
+    check("test set: 0 active references to withdrawn rules", not hits, hits[:3])
+    pkg = re.sub(
+        r"The rules of version 1 of\nthis package \(.*?\) are withdrawn\.", "", package, flags=re.S
+    )
+    phits = [p for p in WITHDRAWN[:5] if re.search(p, pkg, re.I)]
+    check("package: 0 active references to withdrawn rules", not phits, phits)
+
+    # 6. date fields named consistently
+    fields = [
+        "last exchange trading",
+        "Form 25 filing date",
+        "effective date",
+        "suspension date",
+        "OTC trading",
+        "inactive date",
+    ]
+    check("rationale names the six date fields (1, 2, 3, 3a, 4, 5)", all(re.search(rf"\| \*\*{n}\*\* \| \*\*.*{re.escape(f)}", rationale, re.I) for n, f in zip(["1", "2", "3", "3a", "4", "5"], fields, strict=True)))  # fmt: skip
+    q7 = package[package.index("7. **Date fields.**") : package.index("8. **Prices.**")]
+    check("package question 7 asks about all six, including the suspension date",
+          all(t in q7 for t in ("(1)", "(2)", "(3)", "(3a)", "(4)", "(5)", "suspension")))  # fmt: skip
+    dfields = {
+        m for r in rows2 if r["case"][0] == "D" for m in re.findall(r"field (\w+) \(", r["pass_if"])
+    }
+    check(
+        "test-set D rows cite only fields 1, 2, 3, 3a",
+        dfields == {"1", "2", "3", "3a"},
+        sorted(dfields),
+    )
+    check("D rows score field 2 for 84, field 3 for 10, field 3a for 7; the 8 conditional are recorded only",
+          (sum("field 2 (Form 25 filing date) exact" in r["pass_if"] for r in rows2), sum("(stated in the notice)" in r["pass_if"] for r in rows2),
+           sum("field 3a" in r["pass_if"] for r in rows2), sum("rests on our universe" in r["pass_if"] for r in rows2)) == (84, 10, 7, 8))  # fmt: skip
+
+    # 7. D4
+    out = subprocess.run(
+        [sys.executable, str(R / "scripts/systematic_test.py")], capture_output=True, text=True
+    )
+    check(
+        "D4 test reproduces its 7 worked examples",
+        out.returncode == 0 and out.stdout.count("\n") == 7,
+    )
+
+    # 8. tamper test on a scratch copy: each change must be detected
+    copy = scratch / "tamper"
+    shutil.rmtree(copy, ignore_errors=True)
+    covered = [p for _, p in manifest(ROOT, current[0][2])] + [
+        "research/plans/rules_versions.txt",
+        current[0][2],
+    ]
+    for p in covered:
+        (copy / p).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / p, copy / p)
+    check("tamper test: the untouched copy verifies", not integrity(copy), integrity(copy))
+    caught = 0
+    for p in covered[:-2]:
+        original = (copy / p).read_bytes()
+        (copy / p).write_bytes(original + b"\n")
+        caught += bool(integrity(copy))
+        (copy / p).write_bytes(original)
+    check(
+        f"tamper test: changing each covered file is caught ({caught} of {len(covered) - 2})",
+        caught == len(covered) - 2,
+    )
+    pkg_path = copy / next(p for p in covered if "provider_evaluation_plan" in p)
+    original = pkg_path.read_text()
+    pkg_path.write_text(
+        original.replace(
+            "acceptance_threshold_rationale_r4_2.md", "acceptance_threshold_rationale_r4_1.md"
+        )
+    )
+    linkage = integrity(copy)
+    pkg_path.write_text(original)
+    check(
+        "tamper test: a package pointing at another rationale is caught",
+        any("package names" in x for x in linkage),
+        linkage,
+    )
+    ledger = copy / "research/plans/rules_versions.txt"
+    original = ledger.read_text()
+    ledger.write_text(original.replace("| superseded | 2026-12-02 |", "| ACTIVE | 2026-12-02 |"))
+    check("tamper test: two current rows in the ledger are caught", bool(integrity(copy)))
+    ledger.write_text(original.replace("| preferred candidate (NOT ACTIVE) |", "| superseded |"))
+    check("tamper test: no current row is caught", bool(integrity(copy)))
+    shutil.rmtree(copy)
+
+    width = max(len(n) for n, *_ in results)
+    for name, ok, detail in results:
+        print(f"{'OK  ' if ok else 'FAIL'} {name:{width}}  {detail}")
+    bad = sum(not ok for _, ok, _ in results)
+    print(f"\n{len(results) - bad} of {len(results)} checks passed")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
