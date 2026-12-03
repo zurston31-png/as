@@ -1,0 +1,57 @@
+revision: 4.3
+commit: fb417b10942118e6d4e3105ca60ad21689228da7
+verifier: research/results/phase1m/scripts/verify_package_v4.py (sha256 c0261c7674aff64211149fa95e643001e35c9d05d176f9682da29a50d443a83d, as archived at that commit)
+run: 2026-12-03T01:24:40Z in a separate checkout of that commit
+exit code: 0
+
+OK   ledger lists revisions 2, 3, 4, 4.1, 4.2, 4.3                                                               ['2', '3', '4', '4.1', '4.2', '4.3']
+OK   exactly one current row (the pointer)                                                                       ['4.3']
+OK   current rules: revision 4.3, preferred candidate (NOT ACTIVE)                                               
+OK   manifest checksums, rationale link and package link all consistent                                          
+OK   superseded revision 2: manifest still matches its files                                                     
+OK   superseded revision 3: manifest still matches its files                                                     
+OK   superseded revision 4: manifest still matches its files                                                     
+OK   superseded revision 4.1: manifest still matches its files                                                   
+OK   superseded revision 4.2: manifest still matches its files                                                   
+OK   Form 25 review v2 regenerates byte for byte                                                                 
+OK   Form 25 securities v2 regenerates byte for byte                                                             
+OK   Form 25 evidence v3 (notices, securities) regenerates byte for byte; 0 effective dates missed               
+OK   ended audit v3 regenerates byte for byte                                                                    
+OK   test set v3 regenerates byte for byte                                                                       
+OK   R1 reconciliation regenerates byte for byte: only the 8 leave R1, each from every denominator it was in     
+OK   revision 4.1: audit v2 and test set v2 regenerate byte for byte, 371 FAIL / 315 CONDITIONAL                 {'FAIL': 371, 'CONDITIONAL': 315}
+OK   100 sample bars identical to version 1 (12f70457...)                                                        
+OK   sample values not tracked by git                                                                            
+OK   686 cases; same cases, order and securities as version 2                                                    
+OK   by category A44 B102 C36 D153 E1 F180 G107 H59 I4                                                           
+OK   363 FAIL-class / 323 CONDITIONAL-class, nothing else                                                        363
+OK   every class change vs v2 explained: 8 D FAIL->CONDITIONAL (D9)                                              {('D', 'FAIL', 'CONDITIONAL'): 8}
+OK   the 8 D changes are exactly the conditional Form 25 matches                                                 
+OK   D: 106 FAIL-class                                                                                           
+OK   the 47 are exactly the R7 rows, all FAIL-class                                                              
+OK   F rules: R7 47, R8 29, R10 16, R11 88                                                                       
+OK   rationale table defines R1-R16                                                                              16
+OK   every test row names a rule defined in the rationale                                                        
+OK   every package hard failure cites a defined rule                                                             
+OK   test set: 0 active references to withdrawn rules                                                            []
+OK   package: 0 active references to withdrawn rules                                                             []
+OK   rationale names the six date fields (1, 2, 3, 3a, 4, 5)                                                     
+OK   package question 7 asks about all six, including the suspension date                                        
+OK   test-set D rows cite only fields 1, 2, 3, 3a                                                                ['1', '2', '3', '3a']
+OK   D rows score field 2 for 84, field 3 for 10, field 3a for 7; the 8 conditional are recorded only            
+OK   rationale defines the five R1 outcomes                                                                      
+OK   package names the five R1 outcomes                                                                          
+OK   evidence files: notices 12 body stored / 50 stating nothing / 41 not stored                                 {'stored, states nothing': 50, 'listed, NOT stored': 41, 'body stored': 12}
+OK   evidence files: securities 10 stated confirmed / 2 stated conditional / 43 no date / 37 not stored / 5 n/a  {'calculated only': 80, 'stated in a confirmed own-class notice': 10, 'not applicable': 5, 'stated, but the class match is conditional': 2}
+OK   rationale states the same notice and security counts                                                        
+OK   package states the same notice and security counts                                                          
+OK   missing notice text never counts: every scored field 3 / 3a rests on a stored, confirmed notice body        []
+OK   the 37 securities with notice text not stored: field 3 UNAVAILABLE, field 3a UNAVAILABLE                    
+OK   D4 test reproduces its 7 worked examples                                                                    
+OK   tamper test: the untouched copy verifies                                                                    []
+OK   tamper test: changing each covered file is caught (19 of 19)                                                
+OK   tamper test: a package pointing at another rationale is caught                                              ['checksum differs: research/plans/provider_evaluation_plan_v4.md', "the package names ['acceptance_threshold_rationale_r4_2.md'], the pointer acceptance_threshold_rationale_r4_3.md"]
+OK   tamper test: two current rows in the ledger are caught                                                      
+OK   tamper test: no current row is caught                                                                       
+
+49 of 49 checks passed

@@ -1,0 +1,44 @@
+revision: 4.1
+commit: c8a1b9db8152c009c855d64bb45d7bbdbebe3e0f
+verifier: research/results/phase1m/scripts/verify_package_v2.py (sha256 4d59d9d1bca72cc1bfef7396f9eb35af3d1e525fad72d865c67f9989cf8c5379, as archived at that commit)
+run: 2026-12-03T01:24:14Z in a separate checkout of that commit
+exit code: 0
+
+OK   ledger lists revisions 2, 3, 4, 4.1                                                ['2', '3', '4', '4.1']
+OK   exactly one current row (the pointer)                                              ['4.1']
+OK   current rules: revision 4.1, preferred candidate (NOT ACTIVE)                      
+OK   manifest checksums, rationale link and package link all consistent                 
+OK   superseded revision 2: manifest still matches its files                            
+OK   superseded revision 3: manifest still matches its files                            
+OK   superseded revision 4: manifest still matches its files                            
+OK   Form 25 review v2 regenerates byte for byte                                        
+OK   Form 25 securities v2 regenerates byte for byte                                    
+OK   ended audit v2 regenerates byte for byte                                           
+OK   test set v2 regenerates byte for byte                                              
+OK   100 sample bars identical to version 1 (12f70457...)                               
+OK   sample values not tracked by git                                                   
+OK   686 cases; same cases, order and securities as version 1                           
+OK   by category A44 B102 C36 D153 E1 F180 G107 H59 I4                                  
+OK   371 FAIL-class / 315 CONDITIONAL-class, nothing else                               371
+OK   every class change vs v1 explained: 3 D FAIL->CONDITIONAL, 47 F CONDITIONAL->FAIL  {('D', 'FAIL', 'CONDITIONAL'): 3, ('F', 'CONDITIONAL', 'FAIL'): 47}
+OK   the 3 D changes are AABA, PSAC, SGAM                                               
+OK   D: 114 FAIL-class                                                                  
+OK   the 47 are exactly the R7 rows, all FAIL-class                                     
+OK   F rules: R7 47, R8 29, R10 16, R11 88                                              
+OK   rationale table defines R1-R16                                                     16
+OK   every test row names a rule defined in the rationale                               
+OK   every package hard failure cites a defined rule                                    
+OK   test set: 0 active references to withdrawn rules                                   []
+OK   package: 0 active references to withdrawn rules                                    []
+OK   rationale names the six date fields (1, 2, 3, 3a, 4, 5)                            
+OK   package question 7 asks about all six, including the suspension date               
+OK   test-set D rows cite only fields 1, 2, 3, 3a                                       ['1', '2', '3', '3a']
+OK   12 stated effective dates and 8 suspension dates in D rows                         
+OK   D4 test reproduces its 7 worked examples                                           
+OK   tamper test: the untouched copy verifies                                           []
+OK   tamper test: changing each covered file is caught (14 of 14)                       
+OK   tamper test: a package pointing at another rationale is caught                     ['checksum differs: research/plans/provider_evaluation_plan_v2.md', "the package names ['acceptance_threshold_rationale_r4.md'], the pointer acceptance_threshold_rationale_r4_1.md"]
+OK   tamper test: two current rows in the ledger are caught                             
+OK   tamper test: no current row is caught                                              
+
+36 of 36 checks passed
