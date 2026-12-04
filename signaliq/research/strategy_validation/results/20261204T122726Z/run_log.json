@@ -1,0 +1,6210 @@
+{
+ "protocol_version": 1,
+ "started_utc": "2026-12-04T12:27:26.121578+00:00",
+ "finished_utc": "2026-12-04T12:28:13.201210+00:00",
+ "mode": "run",
+ "checks": {
+  "registration": "verified",
+  "freeze_verifier": [
+   "freeze record: PASS (Strategy A 1.0, parameters 4860ad7f29baad04, code 5465885)",
+   "self-test: PASS (14 tampers)"
+  ],
+  "git_commit": "0e27cac0abe53d4276a334bd9fe694f6783a3d8f",
+  "dataset_sha256": {
+   "primary": "7357aa5f7fb9c4efab3ff71d00f7c6714029e6a5c73a232b5980a5c4e5d2b60c",
+   "sensitivity": "aca7478991c5ebe7fb64d52a8af48a162126fff6dd5a050ed89b96646aedb65c"
+  }
+ },
+ "strategy": {
+  "name": "momentum_breakout",
+  "version": "1.0",
+  "parameters_hash": "4860ad7f29baad0487a8e66b78ada842f8889c9f02789e931f8ba96fdd5f5cb7"
+ },
+ "environment": {
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+  "sqlite": "3.45.1",
+  "packages": {
+   "alembic": "1.20.1",
+   "annotated-doc": "0.0.6",
+   "annotated-types": "0.8.0",
+   "anyio": "4.16.0",
+   "certifi": "2026.10.23",
+   "click": "8.5.1",
+   "fastapi": "0.163.1",
+   "greenlet": "3.5.6",
+   "h11": "0.16.0",
+   "httpcore": "1.0.9",
+   "httpx": "0.28.1",
+   "idna": "3.20",
+   "iniconfig": "2.3.1",
+   "Mako": "1.4.3",
+   "MarkupSafe": "3.0.4",
+   "opentelemetry-api": "1.45.2",
+   "packaging": "26.3",
+   "pip": "24.0",
+   "pluggy": "1.7.0",
+   "polars": "1.44.2",
+   "polars-runtime-32": "1.44.2",
+   "py-spy": "0.4.4",
+   "pydantic": "2.14.3",
+   "pydantic_core": "2.50.4",
+   "Pygments": "2.21.0",
+   "pytest": "9.2.0",
+   "python-dotenv": "1.2.4",
+   "ruff": "0.17.5",
+   "SQLAlchemy": "2.0.57",
+   "starlette": "1.10.0",
+   "typing-inspection": "0.4.5",
+   "typing_extensions": "4.16.0",
+   "tzdata": "2026.6",
+   "uvicorn": "0.54.0"
+  }
+ },
+ "tests": {
+  "T1": {
+   "test": "T1",
+   "kind": "time out-of-sample (earlier dates)",
+   "decision": "2020-01-31",
+   "members": 100,
+   "split_validation": {
+    "primary/full": {
+     "securities": 101,
+     "bars": 60401,
+     "data_fingerprint": "66765068c3da964407b15696ce0f8162316eeba93dbefe2e2447db5195d0da68",
+     "excluded_bars": {
+      "BIIB": 467
+     },
+     "first_usable_after_period_start": [
+      "BIIB"
+     ]
+    },
+    "primary/untouched": {
+     "securities": 101,
+     "bars": 39569,
+     "data_fingerprint": "1a7646c2eaf06d86fa9f01b7850df3f3790f16cd40d9200fec9a85a7a68859d9",
+     "excluded_bars": {},
+     "first_usable_after_period_start": []
+    },
+    "sensitivity/full": {
+     "securities": 101,
+     "bars": 60401,
+     "data_fingerprint": "21c97467441a790f427418c3b6f8463bfb369cb45272350d0ec151dca24f5304",
+     "excluded_bars": {
+      "BIIB": 467
+     },
+     "first_usable_after_period_start": [
+      "BIIB"
+     ]
+    },
+    "sensitivity/untouched": {
+     "securities": 101,
+     "bars": 39569,
+     "data_fingerprint": "1a7646c2eaf06d86fa9f01b7850df3f3790f16cd40d9200fec9a85a7a68859d9",
+     "excluded_bars": {},
+     "first_usable_after_period_start": []
+    }
+   },
+   "runs": {
+    "primary": {
+     "dataset": "primary",
+     "window": "full",
+     "symbols": 100,
+     "data_fingerprint": "66765068c3da964407b15696ce0f8162316eeba93dbefe2e2447db5195d0da68",
+     "scenarios": {
+      "base": {
+       "first_session": "2020-02-03",
+       "last_session": "2021-05-28",
+       "sessions": 334,
+       "total_return": 0.07884672590189612,
+       "annualised_return": 0.05932242528095655,
+       "annualised_volatility": 0.11179712993642983,
+       "sharpe": 0.5681133634342,
+       "sortino": 0.7761775277045171,
+       "max_drawdown": 0.08437317289437861,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-05-01",
+       "time_with_a_position": 0.9311377245508982,
+       "average_fraction_invested": 0.36701137313448257,
+       "net_profit": 7884.672590189613,
+       "trades": 45,
+       "win_rate": 0.3111111111111111,
+       "profit_factor": 1.52082729268394,
+       "expectancy_r": 0.3838396414095756,
+       "exits_by_reason": {
+        "exit_signal": 15,
+        "period_end": 5,
+        "stop": 20,
+        "stop_gap": 5
+       },
+       "best_symbol": "AMAT",
+       "best_symbol_share_of_net_profit": 0.5361590543734055,
+       "top_five_trades_share_of_net_profit": 1.9842918902829998,
+       "symbols_traded": 38,
+       "per_symbol": [
+        {
+         "symbol": "AMAT",
+         "trades": 1,
+         "net_profit": 4227.4386
+        },
+        {
+         "symbol": "ROKU",
+         "trades": 1,
+         "net_profit": 3745.2095100000006
+        },
+        {
+         "symbol": "SQ",
+         "trades": 2,
+         "net_profit": 2892.5185800000017
+        },
+        {
+         "symbol": "AMZN",
+         "trades": 1,
+         "net_profit": 2209.3627782500016
+        },
+        {
+         "symbol": "SCHW",
+         "trades": 1,
+         "net_profit": 2056.4260500000005
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": 1448.3840500000008
+        },
+        {
+         "symbol": "COP",
+         "trades": 1,
+         "net_profit": 1220.5531800000008
+        },
+        {
+         "symbol": "LULU",
+         "trades": 1,
+         "net_profit": 1087.57944
+        },
+        {
+         "symbol": "FDX",
+         "trades": 1,
+         "net_profit": 944.2268550000017
+        },
+        {
+         "symbol": "AVGO",
+         "trades": 1,
+         "net_profit": 772.3298800000022
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 1,
+         "net_profit": 734.0558000000004
+        },
+        {
+         "symbol": "ELV",
+         "trades": 1,
+         "net_profit": 604.5773400000033
+        },
+        {
+         "symbol": "XOM",
+         "trades": 1,
+         "net_profit": 502.72002000000066
+        },
+        {
+         "symbol": "INTU",
+         "trades": 1,
+         "net_profit": 63.50110000000086
+        },
+        {
+         "symbol": "AMT",
+         "trades": 1,
+         "net_profit": -82.96043999999983
+        },
+        {
+         "symbol": "CI",
+         "trades": 1,
+         "net_profit": -375.89004499999686
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 1,
+         "net_profit": -491.67781739999884
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -500.53134178750054
+        },
+        {
+         "symbol": "TSLA",
+         "trades": 1,
+         "net_profit": -500.88270437999944
+        },
+        {
+         "symbol": "UBER",
+         "trades": 1,
+         "net_profit": -502.04523860000006
+        },
+        {
+         "symbol": "DUK",
+         "trades": 1,
+         "net_profit": -502.6927679624988
+        },
+        {
+         "symbol": "PYPL",
+         "trades": 1,
+         "net_profit": -505.2526114349997
+        },
+        {
+         "symbol": "NVDA",
+         "trades": 1,
+         "net_profit": -505.52666841287385
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -507.40032401999997
+        },
+        {
+         "symbol": "TGT",
+         "trades": 1,
+         "net_profit": -515.9287768499995
+        },
+        {
+         "symbol": "ACN",
+         "trades": 1,
+         "net_profit": -546.2333800199972
+        },
+        {
+         "symbol": "OXY",
+         "trades": 1,
+         "net_profit": -549.9087678899999
+        },
+        {
+         "symbol": "CVX",
+         "trades": 1,
+         "net_profit": -554.5116764250004
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -554.6151062149985
+        },
+        {
+         "symbol": "MO",
+         "trades": 1,
+         "net_profit": -594.0483200000003
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 1,
+         "net_profit": -603.3580144999996
+        },
+        {
+         "symbol": "LLY",
+         "trades": 2,
+         "net_profit": -617.9693950000017
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -619.0963799999988
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 2,
+         "net_profit": -747.5953212875004
+        },
+        {
+         "symbol": "MSFT",
+         "trades": 1,
+         "net_profit": -839.7360399999966
+        },
+        {
+         "symbol": "WMT",
+         "trades": 2,
+         "net_profit": -880.4276943999994
+        },
+        {
+         "symbol": "CAT",
+         "trades": 2,
+         "net_profit": -1007.6004896849953
+        },
+        {
+         "symbol": "GILD",
+         "trades": 3,
+         "net_profit": -1518.3212717899955
+        }
+       ],
+       "signals": 1731,
+       "signals_skipped_no_free_slot": 1489,
+       "result_fingerprint": "e7d585b6f776e72922b52504016c0e9f62fadd0b08f929f5158afe6cce258f49"
+      },
+      "worse": {
+       "first_session": "2020-02-03",
+       "last_session": "2021-05-28",
+       "sessions": 334,
+       "total_return": 0.07473291275234373,
+       "annualised_return": 0.056253702514994064,
+       "annualised_volatility": 0.11186439962546499,
+       "sharpe": 0.5420664934640007,
+       "sortino": 0.7399257777402943,
+       "max_drawdown": 0.08471021262706444,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-05-01",
+       "time_with_a_position": 0.9311377245508982,
+       "average_fraction_invested": 0.3664502767199321,
+       "net_profit": 7473.291275234369,
+       "trades": 46,
+       "win_rate": 0.32608695652173914,
+       "profit_factor": 1.482796840798256,
+       "expectancy_r": 0.3576681672195167,
+       "exits_by_reason": {
+        "exit_signal": 15,
+        "period_end": 5,
+        "stop": 21,
+        "stop_gap": 5
+       },
+       "best_symbol": "AMAT",
+       "best_symbol_share_of_net_profit": 0.5643667622024662,
+       "top_five_trades_share_of_net_profit": 2.0882970677481625,
+       "symbols_traded": 39,
+       "per_symbol": [
+        {
+         "symbol": "AMAT",
+         "trades": 1,
+         "net_profit": 4217.6772
+        },
+        {
+         "symbol": "ROKU",
+         "trades": 1,
+         "net_profit": 3739.3990200000007
+        },
+        {
+         "symbol": "SQ",
+         "trades": 2,
+         "net_profit": 2877.6371600000016
+        },
+        {
+         "symbol": "AMZN",
+         "trades": 1,
+         "net_profit": 2201.5940565000014
+        },
+        {
+         "symbol": "SCHW",
+         "trades": 1,
+         "net_profit": 2047.5520999999999
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": 1439.0681000000013
+        },
+        {
+         "symbol": "COP",
+         "trades": 1,
+         "net_profit": 1214.8263600000007
+        },
+        {
+         "symbol": "LULU",
+         "trades": 1,
+         "net_profit": 1080.2788800000012
+        },
+        {
+         "symbol": "FDX",
+         "trades": 1,
+         "net_profit": 935.7437100000013
+        },
+        {
+         "symbol": "AVGO",
+         "trades": 1,
+         "net_profit": 759.0497600000001
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 1,
+         "net_profit": 729.7116
+        },
+        {
+         "symbol": "ELV",
+         "trades": 1,
+         "net_profit": 574.234820000002
+        },
+        {
+         "symbol": "XOM",
+         "trades": 1,
+         "net_profit": 493.52003999999965
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": 67.44712999999933
+        },
+        {
+         "symbol": "INTU",
+         "trades": 1,
+         "net_profit": 52.12220000000036
+        },
+        {
+         "symbol": "AMT",
+         "trades": 1,
+         "net_profit": -86.00087999999971
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 1,
+         "net_profit": -494.65597247999995
+        },
+        {
+         "symbol": "UBER",
+         "trades": 1,
+         "net_profit": -502.295283
+        },
+        {
+         "symbol": "TSLA",
+         "trades": 1,
+         "net_profit": -503.1068585399999
+        },
+        {
+         "symbol": "DUK",
+         "trades": 1,
+         "net_profit": -504.6430540799993
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -508.11032732000206
+        },
+        {
+         "symbol": "PYPL",
+         "trades": 1,
+         "net_profit": -509.14017492000005
+        },
+        {
+         "symbol": "NVDA",
+         "trades": 1,
+         "net_profit": -510.13199459224955
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -512.9462762400008
+        },
+        {
+         "symbol": "TGT",
+         "trades": 1,
+         "net_profit": -521.5698010400008
+        },
+        {
+         "symbol": "OXY",
+         "trades": 1,
+         "net_profit": -552.1572743400001
+        },
+        {
+         "symbol": "CVX",
+         "trades": 1,
+         "net_profit": -553.5739862400005
+        },
+        {
+         "symbol": "ACN",
+         "trades": 1,
+         "net_profit": -556.4091081599972
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -556.7077927199995
+        },
+        {
+         "symbol": "CI",
+         "trades": 1,
+         "net_profit": -558.9261046800005
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 1,
+         "net_profit": -600.3153419999999
+        },
+        {
+         "symbol": "MO",
+         "trades": 1,
+         "net_profit": -605.8827999999982
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -626.9527599999997
+        },
+        {
+         "symbol": "LLY",
+         "trades": 2,
+         "net_profit": -636.0087899999993
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 2,
+         "net_profit": -765.0675243500003
+        },
+        {
+         "symbol": "MSFT",
+         "trades": 1,
+         "net_profit": -854.9120799999953
+        },
+        {
+         "symbol": "WMT",
+         "trades": 2,
+         "net_profit": -887.1765920533326
+        },
+        {
+         "symbol": "CAT",
+         "trades": 2,
+         "net_profit": -1018.2050257799972
+        },
+        {
+         "symbol": "GILD",
+         "trades": 3,
+         "net_profit": -1531.6750587299985
+        }
+       ],
+       "signals": 1731,
+       "signals_skipped_no_free_slot": 1487,
+       "result_fingerprint": "44c219f80934935911631d659f3f28eb854e7bc25288bf4d84c76a7eb51464fd"
+      },
+      "severe": {
+       "first_session": "2020-02-03",
+       "last_session": "2021-05-28",
+       "sessions": 334,
+       "total_return": 0.07133336181985017,
+       "annualised_return": 0.05371565427337721,
+       "annualised_volatility": 0.11642512984889011,
+       "sharpe": 0.5047685153736141,
+       "sortino": 0.6867653915146631,
+       "max_drawdown": 0.08537217091561863,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-05-01",
+       "time_with_a_position": 0.9251497005988024,
+       "average_fraction_invested": 0.374743303259874,
+       "net_profit": 7133.336181985011,
+       "trades": 48,
+       "win_rate": 0.3125,
+       "profit_factor": 1.4200356116270734,
+       "expectancy_r": 0.33105245949350476,
+       "exits_by_reason": {
+        "exit_signal": 15,
+        "period_end": 5,
+        "stop": 22,
+        "stop_gap": 6
+       },
+       "best_symbol": "AMAT",
+       "best_symbol_share_of_net_profit": 0.5825813748264389,
+       "top_five_trades_share_of_net_profit": 2.1724267856793675,
+       "symbols_traded": 39,
+       "per_symbol": [
+        {
+         "symbol": "AMAT",
+         "trades": 1,
+         "net_profit": 4155.7488
+        },
+        {
+         "symbol": "ROKU",
+         "trades": 1,
+         "net_profit": 3727.7780399999992
+        },
+        {
+         "symbol": "SQ",
+         "trades": 2,
+         "net_profit": 2847.874319999999
+        },
+        {
+         "symbol": "AMZN",
+         "trades": 1,
+         "net_profit": 2186.0566130000007
+        },
+        {
+         "symbol": "SCHW",
+         "trades": 1,
+         "net_profit": 2040.4873799999987
+        },
+        {
+         "symbol": "FDX",
+         "trades": 1,
+         "net_profit": 1694.8295999999993
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": 1413.8295199999993
+        },
+        {
+         "symbol": "TSLA",
+         "trades": 2,
+         "net_profit": 1326.3947038000001
+        },
+        {
+         "symbol": "LULU",
+         "trades": 1,
+         "net_profit": 1065.6777599999996
+        },
+        {
+         "symbol": "AVGO",
+         "trades": 1,
+         "net_profit": 742.2235999999983
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 1,
+         "net_profit": 721.0231999999996
+        },
+        {
+         "symbol": "ELV",
+         "trades": 1,
+         "net_profit": 545.3696399999992
+        },
+        {
+         "symbol": "XOM",
+         "trades": 1,
+         "net_profit": 521.9445
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": 51.15989999999947
+        },
+        {
+         "symbol": "INTU",
+         "trades": 1,
+         "net_profit": 29.364400000000842
+        },
+        {
+         "symbol": "AMT",
+         "trades": 1,
+         "net_profit": -92.0817599999998
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 1,
+         "net_profit": -504.0984768999992
+        },
+        {
+         "symbol": "NVDA",
+         "trades": 1,
+         "net_profit": -518.9992619749994
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -523.2917396200022
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -524.0555452799999
+        },
+        {
+         "symbol": "DUK",
+         "trades": 1,
+         "net_profit": -529.2637799999992
+        },
+        {
+         "symbol": "MCD",
+         "trades": 1,
+         "net_profit": -529.3413528000001
+        },
+        {
+         "symbol": "PYPL",
+         "trades": 1,
+         "net_profit": -530.1822544000004
+        },
+        {
+         "symbol": "TGT",
+         "trades": 1,
+         "net_profit": -532.86951144
+        },
+        {
+         "symbol": "OXY",
+         "trades": 1,
+         "net_profit": -556.6618429200005
+        },
+        {
+         "symbol": "CVX",
+         "trades": 1,
+         "net_profit": -563.3880261600007
+        },
+        {
+         "symbol": "COP",
+         "trades": 1,
+         "net_profit": -566.3156167800008
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -568.3558988799989
+        },
+        {
+         "symbol": "ACN",
+         "trades": 1,
+         "net_profit": -576.7918488000005
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 1,
+         "net_profit": -612.2406840000003
+        },
+        {
+         "symbol": "MO",
+         "trades": 1,
+         "net_profit": -633.5656000000004
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -642.6655199999998
+        },
+        {
+         "symbol": "LLY",
+         "trades": 2,
+         "net_profit": -672.0875800000006
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 2,
+         "net_profit": -800.0301757999998
+        },
+        {
+         "symbol": "MSFT",
+         "trades": 1,
+         "net_profit": -885.2641599999977
+        },
+        {
+         "symbol": "WMT",
+         "trades": 2,
+         "net_profit": -900.6813571199993
+        },
+        {
+         "symbol": "CAT",
+         "trades": 2,
+         "net_profit": -1039.4473571999988
+        },
+        {
+         "symbol": "CI",
+         "trades": 2,
+         "net_profit": -1079.1587832400014
+        },
+        {
+         "symbol": "GILD",
+         "trades": 3,
+         "net_profit": -1555.5876614999972
+        }
+       ],
+       "signals": 1731,
+       "signals_skipped_no_free_slot": 1479,
+       "result_fingerprint": "9e4d1520059b9946127a7a97b2bdc363b4f4d5b2e6a97d2630f68c3a8a4b5b8e"
+      }
+     },
+     "delisting": [],
+     "rtx_trades": [],
+     "benchmarks": {
+      "equal_weight_same_members": {
+       "first_session": "2020-02-03",
+       "last_session": "2021-05-28",
+       "sessions": 334,
+       "total_return": 0.41163220230822417,
+       "annualised_return": 0.29924749798763406,
+       "annualised_volatility": 0.31156453993290284,
+       "sharpe": 0.9923743463341314,
+       "sortino": 1.3604823615917572,
+       "max_drawdown": 0.33898729226519975,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-03-23",
+       "time_with_a_position": 1.0,
+       "average_fraction_invested": 0.9940598754315901,
+       "total_return_after_costs": 0.4102212755692858,
+       "symbols": 100
+      },
+      "SPY": {
+       "first_session": "2020-02-03",
+       "last_session": "2021-05-28",
+       "sessions": 334,
+       "total_return": 0.2994897170248956,
+       "annualised_return": 0.22009609845441536,
+       "annualised_volatility": 0.28962180410392496,
+       "sharpe": 0.8285540551805477,
+       "sortino": 1.126637901552934,
+       "max_drawdown": 0.34180657365807515,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-03-23",
+       "time_with_a_position": 1.0,
+       "average_fraction_invested": 1.0,
+       "total_return_after_costs": 0.298190876728019,
+       "symbols": 1
+      }
+     },
+     "gates": {
+      "outcome": "INSUFFICIENT EVIDENCE",
+      "checks": {
+       "closed_trades": {
+        "value": 45,
+        "passed": false
+       },
+       "net_profit_positive_base": {
+        "value": 7884.672590189613,
+        "passed": true
+       },
+       "net_profit_positive_worse": {
+        "value": 7473.291275234369,
+        "passed": true
+       },
+       "max_drawdown": {
+        "value": 0.08437317289437861,
+        "passed": true
+       },
+       "single_stock_share": {
+        "value": 0.5361590543734055,
+        "passed": false
+       }
+      }
+     },
+     "reproduced": true
+    },
+    "without_original_8": {
+     "dataset": "primary",
+     "window": "full",
+     "symbols": 92,
+     "data_fingerprint": "66765068c3da964407b15696ce0f8162316eeba93dbefe2e2447db5195d0da68",
+     "scenarios": {
+      "base": {
+       "first_session": "2020-02-03",
+       "last_session": "2021-05-28",
+       "sessions": 334,
+       "total_return": 0.08501298406317215,
+       "annualised_return": 0.06391691411922196,
+       "annualised_volatility": 0.10419414046021343,
+       "sharpe": 0.6429935829474241,
+       "sortino": 0.8650441346505388,
+       "max_drawdown": 0.06835603528520308,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-05-27",
+       "time_with_a_position": 0.9311377245508982,
+       "average_fraction_invested": 0.36154372350521014,
+       "net_profit": 8501.298406317204,
+       "trades": 45,
+       "win_rate": 0.3333333333333333,
+       "profit_factor": 1.6093496434503798,
+       "expectancy_r": 0.4007398401133753,
+       "exits_by_reason": {
+        "exit_signal": 16,
+        "period_end": 5,
+        "stop": 20,
+        "stop_gap": 4
+       },
+       "best_symbol": "AMAT",
+       "best_symbol_share_of_net_profit": 0.4972697578594162,
+       "top_five_trades_share_of_net_profit": 1.8148109885821038,
+       "symbols_traded": 36,
+       "per_symbol": [
+        {
+         "symbol": "AMAT",
+         "trades": 1,
+         "net_profit": 4227.4386
+        },
+        {
+         "symbol": "ROKU",
+         "trades": 1,
+         "net_profit": 3745.2095100000006
+        },
+        {
+         "symbol": "SQ",
+         "trades": 2,
+         "net_profit": 2892.5185800000017
+        },
+        {
+         "symbol": "SCHW",
+         "trades": 1,
+         "net_profit": 2088.8959350000005
+        },
+        {
+         "symbol": "LOW",
+         "trades": 1,
+         "net_profit": 1959.6507799999995
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": 1428.1740400000008
+        },
+        {
+         "symbol": "LULU",
+         "trades": 1,
+         "net_profit": 1087.57944
+        },
+        {
+         "symbol": "FDX",
+         "trades": 1,
+         "net_profit": 944.2268550000017
+        },
+        {
+         "symbol": "GOOG",
+         "trades": 1,
+         "net_profit": 807.6487925000024
+        },
+        {
+         "symbol": "AVGO",
+         "trades": 1,
+         "net_profit": 774.8957600000022
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 1,
+         "net_profit": 734.0558000000004
+        },
+        {
+         "symbol": "ELV",
+         "trades": 1,
+         "net_profit": 604.5773400000033
+        },
+        {
+         "symbol": "XOM",
+         "trades": 1,
+         "net_profit": 496.5136000000007
+        },
+        {
+         "symbol": "ABBV",
+         "trades": 1,
+         "net_profit": 83.30511000000172
+        },
+        {
+         "symbol": "INTU",
+         "trades": 1,
+         "net_profit": 63.50110000000086
+        },
+        {
+         "symbol": "LLY",
+         "trades": 1,
+         "net_profit": -26.638094999999936
+        },
+        {
+         "symbol": "AMT",
+         "trades": 1,
+         "net_profit": -82.96043999999983
+        },
+        {
+         "symbol": "ABT",
+         "trades": 1,
+         "net_profit": -152.44340999999883
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 1,
+         "net_profit": -485.17435128749963
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -488.48783664999814
+        },
+        {
+         "symbol": "UBER",
+         "trades": 1,
+         "net_profit": -496.4977774000001
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -500.53134178750054
+        },
+        {
+         "symbol": "DUK",
+         "trades": 1,
+         "net_profit": -502.6927679624988
+        },
+        {
+         "symbol": "IBM",
+         "trades": 1,
+         "net_profit": -505.90064797999764
+        },
+        {
+         "symbol": "TGT",
+         "trades": 1,
+         "net_profit": -509.1402403124995
+        },
+        {
+         "symbol": "OXY",
+         "trades": 1,
+         "net_profit": -539.5331307599998
+        },
+        {
+         "symbol": "COP",
+         "trades": 1,
+         "net_profit": -541.886477984999
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -543.4483591099986
+        },
+        {
+         "symbol": "MO",
+         "trades": 1,
+         "net_profit": -582.0068000000002
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -619.0963799999988
+        },
+        {
+         "symbol": "CI",
+         "trades": 2,
+         "net_profit": -875.3220999999965
+        },
+        {
+         "symbol": "WMT",
+         "trades": 2,
+         "net_profit": -888.2567401833328
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 2,
+         "net_profit": -997.1954202974974
+        },
+        {
+         "symbol": "CAT",
+         "trades": 2,
+         "net_profit": -1007.6004896849953
+        },
+        {
+         "symbol": "GILD",
+         "trades": 3,
+         "net_profit": -1521.0589317474955
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 3,
+         "net_profit": -1571.021098034499
+        }
+       ],
+       "signals": 1556,
+       "signals_skipped_no_free_slot": 1315,
+       "result_fingerprint": "e20c6fbc38119d064b95d55f7bffaf94051b5da66df59006d93f2ea97464d9d7"
+      },
+      "worse": {
+       "first_session": "2020-02-03",
+       "last_session": "2021-05-28",
+       "sessions": 334,
+       "total_return": 0.08090306723212315,
+       "annualised_return": 0.060855309088090115,
+       "annualised_volatility": 0.10427673712328789,
+       "sharpe": 0.6151015165709312,
+       "sortino": 0.8268684379890251,
+       "max_drawdown": 0.06866305363241053,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-05-27",
+       "time_with_a_position": 0.9311377245508982,
+       "average_fraction_invested": 0.36107711511604007,
+       "net_profit": 8090.306723212314,
+       "trades": 46,
+       "win_rate": 0.34782608695652173,
+       "profit_factor": 1.5667784054340321,
+       "expectancy_r": 0.37536924290019635,
+       "exits_by_reason": {
+        "exit_signal": 16,
+        "period_end": 5,
+        "stop": 22,
+        "stop_gap": 3
+       },
+       "best_symbol": "AMAT",
+       "best_symbol_share_of_net_profit": 0.5213247586644432,
+       "top_five_trades_share_of_net_profit": 1.9007280522356016,
+       "symbols_traded": 37,
+       "per_symbol": [
+        {
+         "symbol": "AMAT",
+         "trades": 1,
+         "net_profit": 4217.6772
+        },
+        {
+         "symbol": "ROKU",
+         "trades": 1,
+         "net_profit": 3739.3990200000007
+        },
+        {
+         "symbol": "SQ",
+         "trades": 2,
+         "net_profit": 2877.6371600000016
+        },
+        {
+         "symbol": "SCHW",
+         "trades": 1,
+         "net_profit": 2069.1052799999998
+        },
+        {
+         "symbol": "LOW",
+         "trades": 1,
+         "net_profit": 1951.0615599999996
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": 1412.2947400000014
+        },
+        {
+         "symbol": "LULU",
+         "trades": 1,
+         "net_profit": 1080.2788800000012
+        },
+        {
+         "symbol": "FDX",
+         "trades": 1,
+         "net_profit": 935.7437100000013
+        },
+        {
+         "symbol": "GOOG",
+         "trades": 1,
+         "net_profit": 798.4475850000013
+        },
+        {
+         "symbol": "AVGO",
+         "trades": 1,
+         "net_profit": 759.0497600000001
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 1,
+         "net_profit": 729.7116
+        },
+        {
+         "symbol": "ELV",
+         "trades": 1,
+         "net_profit": 589.7546800000019
+        },
+        {
+         "symbol": "XOM",
+         "trades": 1,
+         "net_profit": 487.42719999999963
+        },
+        {
+         "symbol": "ABBV",
+         "trades": 1,
+         "net_profit": 74.390220000002
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": 67.81039999999933
+        },
+        {
+         "symbol": "INTU",
+         "trades": 1,
+         "net_profit": 52.12220000000036
+        },
+        {
+         "symbol": "LLY",
+         "trades": 1,
+         "net_profit": -30.946189999999575
+        },
+        {
+         "symbol": "AMT",
+         "trades": 1,
+         "net_profit": -86.00087999999971
+        },
+        {
+         "symbol": "ABT",
+         "trades": 1,
+         "net_profit": -156.90681999999924
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 1,
+         "net_profit": -491.0255843499998
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -493.7544733000009
+        },
+        {
+         "symbol": "UBER",
+         "trades": 1,
+         "net_profit": -499.50475365
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -508.11032732000206
+        },
+        {
+         "symbol": "DUK",
+         "trades": 1,
+         "net_profit": -508.58557793999927
+        },
+        {
+         "symbol": "IBM",
+         "trades": 1,
+         "net_profit": -512.9032771799996
+        },
+        {
+         "symbol": "TGT",
+         "trades": 1,
+         "net_profit": -514.7070405000009
+        },
+        {
+         "symbol": "OXY",
+         "trades": 1,
+         "net_profit": -541.7392125600002
+        },
+        {
+         "symbol": "COP",
+         "trades": 1,
+         "net_profit": -545.20754094
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -549.1847144399994
+        },
+        {
+         "symbol": "MO",
+         "trades": 1,
+         "net_profit": -593.5597599999983
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -626.9527599999997
+        },
+        {
+         "symbol": "WMT",
+         "trades": 2,
+         "net_profit": -895.0655276966659
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 2,
+         "net_profit": -1001.9555508800001
+        },
+        {
+         "symbol": "CAT",
+         "trades": 2,
+         "net_profit": -1018.2050257799972
+        },
+        {
+         "symbol": "CI",
+         "trades": 2,
+         "net_profit": -1059.6678518800006
+        },
+        {
+         "symbol": "GILD",
+         "trades": 3,
+         "net_profit": -1534.4458730999986
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 3,
+         "net_profit": -1583.1757302710002
+        }
+       ],
+       "signals": 1556,
+       "signals_skipped_no_free_slot": 1313,
+       "result_fingerprint": "db7f87f461e69342a8da671a25ce40b1346ebca92783df01450d3d363388917d"
+      },
+      "severe": {
+       "first_session": "2020-02-03",
+       "last_session": "2021-05-28",
+       "sessions": 334,
+       "total_return": 0.08122429059156655,
+       "annualised_return": 0.06109469916557697,
+       "annualised_volatility": 0.105843074632861,
+       "sharpe": 0.6096575289240829,
+       "sortino": 0.8232352130784432,
+       "max_drawdown": 0.06934317925385818,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-05-27",
+       "time_with_a_position": 0.9251497005988024,
+       "average_fraction_invested": 0.36974100955264544,
+       "net_profit": 8122.429059156653,
+       "trades": 46,
+       "win_rate": 0.34782608695652173,
+       "profit_factor": 1.5506789683313396,
+       "expectancy_r": 0.3748125678202112,
+       "exits_by_reason": {
+        "exit_signal": 17,
+        "period_end": 5,
+        "stop": 19,
+        "stop_gap": 5
+       },
+       "best_symbol": "AMAT",
+       "best_symbol_share_of_net_profit": 0.5168594726311942,
+       "top_five_trades_share_of_net_profit": 1.8846885517261045,
+       "symbols_traded": 36,
+       "per_symbol": [
+        {
+         "symbol": "AMAT",
+         "trades": 1,
+         "net_profit": 4198.1544
+        },
+        {
+         "symbol": "ROKU",
+         "trades": 1,
+         "net_profit": 3727.7780399999992
+        },
+        {
+         "symbol": "SQ",
+         "trades": 2,
+         "net_profit": 2847.874319999999
+        },
+        {
+         "symbol": "SCHW",
+         "trades": 1,
+         "net_profit": 2061.8537399999987
+        },
+        {
+         "symbol": "LOW",
+         "trades": 1,
+         "net_profit": 1933.8831199999986
+        },
+        {
+         "symbol": "FDX",
+         "trades": 1,
+         "net_profit": 1694.8295999999993
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": 1400.6161599999994
+        },
+        {
+         "symbol": "LULU",
+         "trades": 1,
+         "net_profit": 1065.6777599999996
+        },
+        {
+         "symbol": "GOOG",
+         "trades": 1,
+         "net_profit": 780.0451700000013
+        },
+        {
+         "symbol": "AVGO",
+         "trades": 1,
+         "net_profit": 734.9230399999983
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 1,
+         "net_profit": 721.0231999999996
+        },
+        {
+         "symbol": "ELV",
+         "trades": 1,
+         "net_profit": 560.1093599999991
+        },
+        {
+         "symbol": "XOM",
+         "trades": 1,
+         "net_profit": 469.2543999999998
+        },
+        {
+         "symbol": "ABBV",
+         "trades": 1,
+         "net_profit": 56.5604400000001
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": 51.62079999999946
+        },
+        {
+         "symbol": "INTU",
+         "trades": 1,
+         "net_profit": 29.364400000000842
+        },
+        {
+         "symbol": "LLY",
+         "trades": 1,
+         "net_profit": -39.56237999999968
+        },
+        {
+         "symbol": "AMT",
+         "trades": 1,
+         "net_profit": -92.0817599999998
+        },
+        {
+         "symbol": "ABT",
+         "trades": 1,
+         "net_profit": -165.83363999999935
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -504.30424659999846
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -523.2917396200022
+        },
+        {
+         "symbol": "TGT",
+         "trades": 1,
+         "net_profit": -525.8580704999999
+        },
+        {
+         "symbol": "IBM",
+         "trades": 1,
+         "net_profit": -526.9302592400006
+        },
+        {
+         "symbol": "DUK",
+         "trades": 1,
+         "net_profit": -533.3665999999993
+        },
+        {
+         "symbol": "OXY",
+         "trades": 1,
+         "net_profit": -546.1587892800004
+        },
+        {
+         "symbol": "COP",
+         "trades": 1,
+         "net_profit": -551.8604217599999
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -560.675413759999
+        },
+        {
+         "symbol": "MO",
+         "trades": 1,
+         "net_profit": -622.8272000000003
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -642.6655199999998
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 2,
+         "net_profit": -800.0301757999998
+        },
+        {
+         "symbol": "WMT",
+         "trades": 2,
+         "net_profit": -908.6901347133327
+        },
+        {
+         "symbol": "CAT",
+         "trades": 2,
+         "net_profit": -1032.2512197999988
+        },
+        {
+         "symbol": "CI",
+         "trades": 2,
+         "net_profit": -1079.1587832400014
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 2,
+         "net_profit": -1386.8254255600004
+        },
+        {
+         "symbol": "GILD",
+         "trades": 3,
+         "net_profit": -1561.2621146199972
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 3,
+         "net_profit": -1607.5049963500005
+        }
+       ],
+       "signals": 1556,
+       "signals_skipped_no_free_slot": 1314,
+       "result_fingerprint": "5ebd649fa553ca577ca21a906fa5e26ecb51ca5b911fbb6de0f26bf48c1f21af"
+      }
+     },
+     "delisting": [],
+     "rtx_trades": [],
+     "benchmarks": {
+      "equal_weight_same_members": {
+       "first_session": "2020-02-03",
+       "last_session": "2021-05-28",
+       "sessions": 334,
+       "total_return": 0.3489776093028265,
+       "annualised_return": 0.25521990178723764,
+       "annualised_volatility": 0.3052131574754127,
+       "sharpe": 0.8941891319297965,
+       "sortino": 1.2258436596484792,
+       "max_drawdown": 0.34121003847683534,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-03-23",
+       "time_with_a_position": 1.0,
+       "average_fraction_invested": 0.9933660895185858,
+       "total_return_after_costs": 0.3476293058452524,
+       "symbols": 92
+      },
+      "SPY": {
+       "first_session": "2020-02-03",
+       "last_session": "2021-05-28",
+       "sessions": 334,
+       "total_return": 0.2994897170248956,
+       "annualised_return": 0.22009609845441536,
+       "annualised_volatility": 0.28962180410392496,
+       "sharpe": 0.8285540551805477,
+       "sortino": 1.126637901552934,
+       "max_drawdown": 0.34180657365807515,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-03-23",
+       "time_with_a_position": 1.0,
+       "average_fraction_invested": 1.0,
+       "total_return_after_costs": 0.298190876728019,
+       "symbols": 1
+      }
+     }
+    },
+    "untouched_window": {
+     "dataset": "primary",
+     "window": "untouched",
+     "symbols": 100,
+     "data_fingerprint": "1a7646c2eaf06d86fa9f01b7850df3f3790f16cd40d9200fec9a85a7a68859d9",
+     "scenarios": {
+      "base": {
+       "first_session": "2020-02-03",
+       "last_session": "2020-07-24",
+       "sessions": 121,
+       "total_return": -0.0060546613280785255,
+       "annualised_return": -0.012740040124350704,
+       "annualised_volatility": 0.09423154440155863,
+       "sharpe": -0.08728951151346402,
+       "sortino": -0.11339092626837843,
+       "max_drawdown": 0.08437317289437861,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-05-01",
+       "time_with_a_position": 0.8099173553719008,
+       "average_fraction_invested": 0.24255445678486404,
+       "net_profit": -605.466132807851,
+       "trades": 18,
+       "win_rate": 0.2222222222222222,
+       "profit_factor": 0.8995371255450009,
+       "expectancy_r": -0.03478695796915042,
+       "exits_by_reason": {
+        "exit_signal": 3,
+        "period_end": 5,
+        "stop": 7,
+        "stop_gap": 3
+       },
+       "best_symbol": "AMZN",
+       "best_symbol_share_of_net_profit": null,
+       "top_five_trades_share_of_net_profit": null,
+       "symbols_traded": 14,
+       "per_symbol": [
+        {
+         "symbol": "AMZN",
+         "trades": 1,
+         "net_profit": 2208.3602797500007
+        },
+        {
+         "symbol": "LULU",
+         "trades": 1,
+         "net_profit": 955.6454399999998
+        },
+        {
+         "symbol": "SQ",
+         "trades": 2,
+         "net_profit": 917.6465100000007
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 1,
+         "net_profit": 825.1102500000007
+        },
+        {
+         "symbol": "AMT",
+         "trades": 1,
+         "net_profit": -82.96043999999983
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 1,
+         "net_profit": -128.2306969999995
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 1,
+         "net_profit": -485.17435128749963
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -500.53134178750054
+        },
+        {
+         "symbol": "TSLA",
+         "trades": 1,
+         "net_profit": -500.88270437999944
+        },
+        {
+         "symbol": "NVDA",
+         "trades": 1,
+         "net_profit": -505.52666841287385
+        },
+        {
+         "symbol": "LLY",
+         "trades": 2,
+         "net_profit": -617.9693950000017
+        },
+        {
+         "symbol": "MSFT",
+         "trades": 1,
+         "net_profit": -839.7360399999966
+        },
+        {
+         "symbol": "WMT",
+         "trades": 2,
+         "net_profit": -880.4276943999994
+        },
+        {
+         "symbol": "GILD",
+         "trades": 2,
+         "net_profit": -970.7892802899985
+        }
+       ],
+       "signals": 459,
+       "signals_skipped_no_free_slot": 382,
+       "result_fingerprint": "518c4183b3c9fe88bdcc91b3792c1e61cb937eba9dd14bd5ee394b81fe678bbc"
+      },
+      "worse": {
+       "first_session": "2020-02-03",
+       "last_session": "2020-07-24",
+       "sessions": 121,
+       "total_return": -0.007130224440856092,
+       "annualised_return": -0.01499421627459574,
+       "annualised_volatility": 0.09420581229199554,
+       "sharpe": -0.11127064850397939,
+       "sortino": -0.14432479143259902,
+       "max_drawdown": 0.08471021262706444,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-05-01",
+       "time_with_a_position": 0.8099173553719008,
+       "average_fraction_invested": 0.24260348069701757,
+       "net_profit": -713.0224440856109,
+       "trades": 18,
+       "win_rate": 0.2222222222222222,
+       "profit_factor": 0.8832850302436479,
+       "expectancy_r": -0.04741280309010953,
+       "exits_by_reason": {
+        "exit_signal": 3,
+        "period_end": 5,
+        "stop": 7,
+        "stop_gap": 3
+       },
+       "best_symbol": "AMZN",
+       "best_symbol_share_of_net_profit": null,
+       "top_five_trades_share_of_net_profit": null,
+       "symbols_traded": 14,
+       "per_symbol": [
+        {
+         "symbol": "AMZN",
+         "trades": 1,
+         "net_profit": 2200.5920595000007
+        },
+        {
+         "symbol": "LULU",
+         "trades": 1,
+         "net_profit": 948.4108800000008
+        },
+        {
+         "symbol": "SQ",
+         "trades": 2,
+         "net_profit": 903.7530200000009
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 1,
+         "net_profit": 820.7204999999999
+        },
+        {
+         "symbol": "AMT",
+         "trades": 1,
+         "net_profit": -86.00087999999971
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 1,
+         "net_profit": -132.51361199999945
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 1,
+         "net_profit": -491.0255843499998
+        },
+        {
+         "symbol": "TSLA",
+         "trades": 1,
+         "net_profit": -503.1068585399999
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -508.11032732000206
+        },
+        {
+         "symbol": "NVDA",
+         "trades": 1,
+         "net_profit": -510.13199459224955
+        },
+        {
+         "symbol": "LLY",
+         "trades": 2,
+         "net_profit": -636.0087899999993
+        },
+        {
+         "symbol": "MSFT",
+         "trades": 1,
+         "net_profit": -854.9120799999953
+        },
+        {
+         "symbol": "WMT",
+         "trades": 2,
+         "net_profit": -887.1765920533326
+        },
+        {
+         "symbol": "GILD",
+         "trades": 2,
+         "net_profit": -977.5121847299991
+        }
+       ],
+       "signals": 459,
+       "signals_skipped_no_free_slot": 382,
+       "result_fingerprint": "77496d0b0f77f273b589ba86b6428a7d5970b04880990327fcd58988aba55a63"
+      },
+      "severe": {
+       "first_session": "2020-02-03",
+       "last_session": "2020-07-24",
+       "sessions": 121,
+       "total_return": -0.009316971117750095,
+       "annualised_return": -0.01956886058785312,
+       "annualised_volatility": 0.09438953842655924,
+       "sharpe": -0.15951384511490102,
+       "sortino": -0.20636569419995202,
+       "max_drawdown": 0.08537217091561863,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-05-01",
+       "time_with_a_position": 0.7933884297520661,
+       "average_fraction_invested": 0.24220720838799922,
+       "net_profit": -931.6971117750072,
+       "trades": 18,
+       "win_rate": 0.2222222222222222,
+       "profit_factor": 0.8515769395837,
+       "expectancy_r": -0.07267498587920591,
+       "exits_by_reason": {
+        "exit_signal": 3,
+        "period_end": 5,
+        "stop": 7,
+        "stop_gap": 3
+       },
+       "best_symbol": "AMZN",
+       "best_symbol_share_of_net_profit": null,
+       "top_five_trades_share_of_net_profit": null,
+       "symbols_traded": 14,
+       "per_symbol": [
+        {
+         "symbol": "AMZN",
+         "trades": 1,
+         "net_profit": 2185.0556189999993
+        },
+        {
+         "symbol": "LULU",
+         "trades": 1,
+         "net_profit": 933.9417600000002
+        },
+        {
+         "symbol": "SQ",
+         "trades": 2,
+         "net_profit": 875.9660399999995
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 1,
+         "net_profit": 811.9409999999999
+        },
+        {
+         "symbol": "AMT",
+         "trades": 1,
+         "net_profit": -92.0817599999998
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 1,
+         "net_profit": -144.9072240000003
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 1,
+         "net_profit": -502.74629579999964
+        },
+        {
+         "symbol": "TSLA",
+         "trades": 1,
+         "net_profit": -507.56257619999997
+        },
+        {
+         "symbol": "NVDA",
+         "trades": 1,
+         "net_profit": -518.9992619749994
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -523.2917396200022
+        },
+        {
+         "symbol": "LLY",
+         "trades": 2,
+         "net_profit": -672.0875800000006
+        },
+        {
+         "symbol": "MSFT",
+         "trades": 1,
+         "net_profit": -885.2641599999977
+        },
+        {
+         "symbol": "WMT",
+         "trades": 2,
+         "net_profit": -900.6813571199993
+        },
+        {
+         "symbol": "GILD",
+         "trades": 2,
+         "net_profit": -990.9795760599991
+        }
+       ],
+       "signals": 459,
+       "signals_skipped_no_free_slot": 382,
+       "result_fingerprint": "12e3bc336c6f952f6f70036a72efa54d0058e9f48e2b933e92b72eef4a1f0840"
+      }
+     },
+     "delisting": [],
+     "rtx_trades": [],
+     "benchmarks": {
+      "equal_weight_same_members": {
+       "first_session": "2020-02-03",
+       "last_session": "2020-07-24",
+       "sessions": 121,
+       "total_return": 0.028823920390613322,
+       "annualised_return": 0.06183079365348876,
+       "annualised_volatility": 0.46771906407568326,
+       "sharpe": 0.36149100247112,
+       "sortino": 0.49041140931401317,
+       "max_drawdown": 0.34065999600795893,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-03-23",
+       "time_with_a_position": 1.0,
+       "average_fraction_invested": 1.0,
+       "total_return_after_costs": 0.027795610625105605,
+       "symbols": 100
+      },
+      "SPY": {
+       "first_session": "2020-02-03",
+       "last_session": "2020-07-24",
+       "sessions": 121,
+       "total_return": -0.007546002783361594,
+       "annualised_return": -0.015864881929744556,
+       "annualised_volatility": 0.4353496900026465,
+       "sharpe": 0.18201058974518652,
+       "sortino": 0.24482109813299674,
+       "max_drawdown": 0.34180657365807515,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-03-23",
+       "time_with_a_position": 1.0,
+       "average_fraction_invested": 1.0,
+       "total_return_after_costs": -0.0085379608015691,
+       "symbols": 1
+      }
+     }
+    },
+    "stage_1_1_sensitivity": {
+     "dataset": "sensitivity",
+     "window": "full",
+     "symbols": 100,
+     "data_fingerprint": "21c97467441a790f427418c3b6f8463bfb369cb45272350d0ec151dca24f5304",
+     "scenarios": {
+      "base": {
+       "first_session": "2020-02-03",
+       "last_session": "2021-05-28",
+       "sessions": 334,
+       "total_return": 0.07783781334304618,
+       "annualised_return": 0.058570082117817446,
+       "annualised_volatility": 0.1118412982910682,
+       "sharpe": 0.5616198285778115,
+       "sortino": 0.7673784985551622,
+       "max_drawdown": 0.08437317289437861,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-05-01",
+       "time_with_a_position": 0.9311377245508982,
+       "average_fraction_invested": 0.3667969830927363,
+       "net_profit": 7783.781334304615,
+       "trades": 46,
+       "win_rate": 0.32608695652173914,
+       "profit_factor": 1.5082365610094925,
+       "expectancy_r": 0.3717138266332627,
+       "exits_by_reason": {
+        "exit_signal": 15,
+        "period_end": 5,
+        "stop": 21,
+        "stop_gap": 5
+       },
+       "best_symbol": "AMAT",
+       "best_symbol_share_of_net_profit": 0.5431086021608602,
+       "top_five_trades_share_of_net_profit": 2.010011741889155,
+       "symbols_traded": 39,
+       "per_symbol": [
+        {
+         "symbol": "AMAT",
+         "trades": 1,
+         "net_profit": 4227.4386
+        },
+        {
+         "symbol": "ROKU",
+         "trades": 1,
+         "net_profit": 3745.2095100000006
+        },
+        {
+         "symbol": "SQ",
+         "trades": 2,
+         "net_profit": 2892.5185800000017
+        },
+        {
+         "symbol": "AMZN",
+         "trades": 1,
+         "net_profit": 2209.3627782500016
+        },
+        {
+         "symbol": "SCHW",
+         "trades": 1,
+         "net_profit": 2056.4260500000005
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": 1448.3840500000008
+        },
+        {
+         "symbol": "COP",
+         "trades": 1,
+         "net_profit": 1220.5531800000008
+        },
+        {
+         "symbol": "LULU",
+         "trades": 1,
+         "net_profit": 1087.57944
+        },
+        {
+         "symbol": "FDX",
+         "trades": 1,
+         "net_profit": 944.2268550000017
+        },
+        {
+         "symbol": "AVGO",
+         "trades": 1,
+         "net_profit": 772.3298800000022
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 1,
+         "net_profit": 734.0558000000004
+        },
+        {
+         "symbol": "ELV",
+         "trades": 1,
+         "net_profit": 604.5773400000033
+        },
+        {
+         "symbol": "XOM",
+         "trades": 1,
+         "net_profit": 502.72002000000066
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": 75.63411000000026
+        },
+        {
+         "symbol": "INTU",
+         "trades": 1,
+         "net_profit": 63.50110000000086
+        },
+        {
+         "symbol": "AMT",
+         "trades": 1,
+         "net_profit": -82.96043999999983
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 1,
+         "net_profit": -491.67781739999884
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -500.53134178750054
+        },
+        {
+         "symbol": "TSLA",
+         "trades": 1,
+         "net_profit": -500.88270437999944
+        },
+        {
+         "symbol": "UBER",
+         "trades": 1,
+         "net_profit": -502.04523860000006
+        },
+        {
+         "symbol": "DUK",
+         "trades": 1,
+         "net_profit": -502.6927679624988
+        },
+        {
+         "symbol": "PYPL",
+         "trades": 1,
+         "net_profit": -505.2526114349997
+        },
+        {
+         "symbol": "NVDA",
+         "trades": 1,
+         "net_profit": -505.52666841287385
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -507.40032401999997
+        },
+        {
+         "symbol": "TGT",
+         "trades": 1,
+         "net_profit": -515.9287768499995
+        },
+        {
+         "symbol": "ACN",
+         "trades": 1,
+         "net_profit": -548.3890414649984
+        },
+        {
+         "symbol": "OXY",
+         "trades": 1,
+         "net_profit": -549.9087678899999
+        },
+        {
+         "symbol": "CI",
+         "trades": 1,
+         "net_profit": -550.259749439999
+        },
+        {
+         "symbol": "CVX",
+         "trades": 1,
+         "net_profit": -554.5116764250004
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -554.6151062149985
+        },
+        {
+         "symbol": "MO",
+         "trades": 1,
+         "net_profit": -594.0483200000003
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 1,
+         "net_profit": -603.3580144999996
+        },
+        {
+         "symbol": "LLY",
+         "trades": 2,
+         "net_profit": -617.9693950000017
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -619.0963799999988
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 2,
+         "net_profit": -747.5953212875004
+        },
+        {
+         "symbol": "MSFT",
+         "trades": 1,
+         "net_profit": -839.7360399999966
+        },
+        {
+         "symbol": "WMT",
+         "trades": 2,
+         "net_profit": -880.4276943999994
+        },
+        {
+         "symbol": "CAT",
+         "trades": 2,
+         "net_profit": -1007.6004896849953
+        },
+        {
+         "symbol": "GILD",
+         "trades": 3,
+         "net_profit": -1518.3212717899955
+        }
+       ],
+       "signals": 1732,
+       "signals_skipped_no_free_slot": 1488,
+       "result_fingerprint": "47d79fe5662585548b341c03ceb8cb2c34cd8555bca6f904fcbb70d07367c773"
+      },
+      "worse": {
+       "first_session": "2020-02-03",
+       "last_session": "2021-05-28",
+       "sessions": 334,
+       "total_return": 0.0748812021511438,
+       "annualised_return": 0.056364368903732975,
+       "annualised_volatility": 0.11191412796992169,
+       "sharpe": 0.5428057815737191,
+       "sortino": 0.7409296047187186,
+       "max_drawdown": 0.08471021262706444,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-05-01",
+       "time_with_a_position": 0.9311377245508982,
+       "average_fraction_invested": 0.36705528371279894,
+       "net_profit": 7488.120215114381,
+       "trades": 46,
+       "win_rate": 0.32608695652173914,
+       "profit_factor": 1.4837332427410213,
+       "expectancy_r": 0.35783106493264916,
+       "exits_by_reason": {
+        "exit_signal": 15,
+        "period_end": 5,
+        "stop": 21,
+        "stop_gap": 5
+       },
+       "best_symbol": "AMAT",
+       "best_symbol_share_of_net_profit": 0.5632491304675913,
+       "top_five_trades_share_of_net_profit": 2.084161552988836,
+       "symbols_traded": 39,
+       "per_symbol": [
+        {
+         "symbol": "AMAT",
+         "trades": 1,
+         "net_profit": 4217.6772
+        },
+        {
+         "symbol": "ROKU",
+         "trades": 1,
+         "net_profit": 3739.3990200000007
+        },
+        {
+         "symbol": "SQ",
+         "trades": 2,
+         "net_profit": 2877.6371600000016
+        },
+        {
+         "symbol": "AMZN",
+         "trades": 1,
+         "net_profit": 2201.5940565000014
+        },
+        {
+         "symbol": "SCHW",
+         "trades": 1,
+         "net_profit": 2047.5520999999999
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": 1439.0681000000013
+        },
+        {
+         "symbol": "COP",
+         "trades": 1,
+         "net_profit": 1214.8263600000007
+        },
+        {
+         "symbol": "LULU",
+         "trades": 1,
+         "net_profit": 1080.2788800000012
+        },
+        {
+         "symbol": "FDX",
+         "trades": 1,
+         "net_profit": 935.7437100000013
+        },
+        {
+         "symbol": "AVGO",
+         "trades": 1,
+         "net_profit": 759.0497600000001
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 1,
+         "net_profit": 729.7116
+        },
+        {
+         "symbol": "ELV",
+         "trades": 1,
+         "net_profit": 589.7546800000019
+        },
+        {
+         "symbol": "XOM",
+         "trades": 1,
+         "net_profit": 493.52003999999965
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": 67.44712999999933
+        },
+        {
+         "symbol": "INTU",
+         "trades": 1,
+         "net_profit": 52.12220000000036
+        },
+        {
+         "symbol": "AMT",
+         "trades": 1,
+         "net_profit": -86.00087999999971
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 1,
+         "net_profit": -494.65597247999995
+        },
+        {
+         "symbol": "UBER",
+         "trades": 1,
+         "net_profit": -502.295283
+        },
+        {
+         "symbol": "TSLA",
+         "trades": 1,
+         "net_profit": -503.1068585399999
+        },
+        {
+         "symbol": "DUK",
+         "trades": 1,
+         "net_profit": -504.6430540799993
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -508.11032732000206
+        },
+        {
+         "symbol": "PYPL",
+         "trades": 1,
+         "net_profit": -509.14017492000005
+        },
+        {
+         "symbol": "NVDA",
+         "trades": 1,
+         "net_profit": -510.13199459224955
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -512.9462762400008
+        },
+        {
+         "symbol": "TGT",
+         "trades": 1,
+         "net_profit": -521.5698010400008
+        },
+        {
+         "symbol": "OXY",
+         "trades": 1,
+         "net_profit": -552.1572743400001
+        },
+        {
+         "symbol": "CVX",
+         "trades": 1,
+         "net_profit": -553.5739862400005
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -556.7077927199995
+        },
+        {
+         "symbol": "CI",
+         "trades": 1,
+         "net_profit": -557.1721922399997
+        },
+        {
+         "symbol": "ACN",
+         "trades": 1,
+         "net_profit": -558.8539407199988
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 1,
+         "net_profit": -600.3153419999999
+        },
+        {
+         "symbol": "MO",
+         "trades": 1,
+         "net_profit": -605.8827999999982
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -626.9527599999997
+        },
+        {
+         "symbol": "LLY",
+         "trades": 2,
+         "net_profit": -636.0087899999993
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 2,
+         "net_profit": -765.0675243500003
+        },
+        {
+         "symbol": "MSFT",
+         "trades": 1,
+         "net_profit": -854.9120799999953
+        },
+        {
+         "symbol": "WMT",
+         "trades": 2,
+         "net_profit": -887.1765920533326
+        },
+        {
+         "symbol": "CAT",
+         "trades": 2,
+         "net_profit": -1018.2050257799972
+        },
+        {
+         "symbol": "GILD",
+         "trades": 3,
+         "net_profit": -1531.6750587299985
+        }
+       ],
+       "signals": 1732,
+       "signals_skipped_no_free_slot": 1488,
+       "result_fingerprint": "d2afc4296e68998b2e6fec96248436a6bd404258d019605ceacc9492101ca36f"
+      },
+      "severe": {
+       "first_session": "2020-02-03",
+       "last_session": "2021-05-28",
+       "sessions": 334,
+       "total_return": 0.07146537271705,
+       "annualised_return": 0.053814247548869654,
+       "annualised_volatility": 0.11647332599659803,
+       "sharpe": 0.5054062518546033,
+       "sortino": 0.6876249153839183,
+       "max_drawdown": 0.08537217091561863,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-05-01",
+       "time_with_a_position": 0.9251497005988024,
+       "average_fraction_invested": 0.37535015866177734,
+       "net_profit": 7146.53727170499,
+       "trades": 48,
+       "win_rate": 0.3125,
+       "profit_factor": 1.4207748154888122,
+       "expectancy_r": 0.331167214044128,
+       "exits_by_reason": {
+        "exit_signal": 15,
+        "period_end": 5,
+        "stop": 22,
+        "stop_gap": 6
+       },
+       "best_symbol": "AMAT",
+       "best_symbol_share_of_net_profit": 0.5815052300158975,
+       "top_five_trades_share_of_net_profit": 2.1684138770751633,
+       "symbols_traded": 39,
+       "per_symbol": [
+        {
+         "symbol": "AMAT",
+         "trades": 1,
+         "net_profit": 4155.7488
+        },
+        {
+         "symbol": "ROKU",
+         "trades": 1,
+         "net_profit": 3727.7780399999992
+        },
+        {
+         "symbol": "SQ",
+         "trades": 2,
+         "net_profit": 2847.874319999999
+        },
+        {
+         "symbol": "AMZN",
+         "trades": 1,
+         "net_profit": 2186.0566130000007
+        },
+        {
+         "symbol": "SCHW",
+         "trades": 1,
+         "net_profit": 2040.4873799999987
+        },
+        {
+         "symbol": "FDX",
+         "trades": 1,
+         "net_profit": 1694.8295999999993
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": 1413.8295199999993
+        },
+        {
+         "symbol": "TSLA",
+         "trades": 2,
+         "net_profit": 1326.3947038000001
+        },
+        {
+         "symbol": "LULU",
+         "trades": 1,
+         "net_profit": 1065.6777599999996
+        },
+        {
+         "symbol": "AVGO",
+         "trades": 1,
+         "net_profit": 742.2235999999983
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 1,
+         "net_profit": 721.0231999999996
+        },
+        {
+         "symbol": "ELV",
+         "trades": 1,
+         "net_profit": 560.1093599999991
+        },
+        {
+         "symbol": "XOM",
+         "trades": 1,
+         "net_profit": 521.9445
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": 51.15989999999947
+        },
+        {
+         "symbol": "INTU",
+         "trades": 1,
+         "net_profit": 29.364400000000842
+        },
+        {
+         "symbol": "AMT",
+         "trades": 1,
+         "net_profit": -92.0817599999998
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 1,
+         "net_profit": -504.0984768999992
+        },
+        {
+         "symbol": "NVDA",
+         "trades": 1,
+         "net_profit": -518.9992619749994
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -523.2917396200022
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -524.0555452799999
+        },
+        {
+         "symbol": "DUK",
+         "trades": 1,
+         "net_profit": -529.2637799999992
+        },
+        {
+         "symbol": "MCD",
+         "trades": 1,
+         "net_profit": -529.3413528000001
+        },
+        {
+         "symbol": "PYPL",
+         "trades": 1,
+         "net_profit": -530.1822544000004
+        },
+        {
+         "symbol": "TGT",
+         "trades": 1,
+         "net_profit": -532.86951144
+        },
+        {
+         "symbol": "OXY",
+         "trades": 1,
+         "net_profit": -556.6618429200005
+        },
+        {
+         "symbol": "CVX",
+         "trades": 1,
+         "net_profit": -563.3880261600007
+        },
+        {
+         "symbol": "COP",
+         "trades": 1,
+         "net_profit": -566.3156167800008
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -568.3558988799989
+        },
+        {
+         "symbol": "ACN",
+         "trades": 1,
+         "net_profit": -579.8158925999987
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 1,
+         "net_profit": -612.2406840000003
+        },
+        {
+         "symbol": "MO",
+         "trades": 1,
+         "net_profit": -633.5656000000004
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -642.6655199999998
+        },
+        {
+         "symbol": "LLY",
+         "trades": 2,
+         "net_profit": -672.0875800000006
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 2,
+         "net_profit": -800.0301757999998
+        },
+        {
+         "symbol": "MSFT",
+         "trades": 1,
+         "net_profit": -885.2641599999977
+        },
+        {
+         "symbol": "WMT",
+         "trades": 2,
+         "net_profit": -900.6813571199993
+        },
+        {
+         "symbol": "CAT",
+         "trades": 2,
+         "net_profit": -1039.4473571999988
+        },
+        {
+         "symbol": "CI",
+         "trades": 2,
+         "net_profit": -1077.6733697200002
+        },
+        {
+         "symbol": "GILD",
+         "trades": 3,
+         "net_profit": -1555.5876614999972
+        }
+       ],
+       "signals": 1732,
+       "signals_skipped_no_free_slot": 1480,
+       "result_fingerprint": "49c04bfc3ad51aa2cc560bb64eee2ba6b0fa28bd190f191cc65b5f92ab4f28e7"
+      }
+     },
+     "delisting": [],
+     "rtx_trades": [],
+     "benchmarks": {
+      "equal_weight_same_members": {
+       "first_session": "2020-02-03",
+       "last_session": "2021-05-28",
+       "sessions": 334,
+       "total_return": 0.41163220230822417,
+       "annualised_return": 0.29924749798763406,
+       "annualised_volatility": 0.31156453993290284,
+       "sharpe": 0.9923743463341314,
+       "sortino": 1.3604823615917572,
+       "max_drawdown": 0.33898729226519975,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-03-23",
+       "time_with_a_position": 1.0,
+       "average_fraction_invested": 0.9940598754315901,
+       "total_return_after_costs": 0.4102212755692858,
+       "symbols": 100
+      },
+      "SPY": {
+       "first_session": "2020-02-03",
+       "last_session": "2021-05-28",
+       "sessions": 334,
+       "total_return": 0.2994897170248956,
+       "annualised_return": 0.22009609845441536,
+       "annualised_volatility": 0.28962180410392496,
+       "sharpe": 0.8285540551805477,
+       "sortino": 1.126637901552934,
+       "max_drawdown": 0.34180657365807515,
+       "max_drawdown_peak": "2020-02-19",
+       "max_drawdown_trough": "2020-03-23",
+       "time_with_a_position": 1.0,
+       "average_fraction_invested": 1.0,
+       "total_return_after_costs": 0.298190876728019,
+       "symbols": 1
+      }
+     }
+    }
+   },
+   "outcome": "INSUFFICIENT EVIDENCE"
+  },
+  "T2": {
+   "test": "T2",
+   "kind": "universe generalisation on the original dates (not a time out-of-sample test)",
+   "decision": "2021-05-28",
+   "members": 100,
+   "split_validation": {
+    "primary/full": {
+     "securities": 101,
+     "bars": 111403,
+     "data_fingerprint": "fe201cd2a59d53e0968eafedca823fe45ff6fc76f4f19ca2ad737bf2098263b6",
+     "excluded_bars": {},
+     "first_usable_after_period_start": []
+    },
+    "sensitivity/full": {
+     "securities": 101,
+     "bars": 111403,
+     "data_fingerprint": "0b14120c503a322556739056aa4801a97c24658184c8d432ddce4c876a149b2f",
+     "excluded_bars": {},
+     "first_usable_after_period_start": []
+    }
+   },
+   "runs": {
+    "primary": {
+     "dataset": "primary",
+     "window": "full",
+     "symbols": 100,
+     "data_fingerprint": "fe201cd2a59d53e0968eafedca823fe45ff6fc76f4f19ca2ad737bf2098263b6",
+     "scenarios": {
+      "base": {
+       "first_session": "2021-06-01",
+       "last_session": "2024-12-31",
+       "sessions": 903,
+       "total_return": 0.3214573360470008,
+       "annualised_return": 0.08081571364402818,
+       "annualised_volatility": 0.09168747871678966,
+       "sharpe": 0.8943006123421811,
+       "sortino": 1.317177708770373,
+       "max_drawdown": 0.11523045101330523,
+       "max_drawdown_peak": "2022-04-08",
+       "max_drawdown_trough": "2022-10-11",
+       "time_with_a_position": 0.9844961240310077,
+       "average_fraction_invested": 0.46848021454749533,
+       "net_profit": 32145.73360470007,
+       "trades": 106,
+       "win_rate": 0.32075471698113206,
+       "profit_factor": 1.9114068571154768,
+       "expectancy_r": 0.5637579543084628,
+       "exits_by_reason": {
+        "exit_signal": 47,
+        "period_end": 5,
+        "stop": 47,
+        "stop_gap": 7
+       },
+       "best_symbol": "NVDA",
+       "best_symbol_share_of_net_profit": 0.26156552372363245,
+       "top_five_trades_share_of_net_profit": 1.0108468753066167,
+       "symbols_traded": 66,
+       "per_symbol": [
+        {
+         "symbol": "NVDA",
+         "trades": 3,
+         "net_profit": 8408.215645793754
+        },
+        {
+         "symbol": "PLTR",
+         "trades": 1,
+         "net_profit": 7665.3456750000005
+        },
+        {
+         "symbol": "CRWD",
+         "trades": 1,
+         "net_profit": 6914.798280000003
+        },
+        {
+         "symbol": "ABBV",
+         "trades": 3,
+         "net_profit": 3947.0331766700065
+        },
+        {
+         "symbol": "CVX",
+         "trades": 5,
+         "net_profit": 3558.491741912504
+        },
+        {
+         "symbol": "META",
+         "trades": 1,
+         "net_profit": 3462.848265000001
+        },
+        {
+         "symbol": "UAL",
+         "trades": 4,
+         "net_profit": 3458.971787032504
+        },
+        {
+         "symbol": "TWLO",
+         "trades": 1,
+         "net_profit": 3355.585160000001
+        },
+        {
+         "symbol": "MRNA",
+         "trades": 1,
+         "net_profit": 2993.5278750000016
+        },
+        {
+         "symbol": "MSFT",
+         "trades": 2,
+         "net_profit": 2448.4282625000033
+        },
+        {
+         "symbol": "RIOT",
+         "trades": 2,
+         "net_profit": 2027.4202371399997
+        },
+        {
+         "symbol": "NEE",
+         "trades": 2,
+         "net_profit": 1455.4169500000019
+        },
+        {
+         "symbol": "GOOG",
+         "trades": 1,
+         "net_profit": 1384.429567995001
+        },
+        {
+         "symbol": "XOM",
+         "trades": 5,
+         "net_profit": 1314.2075459100085
+        },
+        {
+         "symbol": "BA",
+         "trades": 1,
+         "net_profit": 767.7349400000012
+        },
+        {
+         "symbol": "MRK",
+         "trades": 2,
+         "net_profit": 746.0511750000009
+        },
+        {
+         "symbol": "BMY",
+         "trades": 2,
+         "net_profit": 676.1697061550043
+        },
+        {
+         "symbol": "TSLA",
+         "trades": 2,
+         "net_profit": 560.2589373950042
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 1,
+         "net_profit": 543.2274220000013
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 1,
+         "net_profit": 521.7550800000017
+        },
+        {
+         "symbol": "PINS",
+         "trades": 2,
+         "net_profit": 444.5717208750016
+        },
+        {
+         "symbol": "BAC",
+         "trades": 2,
+         "net_profit": 422.52439000000265
+        },
+        {
+         "symbol": "GOOGL",
+         "trades": 1,
+         "net_profit": 296.6102100000022
+        },
+        {
+         "symbol": "PG",
+         "trades": 1,
+         "net_profit": 258.5362000000009
+        },
+        {
+         "symbol": "WMT",
+         "trades": 1,
+         "net_profit": 200.63083500000155
+        },
+        {
+         "symbol": "AMD",
+         "trades": 1,
+         "net_profit": 134.95012499999996
+        },
+        {
+         "symbol": "CAT",
+         "trades": 2,
+         "net_profit": -58.31115119999754
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": -64.9835199999992
+        },
+        {
+         "symbol": "MCD",
+         "trades": 1,
+         "net_profit": -169.06302499999686
+        },
+        {
+         "symbol": "FCX",
+         "trades": 1,
+         "net_profit": -251.45878999999982
+        },
+        {
+         "symbol": "CRM",
+         "trades": 2,
+         "net_profit": -337.31460047250033
+        },
+        {
+         "symbol": "KO",
+         "trades": 1,
+         "net_profit": -447.75921757999953
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -470.64847999999984
+        },
+        {
+         "symbol": "GS",
+         "trades": 1,
+         "net_profit": -500.97365716999957
+        },
+        {
+         "symbol": "JPM",
+         "trades": 1,
+         "net_profit": -500.9870275800002
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -504.3860214249993
+        },
+        {
+         "symbol": "ABT",
+         "trades": 1,
+         "net_profit": -523.1738549499994
+        },
+        {
+         "symbol": "DAL",
+         "trades": 1,
+         "net_profit": -524.1202689024994
+        },
+        {
+         "symbol": "SBUX",
+         "trades": 1,
+         "net_profit": -526.2465804299986
+        },
+        {
+         "symbol": "SNOW",
+         "trades": 1,
+         "net_profit": -530.6878326750004
+        },
+        {
+         "symbol": "GME",
+         "trades": 1,
+         "net_profit": -532.2026754187495
+        },
+        {
+         "symbol": "NKE",
+         "trades": 1,
+         "net_profit": -534.7547214699998
+        },
+        {
+         "symbol": "QCOM",
+         "trades": 1,
+         "net_profit": -537.422731919999
+        },
+        {
+         "symbol": "HD",
+         "trades": 1,
+         "net_profit": -540.9613406999983
+        },
+        {
+         "symbol": "JNJ",
+         "trades": 1,
+         "net_profit": -559.6731293249996
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -564.5985799999969
+        },
+        {
+         "symbol": "AAL",
+         "trades": 1,
+         "net_profit": -573.4289200399985
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -576.4288608374991
+        },
+        {
+         "symbol": "CSCO",
+         "trades": 1,
+         "net_profit": -594.8188335499975
+        },
+        {
+         "symbol": "CMCSA",
+         "trades": 1,
+         "net_profit": -600.1240889874991
+        },
+        {
+         "symbol": "PEP",
+         "trades": 1,
+         "net_profit": -614.6771184499994
+        },
+        {
+         "symbol": "GE",
+         "trades": 1,
+         "net_profit": -624.6536940000003
+        },
+        {
+         "symbol": "MA",
+         "trades": 1,
+         "net_profit": -628.9438899999986
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": -671.9058499999991
+        },
+        {
+         "symbol": "GM",
+         "trades": 1,
+         "net_profit": -693.4018149999986
+        },
+        {
+         "symbol": "BKNG",
+         "trades": 2,
+         "net_profit": -700.8950186799984
+        },
+        {
+         "symbol": "UNH",
+         "trades": 3,
+         "net_profit": -728.4101449999943
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 2,
+         "net_profit": -807.9347721874979
+        },
+        {
+         "symbol": "MARA",
+         "trades": 1,
+         "net_profit": -939.5633399999999
+        },
+        {
+         "symbol": "PFE",
+         "trades": 2,
+         "net_profit": -1054.828623379999
+        },
+        {
+         "symbol": "IBM",
+         "trades": 2,
+         "net_profit": -1069.2039398149982
+        },
+        {
+         "symbol": "C",
+         "trades": 2,
+         "net_profit": -1098.4339564499992
+        },
+        {
+         "symbol": "AMGN",
+         "trades": 2,
+         "net_profit": -1169.8970682487488
+        },
+        {
+         "symbol": "AAPL",
+         "trades": 2,
+         "net_profit": -1300.9095686812461
+        },
+        {
+         "symbol": "LLY",
+         "trades": 5,
+         "net_profit": -1326.4754479174994
+        },
+        {
+         "symbol": "MELI",
+         "trades": 3,
+         "net_profit": -1367.3451492349986
+        }
+       ],
+       "signals": 3795,
+       "signals_skipped_no_free_slot": 3211,
+       "result_fingerprint": "bebf6595a63d404c37791b4d2b3edc470f18e8e4a6516044f71ac4c9122e9fce"
+      },
+      "worse": {
+       "first_session": "2021-06-01",
+       "last_session": "2024-12-31",
+       "sessions": 903,
+       "total_return": 0.2847589994907751,
+       "annualised_return": 0.07236173507631083,
+       "annualised_volatility": 0.09191594905948379,
+       "sharpe": 0.8067725908517324,
+       "sortino": 1.1840357052680546,
+       "max_drawdown": 0.11662250675056517,
+       "max_drawdown_peak": "2022-04-08",
+       "max_drawdown_trough": "2022-10-11",
+       "time_with_a_position": 0.9844961240310077,
+       "average_fraction_invested": 0.46875268824069793,
+       "net_profit": 28475.899949077517,
+       "trades": 109,
+       "win_rate": 0.3119266055045872,
+       "profit_factor": 1.7566041598693114,
+       "expectancy_r": 0.4957408898449232,
+       "exits_by_reason": {
+        "exit_signal": 46,
+        "period_end": 5,
+        "stop": 51,
+        "stop_gap": 7
+       },
+       "best_symbol": "NVDA",
+       "best_symbol_share_of_net_profit": 0.2928533196058002,
+       "top_five_trades_share_of_net_profit": 1.1212945750476384,
+       "symbols_traded": 67,
+       "per_symbol": [
+        {
+         "symbol": "NVDA",
+         "trades": 3,
+         "net_profit": 8339.261828850002
+        },
+        {
+         "symbol": "PLTR",
+         "trades": 1,
+         "net_profit": 7429.880599999999
+        },
+        {
+         "symbol": "CRWD",
+         "trades": 1,
+         "net_profit": 6769.422780000001
+        },
+        {
+         "symbol": "ABBV",
+         "trades": 3,
+         "net_profit": 3917.487957690004
+        },
+        {
+         "symbol": "CVX",
+         "trades": 5,
+         "net_profit": 3539.4946687999955
+        },
+        {
+         "symbol": "META",
+         "trades": 1,
+         "net_profit": 3372.2938200000012
+        },
+        {
+         "symbol": "UAL",
+         "trades": 4,
+         "net_profit": 3311.6842982500025
+        },
+        {
+         "symbol": "TWLO",
+         "trades": 1,
+         "net_profit": 3249.9426400000007
+        },
+        {
+         "symbol": "MRNA",
+         "trades": 1,
+         "net_profit": 2987.305750000001
+        },
+        {
+         "symbol": "MSFT",
+         "trades": 2,
+         "net_profit": 2353.9828300000036
+        },
+        {
+         "symbol": "RIOT",
+         "trades": 2,
+         "net_profit": 2023.9247796000002
+        },
+        {
+         "symbol": "NEE",
+         "trades": 2,
+         "net_profit": 1392.212400000005
+        },
+        {
+         "symbol": "GOOG",
+         "trades": 1,
+         "net_profit": 1367.443125990003
+        },
+        {
+         "symbol": "BA",
+         "trades": 1,
+         "net_profit": 742.8537600000018
+        },
+        {
+         "symbol": "MRK",
+         "trades": 2,
+         "net_profit": 720.5723500000004
+        },
+        {
+         "symbol": "BMY",
+         "trades": 2,
+         "net_profit": 654.4761408400025
+        },
+        {
+         "symbol": "TSLA",
+         "trades": 2,
+         "net_profit": 568.3975224200037
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 1,
+         "net_profit": 535.7848440000017
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 1,
+         "net_profit": 510.41412000000173
+        },
+        {
+         "symbol": "PINS",
+         "trades": 2,
+         "net_profit": 412.6980885500026
+        },
+        {
+         "symbol": "BAC",
+         "trades": 2,
+         "net_profit": 399.15296000000296
+        },
+        {
+         "symbol": "GOOGL",
+         "trades": 1,
+         "net_profit": 274.76964000000146
+        },
+        {
+         "symbol": "PG",
+         "trades": 1,
+         "net_profit": 238.8724000000036
+        },
+        {
+         "symbol": "WMT",
+         "trades": 1,
+         "net_profit": 173.87175000000246
+        },
+        {
+         "symbol": "XOM",
+         "trades": 6,
+         "net_profit": 156.69102603000243
+        },
+        {
+         "symbol": "AMD",
+         "trades": 1,
+         "net_profit": 126.4415800000009
+        },
+        {
+         "symbol": "CAT",
+         "trades": 2,
+         "net_profit": -72.79883455999789
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": -78.92229999999664
+        },
+        {
+         "symbol": "MCD",
+         "trades": 1,
+         "net_profit": -184.13604999999794
+        },
+        {
+         "symbol": "FCX",
+         "trades": 1,
+         "net_profit": -258.29758000000004
+        },
+        {
+         "symbol": "CRM",
+         "trades": 2,
+         "net_profit": -360.58891059000064
+        },
+        {
+         "symbol": "KO",
+         "trades": 1,
+         "net_profit": -455.8152128400014
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -479.85695999999916
+        },
+        {
+         "symbol": "GS",
+         "trades": 1,
+         "net_profit": -506.10040095999943
+        },
+        {
+         "symbol": "JPM",
+         "trades": 1,
+         "net_profit": -507.27259830000077
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -509.2319309000004
+        },
+        {
+         "symbol": "DAL",
+         "trades": 1,
+         "net_profit": -528.2397707499999
+        },
+        {
+         "symbol": "ABT",
+         "trades": 1,
+         "net_profit": -529.394579399999
+        },
+        {
+         "symbol": "QCOM",
+         "trades": 1,
+         "net_profit": -529.62850802
+        },
+        {
+         "symbol": "SBUX",
+         "trades": 1,
+         "net_profit": -530.9661337199987
+        },
+        {
+         "symbol": "NKE",
+         "trades": 1,
+         "net_profit": -531.6634128500006
+        },
+        {
+         "symbol": "SNOW",
+         "trades": 1,
+         "net_profit": -533.80675299
+        },
+        {
+         "symbol": "GME",
+         "trades": 1,
+         "net_profit": -534.0369596625
+        },
+        {
+         "symbol": "HD",
+         "trades": 1,
+         "net_profit": -548.8596340000004
+        },
+        {
+         "symbol": "JNJ",
+         "trades": 1,
+         "net_profit": -567.4611105000015
+        },
+        {
+         "symbol": "AAL",
+         "trades": 1,
+         "net_profit": -575.3113724999989
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -580.6917638499995
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -581.1171599999986
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 1,
+         "net_profit": -582.1994831399999
+        },
+        {
+         "symbol": "CSCO",
+         "trades": 1,
+         "net_profit": -600.2750309399992
+        },
+        {
+         "symbol": "CMCSA",
+         "trades": 1,
+         "net_profit": -606.0099711600003
+        },
+        {
+         "symbol": "PEP",
+         "trades": 1,
+         "net_profit": -612.0808237000015
+        },
+        {
+         "symbol": "GE",
+         "trades": 1,
+         "net_profit": -613.0129075000002
+        },
+        {
+         "symbol": "MA",
+         "trades": 1,
+         "net_profit": -635.8277799999994
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": -678.9116999999993
+        },
+        {
+         "symbol": "GM",
+         "trades": 1,
+         "net_profit": -702.7736300000004
+        },
+        {
+         "symbol": "BKNG",
+         "trades": 2,
+         "net_profit": -717.6931566799999
+        },
+        {
+         "symbol": "UNH",
+         "trades": 3,
+         "net_profit": -768.2049599999951
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 2,
+         "net_profit": -823.0794313299984
+        },
+        {
+         "symbol": "MARA",
+         "trades": 1,
+         "net_profit": -924.5817999999997
+        },
+        {
+         "symbol": "PFE",
+         "trades": 2,
+         "net_profit": -1057.5092938600005
+        },
+        {
+         "symbol": "C",
+         "trades": 2,
+         "net_profit": -1094.252804949999
+        },
+        {
+         "symbol": "AMGN",
+         "trades": 2,
+         "net_profit": -1156.5864585800005
+        },
+        {
+         "symbol": "MELI",
+         "trades": 3,
+         "net_profit": -1282.2417001700005
+        },
+        {
+         "symbol": "AAPL",
+         "trades": 2,
+         "net_profit": -1299.4291830199995
+        },
+        {
+         "symbol": "LLY",
+         "trades": 5,
+         "net_profit": -1337.6816484799986
+        },
+        {
+         "symbol": "IBM",
+         "trades": 3,
+         "net_profit": -1616.884012039995
+        }
+       ],
+       "signals": 3795,
+       "signals_skipped_no_free_slot": 3210,
+       "result_fingerprint": "f3fb10e2ace653f5961ddcdc8120f440bd15e724ebc6ebc8655a04c1dc033cc1"
+      },
+      "severe": {
+       "first_session": "2021-06-01",
+       "last_session": "2024-12-31",
+       "sessions": 903,
+       "total_return": 0.24233793904602186,
+       "annualised_return": 0.06236957474563298,
+       "annualised_volatility": 0.09031936054041183,
+       "sharpe": 0.715657909693269,
+       "sortino": 1.0442761055423162,
+       "max_drawdown": 0.11787978507354224,
+       "max_drawdown_peak": "2022-04-08",
+       "max_drawdown_trough": "2022-10-11",
+       "time_with_a_position": 0.9844961240310077,
+       "average_fraction_invested": 0.46853238937643443,
+       "net_profit": 24233.793904602193,
+       "trades": 110,
+       "win_rate": 0.3,
+       "profit_factor": 1.6294978606222132,
+       "expectancy_r": 0.4266819040662372,
+       "exits_by_reason": {
+        "exit_signal": 45,
+        "period_end": 5,
+        "stop": 51,
+        "stop_gap": 9
+       },
+       "best_symbol": "NVDA",
+       "best_symbol_share_of_net_profit": 0.3355657684360212,
+       "top_five_trades_share_of_net_profit": 1.2828795370375723,
+       "symbols_traded": 70,
+       "per_symbol": [
+        {
+         "symbol": "NVDA",
+         "trades": 3,
+         "net_profit": 8132.031673718001
+        },
+        {
+         "symbol": "PLTR",
+         "trades": 1,
+         "net_profit": 7186.529700000001
+        },
+        {
+         "symbol": "CRWD",
+         "trades": 1,
+         "net_profit": 6612.378000000001
+        },
+        {
+         "symbol": "ABBV",
+         "trades": 3,
+         "net_profit": 3682.0285168
+        },
+        {
+         "symbol": "CVX",
+         "trades": 5,
+         "net_profit": 3490.0955880999963
+        },
+        {
+         "symbol": "META",
+         "trades": 1,
+         "net_profit": 3272.4322199999983
+        },
+        {
+         "symbol": "UAL",
+         "trades": 4,
+         "net_profit": 3118.2385957200013
+        },
+        {
+         "symbol": "TWLO",
+         "trades": 1,
+         "net_profit": 3109.0560799999994
+        },
+        {
+         "symbol": "MRNA",
+         "trades": 1,
+         "net_profit": 2974.861500000001
+        },
+        {
+         "symbol": "MSFT",
+         "trades": 2,
+         "net_profit": 2233.4832699999997
+        },
+        {
+         "symbol": "RIOT",
+         "trades": 2,
+         "net_profit": 1962.9677068599985
+        },
+        {
+         "symbol": "GOOG",
+         "trades": 1,
+         "net_profit": 1333.4702419799978
+        },
+        {
+         "symbol": "NEE",
+         "trades": 2,
+         "net_profit": 1301.411000000001
+        },
+        {
+         "symbol": "MRK",
+         "trades": 2,
+         "net_profit": 793.0942377999997
+        },
+        {
+         "symbol": "BA",
+         "trades": 1,
+         "net_profit": 709.3352800000002
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 1,
+         "net_profit": 520.8996879999997
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 1,
+         "net_profit": 484.8120000000005
+        },
+        {
+         "symbol": "CAT",
+         "trades": 1,
+         "net_profit": 428.8067000000001
+        },
+        {
+         "symbol": "PINS",
+         "trades": 2,
+         "net_profit": 378.8509800000005
+        },
+        {
+         "symbol": "BAC",
+         "trades": 2,
+         "net_profit": 351.4134239999995
+        },
+        {
+         "symbol": "GOOGL",
+         "trades": 1,
+         "net_profit": 239.81772000000007
+        },
+        {
+         "symbol": "PG",
+         "trades": 1,
+         "net_profit": 191.87000000000154
+        },
+        {
+         "symbol": "WMT",
+         "trades": 1,
+         "net_profit": 125.99370000000427
+        },
+        {
+         "symbol": "AMD",
+         "trades": 1,
+         "net_profit": 111.49581999999965
+        },
+        {
+         "symbol": "BMY",
+         "trades": 3,
+         "net_profit": 56.915450360000705
+        },
+        {
+         "symbol": "XOM",
+         "trades": 6,
+         "net_profit": 55.60985264000038
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": -106.81948000000085
+        },
+        {
+         "symbol": "MCD",
+         "trades": 1,
+         "net_profit": -210.65019999999845
+        },
+        {
+         "symbol": "FCX",
+         "trades": 1,
+         "net_profit": -264.77052000000043
+        },
+        {
+         "symbol": "CRM",
+         "trades": 2,
+         "net_profit": -393.9561716800026
+        },
+        {
+         "symbol": "ABT",
+         "trades": 1,
+         "net_profit": -399.8590199999981
+        },
+        {
+         "symbol": "KO",
+         "trades": 1,
+         "net_profit": -466.00450203999975
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -467.13179999999966
+        },
+        {
+         "symbol": "LRCX",
+         "trades": 1,
+         "net_profit": -515.8021879608004
+        },
+        {
+         "symbol": "GS",
+         "trades": 1,
+         "net_profit": -516.3699883999998
+        },
+        {
+         "symbol": "PFE",
+         "trades": 1,
+         "net_profit": -517.652433000001
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -518.9390139999998
+        },
+        {
+         "symbol": "JPM",
+         "trades": 1,
+         "net_profit": -519.8633091600011
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": -520.0863922800003
+        },
+        {
+         "symbol": "QCOM",
+         "trades": 1,
+         "net_profit": -525.0299534399994
+        },
+        {
+         "symbol": "SBUX",
+         "trades": 1,
+         "net_profit": -525.4084878
+        },
+        {
+         "symbol": "GME",
+         "trades": 1,
+         "net_profit": -527.4696872749998
+        },
+        {
+         "symbol": "ORCL",
+         "trades": 1,
+         "net_profit": -528.1223942400002
+        },
+        {
+         "symbol": "NKE",
+         "trades": 1,
+         "net_profit": -532.5502651200004
+        },
+        {
+         "symbol": "HD",
+         "trades": 1,
+         "net_profit": -536.44664448
+        },
+        {
+         "symbol": "DAL",
+         "trades": 1,
+         "net_profit": -536.49189328
+        },
+        {
+         "symbol": "AVGO",
+         "trades": 1,
+         "net_profit": -538.6255680000003
+        },
+        {
+         "symbol": "SNOW",
+         "trades": 1,
+         "net_profit": -540.0547265399998
+        },
+        {
+         "symbol": "JNJ",
+         "trades": 1,
+         "net_profit": -569.6575220000013
+        },
+        {
+         "symbol": "AAL",
+         "trades": 1,
+         "net_profit": -569.7185568799996
+        },
+        {
+         "symbol": "TSLA",
+         "trades": 1,
+         "net_profit": -575.8343815000003
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 1,
+         "net_profit": -578.8233798599995
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -589.2311963999995
+        },
+        {
+         "symbol": "CSCO",
+         "trades": 1,
+         "net_profit": -601.7516990799995
+        },
+        {
+         "symbol": "CMCSA",
+         "trades": 1,
+         "net_profit": -604.9546331399988
+        },
+        {
+         "symbol": "GE",
+         "trades": 1,
+         "net_profit": -606.6108300000003
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -614.1543200000021
+        },
+        {
+         "symbol": "PEP",
+         "trades": 1,
+         "net_profit": -615.0730396000022
+        },
+        {
+         "symbol": "MA",
+         "trades": 1,
+         "net_profit": -615.4063200000007
+        },
+        {
+         "symbol": "GM",
+         "trades": 1,
+         "net_profit": -697.6259599999994
+        },
+        {
+         "symbol": "BKNG",
+         "trades": 2,
+         "net_profit": -754.0944000000013
+        },
+        {
+         "symbol": "UNH",
+         "trades": 3,
+         "net_profit": -799.677340000005
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 2,
+         "net_profit": -806.1080310400004
+        },
+        {
+         "symbol": "MARA",
+         "trades": 1,
+         "net_profit": -903.88896
+        },
+        {
+         "symbol": "C",
+         "trades": 2,
+         "net_profit": -1101.8642975800003
+        },
+        {
+         "symbol": "AMGN",
+         "trades": 2,
+         "net_profit": -1155.7783466400015
+        },
+        {
+         "symbol": "AAPL",
+         "trades": 2,
+         "net_profit": -1310.6901176799981
+        },
+        {
+         "symbol": "MELI",
+         "trades": 3,
+         "net_profit": -1311.4495399000007
+        },
+        {
+         "symbol": "LLY",
+         "trades": 5,
+         "net_profit": -1397.8184574600014
+        },
+        {
+         "symbol": "IBM",
+         "trades": 3,
+         "net_profit": -1635.789073919997
+        }
+       ],
+       "signals": 3795,
+       "signals_skipped_no_free_slot": 3212,
+       "result_fingerprint": "eea16d4a4c802d23f54ab6512e92bee2ce80b19bcaabb81d5f36927e3e9ce040"
+      }
+     },
+     "delisting": [
+      {
+       "symbol": "TWTR",
+       "last_trading_session": "2022-10-27",
+       "exit_session": "2024-12-31",
+       "sessions_capital_tied_up": 546,
+       "capital_tied_up": 8269.800000000001,
+       "net_pnl": 521.7550800000017,
+       "signals_skipped_no_free_slot_meanwhile": 2391,
+       "indication_only_difference_at_recorded_exit_value": 77.0
+      }
+     ],
+     "rtx_trades": [],
+     "benchmarks": {
+      "equal_weight_same_members": {
+       "first_session": "2021-06-01",
+       "last_session": "2024-12-31",
+       "sessions": 903,
+       "total_return": 0.20950580158777732,
+       "annualised_return": 0.054465767911351604,
+       "annualised_volatility": 0.19410457089259234,
+       "sharpe": 0.3705714389236892,
+       "sortino": 0.5228026254553579,
+       "max_drawdown": 0.3599585210470257,
+       "max_drawdown_peak": "2021-11-08",
+       "max_drawdown_trough": "2022-09-30",
+       "time_with_a_position": 1.0,
+       "average_fraction_invested": 1.0,
+       "total_return_after_costs": 0.2082969002368651,
+       "symbols": 100
+      },
+      "SPY": {
+       "first_session": "2021-06-01",
+       "last_session": "2024-12-31",
+       "sessions": 903,
+       "total_return": 0.3869418084577705,
+       "annualised_return": 0.09548950928121536,
+       "annualised_volatility": 0.1677325096315238,
+       "sharpe": 0.6281884434768524,
+       "sortino": 0.8930541007781294,
+       "max_drawdown": 0.25360574407067044,
+       "max_drawdown_peak": "2022-01-03",
+       "max_drawdown_trough": "2022-10-12",
+       "time_with_a_position": 1.0,
+       "average_fraction_invested": 1.0,
+       "total_return_after_costs": 0.38555555977365463,
+       "symbols": 1
+      }
+     },
+     "gates": {
+      "outcome": "FAIL",
+      "checks": {
+       "closed_trades": {
+        "value": 106,
+        "passed": true
+       },
+       "net_profit_positive_base": {
+        "value": 32145.73360470007,
+        "passed": true
+       },
+       "net_profit_positive_worse": {
+        "value": 28475.899949077517,
+        "passed": true
+       },
+       "max_drawdown": {
+        "value": 0.11523045101330523,
+        "passed": true
+       },
+       "single_stock_share": {
+        "value": 0.26156552372363245,
+        "passed": false
+       }
+      }
+     },
+     "reproduced": true
+    },
+    "without_original_8": {
+     "dataset": "primary",
+     "window": "full",
+     "symbols": 92,
+     "data_fingerprint": "fe201cd2a59d53e0968eafedca823fe45ff6fc76f4f19ca2ad737bf2098263b6",
+     "scenarios": {
+      "base": {
+       "first_session": "2021-06-01",
+       "last_session": "2024-12-31",
+       "sessions": 903,
+       "total_return": 0.11807917354789965,
+       "annualised_return": 0.031608621911129564,
+       "annualised_volatility": 0.08689536159868147,
+       "sharpe": 0.4019326690056666,
+       "sortino": 0.5615658828093493,
+       "max_drawdown": 0.12721790040280723,
+       "max_drawdown_peak": "2022-04-08",
+       "max_drawdown_trough": "2024-08-09",
+       "time_with_a_position": 0.9844961240310077,
+       "average_fraction_invested": 0.4599841373669749,
+       "net_profit": 11807.91735478997,
+       "trades": 113,
+       "win_rate": 0.2743362831858407,
+       "profit_factor": 1.3023364424520099,
+       "expectancy_r": 0.22198741452370538,
+       "exits_by_reason": {
+        "exit_signal": 46,
+        "period_end": 5,
+        "stop": 52,
+        "stop_gap": 10
+       },
+       "best_symbol": "CRWD",
+       "best_symbol_share_of_net_profit": 0.5348430709872881,
+       "top_five_trades_share_of_net_profit": 2.2095589036635768,
+       "symbols_traded": 65,
+       "per_symbol": [
+        {
+         "symbol": "CRWD",
+         "trades": 2,
+         "net_profit": 6315.382780000003
+        },
+        {
+         "symbol": "PLTR",
+         "trades": 2,
+         "net_profit": 5946.533220000002
+        },
+        {
+         "symbol": "ABBV",
+         "trades": 3,
+         "net_profit": 3773.8610988650057
+        },
+        {
+         "symbol": "CVX",
+         "trades": 5,
+         "net_profit": 3679.5010696350028
+        },
+        {
+         "symbol": "MRNA",
+         "trades": 1,
+         "net_profit": 2993.5278750000016
+        },
+        {
+         "symbol": "UAL",
+         "trades": 4,
+         "net_profit": 2739.3134307525033
+        },
+        {
+         "symbol": "RIOT",
+         "trades": 1,
+         "net_profit": 2504.0990599999996
+        },
+        {
+         "symbol": "GE",
+         "trades": 3,
+         "net_profit": 2278.9747399500015
+        },
+        {
+         "symbol": "PTON",
+         "trades": 1,
+         "net_profit": 1531.5205950000006
+        },
+        {
+         "symbol": "TWLO",
+         "trades": 2,
+         "net_profit": 1402.6199950000007
+        },
+        {
+         "symbol": "GOOG",
+         "trades": 1,
+         "net_profit": 1384.429567995001
+        },
+        {
+         "symbol": "XOM",
+         "trades": 5,
+         "net_profit": 885.6867259300068
+        },
+        {
+         "symbol": "BA",
+         "trades": 1,
+         "net_profit": 736.3988200000013
+        },
+        {
+         "symbol": "MRK",
+         "trades": 2,
+         "net_profit": 720.084270000001
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 1,
+         "net_profit": 504.8149800000017
+        },
+        {
+         "symbol": "MCD",
+         "trades": 2,
+         "net_profit": 464.1131000000046
+        },
+        {
+         "symbol": "CAT",
+         "trades": 1,
+         "net_profit": 453.43917500000146
+        },
+        {
+         "symbol": "BAC",
+         "trades": 2,
+         "net_profit": 421.81044200000247
+        },
+        {
+         "symbol": "PINS",
+         "trades": 2,
+         "net_profit": 357.1688948500015
+        },
+        {
+         "symbol": "PG",
+         "trades": 1,
+         "net_profit": 248.59250000000088
+        },
+        {
+         "symbol": "CRM",
+         "trades": 3,
+         "net_profit": 239.9667714625005
+        },
+        {
+         "symbol": "WMT",
+         "trades": 1,
+         "net_profit": 168.0961050000013
+        },
+        {
+         "symbol": "BMY",
+         "trades": 3,
+         "net_profit": 141.70752928000445
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": -55.42711999999932
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 2,
+         "net_profit": -100.17709799999841
+        },
+        {
+         "symbol": "ABT",
+         "trades": 1,
+         "net_profit": -360.5822549999974
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -441.23294999999985
+        },
+        {
+         "symbol": "LLY",
+         "trades": 5,
+         "net_profit": -470.8485946499983
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -471.62361341249925
+        },
+        {
+         "symbol": "GS",
+         "trades": 1,
+         "net_profit": -500.97365716999957
+        },
+        {
+         "symbol": "JPM",
+         "trades": 1,
+         "net_profit": -500.9870275800002
+        },
+        {
+         "symbol": "LRCX",
+         "trades": 1,
+         "net_profit": -503.20173415005047
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -504.3860214249993
+        },
+        {
+         "symbol": "COST",
+         "trades": 1,
+         "net_profit": -505.4609401099988
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": -510.8024478375002
+        },
+        {
+         "symbol": "SBUX",
+         "trades": 1,
+         "net_profit": -511.62861986249874
+        },
+        {
+         "symbol": "NKE",
+         "trades": 1,
+         "net_profit": -513.0754760049998
+        },
+        {
+         "symbol": "HD",
+         "trades": 1,
+         "net_profit": -513.9132736649984
+        },
+        {
+         "symbol": "AVGO",
+         "trades": 1,
+         "net_profit": -514.3033919999993
+        },
+        {
+         "symbol": "QCOM",
+         "trades": 1,
+         "net_profit": -515.0301180899991
+        },
+        {
+         "symbol": "TXN",
+         "trades": 1,
+         "net_profit": -517.1329792275005
+        },
+        {
+         "symbol": "DAL",
+         "trades": 1,
+         "net_profit": -521.3761837249995
+        },
+        {
+         "symbol": "GME",
+         "trades": 1,
+         "net_profit": -522.0654816012495
+        },
+        {
+         "symbol": "DE",
+         "trades": 1,
+         "net_profit": -523.8706199999982
+        },
+        {
+         "symbol": "PEP",
+         "trades": 1,
+         "net_profit": -527.5214076249995
+        },
+        {
+         "symbol": "CSCO",
+         "trades": 1,
+         "net_profit": -531.8380158799978
+        },
+        {
+         "symbol": "CMCSA",
+         "trades": 1,
+         "net_profit": -535.3876712249992
+        },
+        {
+         "symbol": "JNJ",
+         "trades": 1,
+         "net_profit": -546.8070803749997
+        },
+        {
+         "symbol": "AAL",
+         "trades": 1,
+         "net_profit": -558.1781508899986
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -564.5985799999969
+        },
+        {
+         "symbol": "MA",
+         "trades": 1,
+         "net_profit": -595.8415799999988
+        },
+        {
+         "symbol": "NEE",
+         "trades": 2,
+         "net_profit": -627.6021153374992
+        },
+        {
+         "symbol": "UNH",
+         "trades": 3,
+         "net_profit": -633.3523649999948
+        },
+        {
+         "symbol": "BKNG",
+         "trades": 2,
+         "net_profit": -700.8950186799984
+        },
+        {
+         "symbol": "FCX",
+         "trades": 2,
+         "net_profit": -789.7747837699991
+        },
+        {
+         "symbol": "MARA",
+         "trades": 1,
+         "net_profit": -842.7011399999999
+        },
+        {
+         "symbol": "IBM",
+         "trades": 2,
+         "net_profit": -970.6359154999983
+        },
+        {
+         "symbol": "SNOW",
+         "trades": 2,
+         "net_profit": -1023.1736523250004
+        },
+        {
+         "symbol": "C",
+         "trades": 2,
+         "net_profit": -1032.5200146499992
+        },
+        {
+         "symbol": "PFE",
+         "trades": 2,
+         "net_profit": -1037.251672084999
+        },
+        {
+         "symbol": "AMGN",
+         "trades": 2,
+         "net_profit": -1041.698424563749
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 3,
+         "net_profit": -1202.045084999997
+        },
+        {
+         "symbol": "GM",
+         "trades": 2,
+         "net_profit": -1239.7413999999985
+        },
+        {
+         "symbol": "MELI",
+         "trades": 4,
+         "net_profit": -1584.4539724874992
+        },
+        {
+         "symbol": "SNAP",
+         "trades": 2,
+         "net_profit": -1919.6077420249999
+        }
+       ],
+       "signals": 3361,
+       "signals_skipped_no_free_slot": 2788,
+       "result_fingerprint": "3beccb50da9e6baa8dd1c06f4bf16aa30b046f07da74f45a689ee5c4e883d5a6"
+      },
+      "worse": {
+       "first_session": "2021-06-01",
+       "last_session": "2024-12-31",
+       "sessions": 903,
+       "total_return": 0.10947453809919927,
+       "annualised_return": 0.029388879003929613,
+       "annualised_volatility": 0.0870699594121953,
+       "sharpe": 0.37653718670238284,
+       "sortino": 0.5250250255148824,
+       "max_drawdown": 0.13154462072290535,
+       "max_drawdown_peak": "2022-04-08",
+       "max_drawdown_trough": "2024-08-09",
+       "time_with_a_position": 0.9844961240310077,
+       "average_fraction_invested": 0.46007716051534026,
+       "net_profit": 10947.453809919927,
+       "trades": 114,
+       "win_rate": 0.2807017543859649,
+       "profit_factor": 1.2779010513404199,
+       "expectancy_r": 0.20674964653061062,
+       "exits_by_reason": {
+        "exit_signal": 47,
+        "period_end": 5,
+        "stop": 52,
+        "stop_gap": 10
+       },
+       "best_symbol": "CRWD",
+       "best_symbol_share_of_net_profit": 0.5630708187518839,
+       "top_five_trades_share_of_net_profit": 2.3585331227069166,
+       "symbols_traded": 65,
+       "per_symbol": [
+        {
+         "symbol": "CRWD",
+         "trades": 2,
+         "net_profit": 6164.191780000003
+        },
+        {
+         "symbol": "PLTR",
+         "trades": 2,
+         "net_profit": 5894.640919999999
+        },
+        {
+         "symbol": "ABBV",
+         "trades": 3,
+         "net_profit": 3739.8614407100026
+        },
+        {
+         "symbol": "CVX",
+         "trades": 5,
+         "net_profit": 3654.9747643199958
+        },
+        {
+         "symbol": "MRNA",
+         "trades": 1,
+         "net_profit": 2987.305750000001
+        },
+        {
+         "symbol": "UAL",
+         "trades": 4,
+         "net_profit": 2689.6650943400023
+        },
+        {
+         "symbol": "RIOT",
+         "trades": 1,
+         "net_profit": 2474.6120000000005
+        },
+        {
+         "symbol": "GE",
+         "trades": 3,
+         "net_profit": 2239.594510949999
+        },
+        {
+         "symbol": "PTON",
+         "trades": 1,
+         "net_profit": 1515.0767400000007
+        },
+        {
+         "symbol": "TWLO",
+         "trades": 2,
+         "net_profit": 1386.5499900000016
+        },
+        {
+         "symbol": "GOOG",
+         "trades": 1,
+         "net_profit": 1367.443125990003
+        },
+        {
+         "symbol": "XOM",
+         "trades": 5,
+         "net_profit": 855.2660175200019
+        },
+        {
+         "symbol": "BA",
+         "trades": 1,
+         "net_profit": 727.3776400000017
+        },
+        {
+         "symbol": "MRK",
+         "trades": 2,
+         "net_profit": 690.2341900000004
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 1,
+         "net_profit": 493.73392000000166
+        },
+        {
+         "symbol": "CAT",
+         "trades": 1,
+         "net_profit": 445.228350000001
+        },
+        {
+         "symbol": "MCD",
+         "trades": 2,
+         "net_profit": 422.32135000000295
+        },
+        {
+         "symbol": "BAC",
+         "trades": 2,
+         "net_profit": 399.9489640000028
+        },
+        {
+         "symbol": "PINS",
+         "trades": 2,
+         "net_profit": 344.94753190000245
+        },
+        {
+         "symbol": "PG",
+         "trades": 1,
+         "net_profit": 229.68500000000347
+        },
+        {
+         "symbol": "CRM",
+         "trades": 3,
+         "net_profit": 221.28897731999996
+        },
+        {
+         "symbol": "WMT",
+         "trades": 1,
+         "net_profit": 148.1922300000021
+        },
+        {
+         "symbol": "BMY",
+         "trades": 3,
+         "net_profit": 111.74115448000248
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": -68.2007799999971
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 2,
+         "net_profit": -107.39136599999733
+        },
+        {
+         "symbol": "ABT",
+         "trades": 1,
+         "net_profit": -373.6745099999986
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -449.8658999999992
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -475.11144314999956
+        },
+        {
+         "symbol": "LLY",
+         "trades": 5,
+         "net_profit": -481.47441816999884
+        },
+        {
+         "symbol": "GS",
+         "trades": 1,
+         "net_profit": -506.10040095999943
+        },
+        {
+         "symbol": "JPM",
+         "trades": 1,
+         "net_profit": -507.27259830000077
+        },
+        {
+         "symbol": "LRCX",
+         "trades": 1,
+         "net_profit": -507.39744686020106
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -509.2319309000004
+        },
+        {
+         "symbol": "SBUX",
+         "trades": 1,
+         "net_profit": -511.30072135999865
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": -512.01136112
+        },
+        {
+         "symbol": "NKE",
+         "trades": 1,
+         "net_profit": -517.0972919500006
+        },
+        {
+         "symbol": "QCOM",
+         "trades": 1,
+         "net_profit": -518.3598163600001
+        },
+        {
+         "symbol": "GME",
+         "trades": 1,
+         "net_profit": -518.7787608149999
+        },
+        {
+         "symbol": "HD",
+         "trades": 1,
+         "net_profit": -521.4166523000004
+        },
+        {
+         "symbol": "TXN",
+         "trades": 1,
+         "net_profit": -522.1222059
+        },
+        {
+         "symbol": "AVGO",
+         "trades": 1,
+         "net_profit": -522.4107839999997
+        },
+        {
+         "symbol": "DAL",
+         "trades": 1,
+         "net_profit": -525.4741174999999
+        },
+        {
+         "symbol": "PEP",
+         "trades": 1,
+         "net_profit": -532.6504878000012
+        },
+        {
+         "symbol": "DE",
+         "trades": 1,
+         "net_profit": -533.4612399999971
+        },
+        {
+         "symbol": "CSCO",
+         "trades": 1,
+         "net_profit": -534.5644506299993
+        },
+        {
+         "symbol": "CMCSA",
+         "trades": 1,
+         "net_profit": -536.9035709400002
+        },
+        {
+         "symbol": "JNJ",
+         "trades": 1,
+         "net_profit": -547.8934860000014
+        },
+        {
+         "symbol": "AAL",
+         "trades": 1,
+         "net_profit": -561.503899559999
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -581.1171599999986
+        },
+        {
+         "symbol": "MA",
+         "trades": 1,
+         "net_profit": -602.3631599999994
+        },
+        {
+         "symbol": "NEE",
+         "trades": 2,
+         "net_profit": -637.6633032499996
+        },
+        {
+         "symbol": "UNH",
+         "trades": 3,
+         "net_profit": -667.4547299999956
+        },
+        {
+         "symbol": "BKNG",
+         "trades": 2,
+         "net_profit": -717.6931566799999
+        },
+        {
+         "symbol": "FCX",
+         "trades": 2,
+         "net_profit": -794.8032781200004
+        },
+        {
+         "symbol": "MARA",
+         "trades": 1,
+         "net_profit": -836.9898399999997
+        },
+        {
+         "symbol": "IBM",
+         "trades": 2,
+         "net_profit": -983.6572059999975
+        },
+        {
+         "symbol": "SNOW",
+         "trades": 2,
+         "net_profit": -1029.7374761900005
+        },
+        {
+         "symbol": "COST",
+         "trades": 2,
+         "net_profit": -1036.0770030300014
+        },
+        {
+         "symbol": "C",
+         "trades": 2,
+         "net_profit": -1037.135069109999
+        },
+        {
+         "symbol": "PFE",
+         "trades": 2,
+         "net_profit": -1042.4391485800002
+        },
+        {
+         "symbol": "AMGN",
+         "trades": 2,
+         "net_profit": -1046.7802190350003
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 3,
+         "net_profit": -1222.1006518399968
+        },
+        {
+         "symbol": "GM",
+         "trades": 2,
+         "net_profit": -1254.64087
+        },
+        {
+         "symbol": "SNAP",
+         "trades": 2,
+         "net_profit": -1264.4867299999987
+        },
+        {
+         "symbol": "MELI",
+         "trades": 4,
+         "net_profit": -1599.6189892000002
+        }
+       ],
+       "signals": 3361,
+       "signals_skipped_no_free_slot": 2785,
+       "result_fingerprint": "416cc51b56497d8584db2721851720aa54aa1ac5c6cc22b7a4b3d899de463022"
+      },
+      "severe": {
+       "first_session": "2021-06-01",
+       "last_session": "2024-12-31",
+       "sessions": 903,
+       "total_return": 0.09325290998747393,
+       "annualised_return": 0.025170180616415738,
+       "annualised_volatility": 0.08700546720865442,
+       "sharpe": 0.3295047381556102,
+       "sortino": 0.4583050366187492,
+       "max_drawdown": 0.13936179238916893,
+       "max_drawdown_peak": "2022-04-08",
+       "max_drawdown_trough": "2024-08-07",
+       "time_with_a_position": 0.9844961240310077,
+       "average_fraction_invested": 0.46035001037429346,
+       "net_profit": 9325.290998747398,
+       "trades": 114,
+       "win_rate": 0.2807017543859649,
+       "profit_factor": 1.2332659082066924,
+       "expectancy_r": 0.17738898857698118,
+       "exits_by_reason": {
+        "exit_signal": 46,
+        "period_end": 5,
+        "stop": 51,
+        "stop_gap": 12
+       },
+       "best_symbol": "CRWD",
+       "best_symbol_share_of_net_profit": 0.6571123154036844,
+       "top_five_trades_share_of_net_profit": 2.739429605299349,
+       "symbols_traded": 66,
+       "per_symbol": [
+        {
+         "symbol": "CRWD",
+         "trades": 2,
+         "net_profit": 6127.763560000001
+        },
+        {
+         "symbol": "PLTR",
+         "trades": 2,
+         "net_profit": 5784.130080000001
+        },
+        {
+         "symbol": "ABBV",
+         "trades": 3,
+         "net_profit": 3676.4179298799995
+        },
+        {
+         "symbol": "CVX",
+         "trades": 5,
+         "net_profit": 3576.854314379996
+        },
+        {
+         "symbol": "MRNA",
+         "trades": 1,
+         "net_profit": 2974.861500000001
+        },
+        {
+         "symbol": "UAL",
+         "trades": 4,
+         "net_profit": 2586.1305727400013
+        },
+        {
+         "symbol": "RIOT",
+         "trades": 1,
+         "net_profit": 2446.734819999999
+        },
+        {
+         "symbol": "GE",
+         "trades": 3,
+         "net_profit": 2179.4351526999963
+        },
+        {
+         "symbol": "PTON",
+         "trades": 1,
+         "net_profit": 1482.4156799999996
+        },
+        {
+         "symbol": "GOOG",
+         "trades": 1,
+         "net_profit": 1333.4702419799978
+        },
+        {
+         "symbol": "TWLO",
+         "trades": 2,
+         "net_profit": 1327.8177599999985
+        },
+        {
+         "symbol": "MRK",
+         "trades": 2,
+         "net_profit": 767.3751467399999
+        },
+        {
+         "symbol": "XOM",
+         "trades": 5,
+         "net_profit": 758.873354999999
+        },
+        {
+         "symbol": "BA",
+         "trades": 1,
+         "net_profit": 694.2430400000002
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 1,
+         "net_profit": 475.1157600000005
+        },
+        {
+         "symbol": "CAT",
+         "trades": 1,
+         "net_profit": 416.5550800000001
+        },
+        {
+         "symbol": "MCD",
+         "trades": 2,
+         "net_profit": 364.1046000000016
+        },
+        {
+         "symbol": "BAC",
+         "trades": 2,
+         "net_profit": 354.60515199999963
+        },
+        {
+         "symbol": "PINS",
+         "trades": 2,
+         "net_profit": 318.4872800000004
+        },
+        {
+         "symbol": "PG",
+         "trades": 1,
+         "net_profit": 190.33504000000153
+        },
+        {
+         "symbol": "CRM",
+         "trades": 3,
+         "net_profit": 154.83264447999647
+        },
+        {
+         "symbol": "WMT",
+         "trades": 1,
+         "net_profit": 109.59452000000371
+        },
+        {
+         "symbol": "BMY",
+         "trades": 3,
+         "net_profit": 57.530790080000656
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": -93.93464000000075
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 2,
+         "net_profit": -136.4427320000018
+        },
+        {
+         "symbol": "ABT",
+         "trades": 1,
+         "net_profit": -399.8590199999981
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -467.13179999999966
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -482.09825159999957
+        },
+        {
+         "symbol": "LRCX",
+         "trades": 1,
+         "net_profit": -511.83447882264045
+        },
+        {
+         "symbol": "SBUX",
+         "trades": 1,
+         "net_profit": -515.40070708
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": -516.2762355600003
+        },
+        {
+         "symbol": "GS",
+         "trades": 1,
+         "net_profit": -516.3699883999998
+        },
+        {
+         "symbol": "NKE",
+         "trades": 1,
+         "net_profit": -517.7572022000004
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -518.9390139999998
+        },
+        {
+         "symbol": "JPM",
+         "trades": 1,
+         "net_profit": -519.8633091600011
+        },
+        {
+         "symbol": "GME",
+         "trades": 1,
+         "net_profit": -522.3486223499999
+        },
+        {
+         "symbol": "ORCL",
+         "trades": 1,
+         "net_profit": -523.4070157200001
+        },
+        {
+         "symbol": "QCOM",
+         "trades": 1,
+         "net_profit": -525.0299534399994
+        },
+        {
+         "symbol": "DAL",
+         "trades": 1,
+         "net_profit": -530.87417712
+        },
+        {
+         "symbol": "TXN",
+         "trades": 1,
+         "net_profit": -532.1163715800005
+        },
+        {
+         "symbol": "AVGO",
+         "trades": 1,
+         "net_profit": -534.4501760000003
+        },
+        {
+         "symbol": "HD",
+         "trades": 1,
+         "net_profit": -536.44664448
+        },
+        {
+         "symbol": "SNOW",
+         "trades": 1,
+         "net_profit": -540.0547265399998
+        },
+        {
+         "symbol": "PEP",
+         "trades": 1,
+         "net_profit": -542.4266176000019
+        },
+        {
+         "symbol": "LLY",
+         "trades": 5,
+         "net_profit": -544.918003260002
+        },
+        {
+         "symbol": "CMCSA",
+         "trades": 1,
+         "net_profit": -545.0041739999989
+        },
+        {
+         "symbol": "CSCO",
+         "trades": 1,
+         "net_profit": -545.0516909599995
+        },
+        {
+         "symbol": "DE",
+         "trades": 1,
+         "net_profit": -552.6424799999994
+        },
+        {
+         "symbol": "JNJ",
+         "trades": 1,
+         "net_profit": -562.9556688000014
+        },
+        {
+         "symbol": "AAL",
+         "trades": 1,
+         "net_profit": -565.0614569599996
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -614.1543200000021
+        },
+        {
+         "symbol": "MA",
+         "trades": 1,
+         "net_profit": -615.4063200000007
+        },
+        {
+         "symbol": "BKNG",
+         "trades": 2,
+         "net_profit": -623.1578000000013
+        },
+        {
+         "symbol": "NEE",
+         "trades": 2,
+         "net_profit": -662.4484226000002
+        },
+        {
+         "symbol": "UNH",
+         "trades": 3,
+         "net_profit": -703.2911800000046
+        },
+        {
+         "symbol": "FCX",
+         "trades": 2,
+         "net_profit": -808.5109446399997
+        },
+        {
+         "symbol": "MARA",
+         "trades": 1,
+         "net_profit": -835.1148000000001
+        },
+        {
+         "symbol": "IBM",
+         "trades": 2,
+         "net_profit": -1010.1504804799997
+        },
+        {
+         "symbol": "PFE",
+         "trades": 2,
+         "net_profit": -1049.3874904400018
+        },
+        {
+         "symbol": "C",
+         "trades": 2,
+         "net_profit": -1055.6627735400002
+        },
+        {
+         "symbol": "COST",
+         "trades": 2,
+         "net_profit": -1063.4684365199976
+        },
+        {
+         "symbol": "AMGN",
+         "trades": 2,
+         "net_profit": -1063.6916790400014
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 3,
+         "net_profit": -1245.6127110400002
+        },
+        {
+         "symbol": "SNAP",
+         "trades": 2,
+         "net_profit": -1276.2328800000005
+        },
+        {
+         "symbol": "GM",
+         "trades": 2,
+         "net_profit": -1277.4277200000001
+        },
+        {
+         "symbol": "MELI",
+         "trades": 4,
+         "net_profit": -1629.9799053000006
+        }
+       ],
+       "signals": 3361,
+       "signals_skipped_no_free_slot": 2794,
+       "result_fingerprint": "b2d79ec0281ad6c4251732e2fea1c46343449b08b3bf1f16d378844e6d3879e4"
+      }
+     },
+     "delisting": [
+      {
+       "symbol": "TWTR",
+       "last_trading_session": "2022-10-27",
+       "exit_session": "2024-12-31",
+       "sessions_capital_tied_up": 546,
+       "capital_tied_up": 8001.3,
+       "net_pnl": 504.8149800000017,
+       "signals_skipped_no_free_slot_meanwhile": 2097,
+       "indication_only_difference_at_recorded_exit_value": 74.5
+      }
+     ],
+     "rtx_trades": [],
+     "benchmarks": {
+      "equal_weight_same_members": {
+       "first_session": "2021-06-01",
+       "last_session": "2024-12-31",
+       "sessions": 903,
+       "total_return": 0.09647097507774527,
+       "annualised_return": 0.026010663043796844,
+       "annualised_volatility": 0.1837861959022523,
+       "sharpe": 0.23174949031201464,
+       "sortino": 0.3260679775378049,
+       "max_drawdown": 0.35366450649989234,
+       "max_drawdown_peak": "2021-11-08",
+       "max_drawdown_trough": "2022-09-30",
+       "time_with_a_position": 1.0,
+       "average_fraction_invested": 1.0,
+       "total_return_after_costs": 0.09537505206417429,
+       "symbols": 92
+      },
+      "SPY": {
+       "first_session": "2021-06-01",
+       "last_session": "2024-12-31",
+       "sessions": 903,
+       "total_return": 0.3869418084577705,
+       "annualised_return": 0.09548950928121536,
+       "annualised_volatility": 0.1677325096315238,
+       "sharpe": 0.6281884434768524,
+       "sortino": 0.8930541007781294,
+       "max_drawdown": 0.25360574407067044,
+       "max_drawdown_peak": "2022-01-03",
+       "max_drawdown_trough": "2022-10-12",
+       "time_with_a_position": 1.0,
+       "average_fraction_invested": 1.0,
+       "total_return_after_costs": 0.38555555977365463,
+       "symbols": 1
+      }
+     }
+    },
+    "stage_1_1_sensitivity": {
+     "dataset": "sensitivity",
+     "window": "full",
+     "symbols": 100,
+     "data_fingerprint": "0b14120c503a322556739056aa4801a97c24658184c8d432ddce4c876a149b2f",
+     "scenarios": {
+      "base": {
+       "first_session": "2021-06-01",
+       "last_session": "2024-12-31",
+       "sessions": 903,
+       "total_return": 0.3214573360470008,
+       "annualised_return": 0.08081571364402818,
+       "annualised_volatility": 0.09168747871678966,
+       "sharpe": 0.8943006123421811,
+       "sortino": 1.317177708770373,
+       "max_drawdown": 0.11523045101330523,
+       "max_drawdown_peak": "2022-04-08",
+       "max_drawdown_trough": "2022-10-11",
+       "time_with_a_position": 0.9844961240310077,
+       "average_fraction_invested": 0.46848021454749533,
+       "net_profit": 32145.73360470007,
+       "trades": 106,
+       "win_rate": 0.32075471698113206,
+       "profit_factor": 1.9114068571154768,
+       "expectancy_r": 0.5637579543084628,
+       "exits_by_reason": {
+        "exit_signal": 47,
+        "period_end": 5,
+        "stop": 47,
+        "stop_gap": 7
+       },
+       "best_symbol": "NVDA",
+       "best_symbol_share_of_net_profit": 0.26156552372363245,
+       "top_five_trades_share_of_net_profit": 1.0108468753066167,
+       "symbols_traded": 66,
+       "per_symbol": [
+        {
+         "symbol": "NVDA",
+         "trades": 3,
+         "net_profit": 8408.215645793754
+        },
+        {
+         "symbol": "PLTR",
+         "trades": 1,
+         "net_profit": 7665.3456750000005
+        },
+        {
+         "symbol": "CRWD",
+         "trades": 1,
+         "net_profit": 6914.798280000003
+        },
+        {
+         "symbol": "ABBV",
+         "trades": 3,
+         "net_profit": 3947.0331766700065
+        },
+        {
+         "symbol": "CVX",
+         "trades": 5,
+         "net_profit": 3558.491741912504
+        },
+        {
+         "symbol": "META",
+         "trades": 1,
+         "net_profit": 3462.848265000001
+        },
+        {
+         "symbol": "UAL",
+         "trades": 4,
+         "net_profit": 3458.971787032504
+        },
+        {
+         "symbol": "TWLO",
+         "trades": 1,
+         "net_profit": 3355.585160000001
+        },
+        {
+         "symbol": "MRNA",
+         "trades": 1,
+         "net_profit": 2993.5278750000016
+        },
+        {
+         "symbol": "MSFT",
+         "trades": 2,
+         "net_profit": 2448.4282625000033
+        },
+        {
+         "symbol": "RIOT",
+         "trades": 2,
+         "net_profit": 2027.4202371399997
+        },
+        {
+         "symbol": "NEE",
+         "trades": 2,
+         "net_profit": 1455.4169500000019
+        },
+        {
+         "symbol": "GOOG",
+         "trades": 1,
+         "net_profit": 1384.429567995001
+        },
+        {
+         "symbol": "XOM",
+         "trades": 5,
+         "net_profit": 1314.2075459100085
+        },
+        {
+         "symbol": "BA",
+         "trades": 1,
+         "net_profit": 767.7349400000012
+        },
+        {
+         "symbol": "MRK",
+         "trades": 2,
+         "net_profit": 746.0511750000009
+        },
+        {
+         "symbol": "BMY",
+         "trades": 2,
+         "net_profit": 676.1697061550043
+        },
+        {
+         "symbol": "TSLA",
+         "trades": 2,
+         "net_profit": 560.2589373950042
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 1,
+         "net_profit": 543.2274220000013
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 1,
+         "net_profit": 521.7550800000017
+        },
+        {
+         "symbol": "PINS",
+         "trades": 2,
+         "net_profit": 444.5717208750016
+        },
+        {
+         "symbol": "BAC",
+         "trades": 2,
+         "net_profit": 422.52439000000265
+        },
+        {
+         "symbol": "GOOGL",
+         "trades": 1,
+         "net_profit": 296.6102100000022
+        },
+        {
+         "symbol": "PG",
+         "trades": 1,
+         "net_profit": 258.5362000000009
+        },
+        {
+         "symbol": "WMT",
+         "trades": 1,
+         "net_profit": 200.63083500000155
+        },
+        {
+         "symbol": "AMD",
+         "trades": 1,
+         "net_profit": 134.95012499999996
+        },
+        {
+         "symbol": "CAT",
+         "trades": 2,
+         "net_profit": -58.31115119999754
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": -64.9835199999992
+        },
+        {
+         "symbol": "MCD",
+         "trades": 1,
+         "net_profit": -169.06302499999686
+        },
+        {
+         "symbol": "FCX",
+         "trades": 1,
+         "net_profit": -251.45878999999982
+        },
+        {
+         "symbol": "CRM",
+         "trades": 2,
+         "net_profit": -337.31460047250033
+        },
+        {
+         "symbol": "KO",
+         "trades": 1,
+         "net_profit": -447.75921757999953
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -470.64847999999984
+        },
+        {
+         "symbol": "GS",
+         "trades": 1,
+         "net_profit": -500.97365716999957
+        },
+        {
+         "symbol": "JPM",
+         "trades": 1,
+         "net_profit": -500.9870275800002
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -504.3860214249993
+        },
+        {
+         "symbol": "ABT",
+         "trades": 1,
+         "net_profit": -523.1738549499994
+        },
+        {
+         "symbol": "DAL",
+         "trades": 1,
+         "net_profit": -524.1202689024994
+        },
+        {
+         "symbol": "SBUX",
+         "trades": 1,
+         "net_profit": -526.2465804299986
+        },
+        {
+         "symbol": "SNOW",
+         "trades": 1,
+         "net_profit": -530.6878326750004
+        },
+        {
+         "symbol": "GME",
+         "trades": 1,
+         "net_profit": -532.2026754187495
+        },
+        {
+         "symbol": "NKE",
+         "trades": 1,
+         "net_profit": -534.7547214699998
+        },
+        {
+         "symbol": "QCOM",
+         "trades": 1,
+         "net_profit": -537.422731919999
+        },
+        {
+         "symbol": "HD",
+         "trades": 1,
+         "net_profit": -540.9613406999983
+        },
+        {
+         "symbol": "JNJ",
+         "trades": 1,
+         "net_profit": -559.6731293249996
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -564.5985799999969
+        },
+        {
+         "symbol": "AAL",
+         "trades": 1,
+         "net_profit": -573.4289200399985
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -576.4288608374991
+        },
+        {
+         "symbol": "CSCO",
+         "trades": 1,
+         "net_profit": -594.8188335499975
+        },
+        {
+         "symbol": "CMCSA",
+         "trades": 1,
+         "net_profit": -600.1240889874991
+        },
+        {
+         "symbol": "PEP",
+         "trades": 1,
+         "net_profit": -614.6771184499994
+        },
+        {
+         "symbol": "GE",
+         "trades": 1,
+         "net_profit": -624.6536940000003
+        },
+        {
+         "symbol": "MA",
+         "trades": 1,
+         "net_profit": -628.9438899999986
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": -671.9058499999991
+        },
+        {
+         "symbol": "GM",
+         "trades": 1,
+         "net_profit": -693.4018149999986
+        },
+        {
+         "symbol": "BKNG",
+         "trades": 2,
+         "net_profit": -700.8950186799984
+        },
+        {
+         "symbol": "UNH",
+         "trades": 3,
+         "net_profit": -728.4101449999943
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 2,
+         "net_profit": -807.9347721874979
+        },
+        {
+         "symbol": "MARA",
+         "trades": 1,
+         "net_profit": -939.5633399999999
+        },
+        {
+         "symbol": "PFE",
+         "trades": 2,
+         "net_profit": -1054.828623379999
+        },
+        {
+         "symbol": "IBM",
+         "trades": 2,
+         "net_profit": -1069.2039398149982
+        },
+        {
+         "symbol": "C",
+         "trades": 2,
+         "net_profit": -1098.4339564499992
+        },
+        {
+         "symbol": "AMGN",
+         "trades": 2,
+         "net_profit": -1169.8970682487488
+        },
+        {
+         "symbol": "AAPL",
+         "trades": 2,
+         "net_profit": -1300.9095686812461
+        },
+        {
+         "symbol": "LLY",
+         "trades": 5,
+         "net_profit": -1326.4754479174994
+        },
+        {
+         "symbol": "MELI",
+         "trades": 3,
+         "net_profit": -1367.3451492349986
+        }
+       ],
+       "signals": 3795,
+       "signals_skipped_no_free_slot": 3211,
+       "result_fingerprint": "bebf6595a63d404c37791b4d2b3edc470f18e8e4a6516044f71ac4c9122e9fce"
+      },
+      "worse": {
+       "first_session": "2021-06-01",
+       "last_session": "2024-12-31",
+       "sessions": 903,
+       "total_return": 0.2847589994907751,
+       "annualised_return": 0.07236173507631083,
+       "annualised_volatility": 0.09191594905948379,
+       "sharpe": 0.8067725908517324,
+       "sortino": 1.1840357052680546,
+       "max_drawdown": 0.11662250675056517,
+       "max_drawdown_peak": "2022-04-08",
+       "max_drawdown_trough": "2022-10-11",
+       "time_with_a_position": 0.9844961240310077,
+       "average_fraction_invested": 0.46875268824069793,
+       "net_profit": 28475.899949077517,
+       "trades": 109,
+       "win_rate": 0.3119266055045872,
+       "profit_factor": 1.7566041598693114,
+       "expectancy_r": 0.4957408898449232,
+       "exits_by_reason": {
+        "exit_signal": 46,
+        "period_end": 5,
+        "stop": 51,
+        "stop_gap": 7
+       },
+       "best_symbol": "NVDA",
+       "best_symbol_share_of_net_profit": 0.2928533196058002,
+       "top_five_trades_share_of_net_profit": 1.1212945750476384,
+       "symbols_traded": 67,
+       "per_symbol": [
+        {
+         "symbol": "NVDA",
+         "trades": 3,
+         "net_profit": 8339.261828850002
+        },
+        {
+         "symbol": "PLTR",
+         "trades": 1,
+         "net_profit": 7429.880599999999
+        },
+        {
+         "symbol": "CRWD",
+         "trades": 1,
+         "net_profit": 6769.422780000001
+        },
+        {
+         "symbol": "ABBV",
+         "trades": 3,
+         "net_profit": 3917.487957690004
+        },
+        {
+         "symbol": "CVX",
+         "trades": 5,
+         "net_profit": 3539.4946687999955
+        },
+        {
+         "symbol": "META",
+         "trades": 1,
+         "net_profit": 3372.2938200000012
+        },
+        {
+         "symbol": "UAL",
+         "trades": 4,
+         "net_profit": 3311.6842982500025
+        },
+        {
+         "symbol": "TWLO",
+         "trades": 1,
+         "net_profit": 3249.9426400000007
+        },
+        {
+         "symbol": "MRNA",
+         "trades": 1,
+         "net_profit": 2987.305750000001
+        },
+        {
+         "symbol": "MSFT",
+         "trades": 2,
+         "net_profit": 2353.9828300000036
+        },
+        {
+         "symbol": "RIOT",
+         "trades": 2,
+         "net_profit": 2023.9247796000002
+        },
+        {
+         "symbol": "NEE",
+         "trades": 2,
+         "net_profit": 1392.212400000005
+        },
+        {
+         "symbol": "GOOG",
+         "trades": 1,
+         "net_profit": 1367.443125990003
+        },
+        {
+         "symbol": "BA",
+         "trades": 1,
+         "net_profit": 742.8537600000018
+        },
+        {
+         "symbol": "MRK",
+         "trades": 2,
+         "net_profit": 720.5723500000004
+        },
+        {
+         "symbol": "BMY",
+         "trades": 2,
+         "net_profit": 654.4761408400025
+        },
+        {
+         "symbol": "TSLA",
+         "trades": 2,
+         "net_profit": 568.3975224200037
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 1,
+         "net_profit": 535.7848440000017
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 1,
+         "net_profit": 510.41412000000173
+        },
+        {
+         "symbol": "PINS",
+         "trades": 2,
+         "net_profit": 412.6980885500026
+        },
+        {
+         "symbol": "BAC",
+         "trades": 2,
+         "net_profit": 399.15296000000296
+        },
+        {
+         "symbol": "GOOGL",
+         "trades": 1,
+         "net_profit": 274.76964000000146
+        },
+        {
+         "symbol": "PG",
+         "trades": 1,
+         "net_profit": 238.8724000000036
+        },
+        {
+         "symbol": "WMT",
+         "trades": 1,
+         "net_profit": 173.87175000000246
+        },
+        {
+         "symbol": "XOM",
+         "trades": 6,
+         "net_profit": 156.69102603000243
+        },
+        {
+         "symbol": "AMD",
+         "trades": 1,
+         "net_profit": 126.4415800000009
+        },
+        {
+         "symbol": "CAT",
+         "trades": 2,
+         "net_profit": -72.79883455999789
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": -78.92229999999664
+        },
+        {
+         "symbol": "MCD",
+         "trades": 1,
+         "net_profit": -184.13604999999794
+        },
+        {
+         "symbol": "FCX",
+         "trades": 1,
+         "net_profit": -258.29758000000004
+        },
+        {
+         "symbol": "CRM",
+         "trades": 2,
+         "net_profit": -360.58891059000064
+        },
+        {
+         "symbol": "KO",
+         "trades": 1,
+         "net_profit": -455.8152128400014
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -479.85695999999916
+        },
+        {
+         "symbol": "GS",
+         "trades": 1,
+         "net_profit": -506.10040095999943
+        },
+        {
+         "symbol": "JPM",
+         "trades": 1,
+         "net_profit": -507.27259830000077
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -509.2319309000004
+        },
+        {
+         "symbol": "DAL",
+         "trades": 1,
+         "net_profit": -528.2397707499999
+        },
+        {
+         "symbol": "ABT",
+         "trades": 1,
+         "net_profit": -529.394579399999
+        },
+        {
+         "symbol": "QCOM",
+         "trades": 1,
+         "net_profit": -529.62850802
+        },
+        {
+         "symbol": "SBUX",
+         "trades": 1,
+         "net_profit": -530.9661337199987
+        },
+        {
+         "symbol": "NKE",
+         "trades": 1,
+         "net_profit": -531.6634128500006
+        },
+        {
+         "symbol": "SNOW",
+         "trades": 1,
+         "net_profit": -533.80675299
+        },
+        {
+         "symbol": "GME",
+         "trades": 1,
+         "net_profit": -534.0369596625
+        },
+        {
+         "symbol": "HD",
+         "trades": 1,
+         "net_profit": -548.8596340000004
+        },
+        {
+         "symbol": "JNJ",
+         "trades": 1,
+         "net_profit": -567.4611105000015
+        },
+        {
+         "symbol": "AAL",
+         "trades": 1,
+         "net_profit": -575.3113724999989
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -580.6917638499995
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -581.1171599999986
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 1,
+         "net_profit": -582.1994831399999
+        },
+        {
+         "symbol": "CSCO",
+         "trades": 1,
+         "net_profit": -600.2750309399992
+        },
+        {
+         "symbol": "CMCSA",
+         "trades": 1,
+         "net_profit": -606.0099711600003
+        },
+        {
+         "symbol": "PEP",
+         "trades": 1,
+         "net_profit": -612.0808237000015
+        },
+        {
+         "symbol": "GE",
+         "trades": 1,
+         "net_profit": -613.0129075000002
+        },
+        {
+         "symbol": "MA",
+         "trades": 1,
+         "net_profit": -635.8277799999994
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": -678.9116999999993
+        },
+        {
+         "symbol": "GM",
+         "trades": 1,
+         "net_profit": -702.7736300000004
+        },
+        {
+         "symbol": "BKNG",
+         "trades": 2,
+         "net_profit": -717.6931566799999
+        },
+        {
+         "symbol": "UNH",
+         "trades": 3,
+         "net_profit": -768.2049599999951
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 2,
+         "net_profit": -823.0794313299984
+        },
+        {
+         "symbol": "MARA",
+         "trades": 1,
+         "net_profit": -924.5817999999997
+        },
+        {
+         "symbol": "PFE",
+         "trades": 2,
+         "net_profit": -1057.5092938600005
+        },
+        {
+         "symbol": "C",
+         "trades": 2,
+         "net_profit": -1094.252804949999
+        },
+        {
+         "symbol": "AMGN",
+         "trades": 2,
+         "net_profit": -1156.5864585800005
+        },
+        {
+         "symbol": "MELI",
+         "trades": 3,
+         "net_profit": -1282.2417001700005
+        },
+        {
+         "symbol": "AAPL",
+         "trades": 2,
+         "net_profit": -1299.4291830199995
+        },
+        {
+         "symbol": "LLY",
+         "trades": 5,
+         "net_profit": -1337.6816484799986
+        },
+        {
+         "symbol": "IBM",
+         "trades": 3,
+         "net_profit": -1616.884012039995
+        }
+       ],
+       "signals": 3795,
+       "signals_skipped_no_free_slot": 3210,
+       "result_fingerprint": "f3fb10e2ace653f5961ddcdc8120f440bd15e724ebc6ebc8655a04c1dc033cc1"
+      },
+      "severe": {
+       "first_session": "2021-06-01",
+       "last_session": "2024-12-31",
+       "sessions": 903,
+       "total_return": 0.24233793904602186,
+       "annualised_return": 0.06236957474563298,
+       "annualised_volatility": 0.09031936054041183,
+       "sharpe": 0.715657909693269,
+       "sortino": 1.0442761055423162,
+       "max_drawdown": 0.11787978507354224,
+       "max_drawdown_peak": "2022-04-08",
+       "max_drawdown_trough": "2022-10-11",
+       "time_with_a_position": 0.9844961240310077,
+       "average_fraction_invested": 0.46853238937643443,
+       "net_profit": 24233.793904602193,
+       "trades": 110,
+       "win_rate": 0.3,
+       "profit_factor": 1.6294978606222132,
+       "expectancy_r": 0.4266819040662372,
+       "exits_by_reason": {
+        "exit_signal": 45,
+        "period_end": 5,
+        "stop": 51,
+        "stop_gap": 9
+       },
+       "best_symbol": "NVDA",
+       "best_symbol_share_of_net_profit": 0.3355657684360212,
+       "top_five_trades_share_of_net_profit": 1.2828795370375723,
+       "symbols_traded": 70,
+       "per_symbol": [
+        {
+         "symbol": "NVDA",
+         "trades": 3,
+         "net_profit": 8132.031673718001
+        },
+        {
+         "symbol": "PLTR",
+         "trades": 1,
+         "net_profit": 7186.529700000001
+        },
+        {
+         "symbol": "CRWD",
+         "trades": 1,
+         "net_profit": 6612.378000000001
+        },
+        {
+         "symbol": "ABBV",
+         "trades": 3,
+         "net_profit": 3682.0285168
+        },
+        {
+         "symbol": "CVX",
+         "trades": 5,
+         "net_profit": 3490.0955880999963
+        },
+        {
+         "symbol": "META",
+         "trades": 1,
+         "net_profit": 3272.4322199999983
+        },
+        {
+         "symbol": "UAL",
+         "trades": 4,
+         "net_profit": 3118.2385957200013
+        },
+        {
+         "symbol": "TWLO",
+         "trades": 1,
+         "net_profit": 3109.0560799999994
+        },
+        {
+         "symbol": "MRNA",
+         "trades": 1,
+         "net_profit": 2974.861500000001
+        },
+        {
+         "symbol": "MSFT",
+         "trades": 2,
+         "net_profit": 2233.4832699999997
+        },
+        {
+         "symbol": "RIOT",
+         "trades": 2,
+         "net_profit": 1962.9677068599985
+        },
+        {
+         "symbol": "GOOG",
+         "trades": 1,
+         "net_profit": 1333.4702419799978
+        },
+        {
+         "symbol": "NEE",
+         "trades": 2,
+         "net_profit": 1301.411000000001
+        },
+        {
+         "symbol": "MRK",
+         "trades": 2,
+         "net_profit": 793.0942377999997
+        },
+        {
+         "symbol": "BA",
+         "trades": 1,
+         "net_profit": 709.3352800000002
+        },
+        {
+         "symbol": "SHOP",
+         "trades": 1,
+         "net_profit": 520.8996879999997
+        },
+        {
+         "symbol": "TWTR",
+         "trades": 1,
+         "net_profit": 484.8120000000005
+        },
+        {
+         "symbol": "CAT",
+         "trades": 1,
+         "net_profit": 428.8067000000001
+        },
+        {
+         "symbol": "PINS",
+         "trades": 2,
+         "net_profit": 378.8509800000005
+        },
+        {
+         "symbol": "BAC",
+         "trades": 2,
+         "net_profit": 351.4134239999995
+        },
+        {
+         "symbol": "GOOGL",
+         "trades": 1,
+         "net_profit": 239.81772000000007
+        },
+        {
+         "symbol": "PG",
+         "trades": 1,
+         "net_profit": 191.87000000000154
+        },
+        {
+         "symbol": "WMT",
+         "trades": 1,
+         "net_profit": 125.99370000000427
+        },
+        {
+         "symbol": "AMD",
+         "trades": 1,
+         "net_profit": 111.49581999999965
+        },
+        {
+         "symbol": "BMY",
+         "trades": 3,
+         "net_profit": 56.915450360000705
+        },
+        {
+         "symbol": "XOM",
+         "trades": 6,
+         "net_profit": 55.60985264000038
+        },
+        {
+         "symbol": "WFC",
+         "trades": 1,
+         "net_profit": -106.81948000000085
+        },
+        {
+         "symbol": "MCD",
+         "trades": 1,
+         "net_profit": -210.65019999999845
+        },
+        {
+         "symbol": "FCX",
+         "trades": 1,
+         "net_profit": -264.77052000000043
+        },
+        {
+         "symbol": "CRM",
+         "trades": 2,
+         "net_profit": -393.9561716800026
+        },
+        {
+         "symbol": "ABT",
+         "trades": 1,
+         "net_profit": -399.8590199999981
+        },
+        {
+         "symbol": "KO",
+         "trades": 1,
+         "net_profit": -466.00450203999975
+        },
+        {
+         "symbol": "TMO",
+         "trades": 1,
+         "net_profit": -467.13179999999966
+        },
+        {
+         "symbol": "LRCX",
+         "trades": 1,
+         "net_profit": -515.8021879608004
+        },
+        {
+         "symbol": "GS",
+         "trades": 1,
+         "net_profit": -516.3699883999998
+        },
+        {
+         "symbol": "PFE",
+         "trades": 1,
+         "net_profit": -517.652433000001
+        },
+        {
+         "symbol": "MS",
+         "trades": 1,
+         "net_profit": -518.9390139999998
+        },
+        {
+         "symbol": "JPM",
+         "trades": 1,
+         "net_profit": -519.8633091600011
+        },
+        {
+         "symbol": "F",
+         "trades": 1,
+         "net_profit": -520.0863922800003
+        },
+        {
+         "symbol": "QCOM",
+         "trades": 1,
+         "net_profit": -525.0299534399994
+        },
+        {
+         "symbol": "SBUX",
+         "trades": 1,
+         "net_profit": -525.4084878
+        },
+        {
+         "symbol": "GME",
+         "trades": 1,
+         "net_profit": -527.4696872749998
+        },
+        {
+         "symbol": "ORCL",
+         "trades": 1,
+         "net_profit": -528.1223942400002
+        },
+        {
+         "symbol": "NKE",
+         "trades": 1,
+         "net_profit": -532.5502651200004
+        },
+        {
+         "symbol": "HD",
+         "trades": 1,
+         "net_profit": -536.44664448
+        },
+        {
+         "symbol": "DAL",
+         "trades": 1,
+         "net_profit": -536.49189328
+        },
+        {
+         "symbol": "AVGO",
+         "trades": 1,
+         "net_profit": -538.6255680000003
+        },
+        {
+         "symbol": "SNOW",
+         "trades": 1,
+         "net_profit": -540.0547265399998
+        },
+        {
+         "symbol": "JNJ",
+         "trades": 1,
+         "net_profit": -569.6575220000013
+        },
+        {
+         "symbol": "AAL",
+         "trades": 1,
+         "net_profit": -569.7185568799996
+        },
+        {
+         "symbol": "TSLA",
+         "trades": 1,
+         "net_profit": -575.8343815000003
+        },
+        {
+         "symbol": "CHTR",
+         "trades": 1,
+         "net_profit": -578.8233798599995
+        },
+        {
+         "symbol": "NOW",
+         "trades": 1,
+         "net_profit": -589.2311963999995
+        },
+        {
+         "symbol": "CSCO",
+         "trades": 1,
+         "net_profit": -601.7516990799995
+        },
+        {
+         "symbol": "CMCSA",
+         "trades": 1,
+         "net_profit": -604.9546331399988
+        },
+        {
+         "symbol": "GE",
+         "trades": 1,
+         "net_profit": -606.6108300000003
+        },
+        {
+         "symbol": "ADBE",
+         "trades": 1,
+         "net_profit": -614.1543200000021
+        },
+        {
+         "symbol": "PEP",
+         "trades": 1,
+         "net_profit": -615.0730396000022
+        },
+        {
+         "symbol": "MA",
+         "trades": 1,
+         "net_profit": -615.4063200000007
+        },
+        {
+         "symbol": "GM",
+         "trades": 1,
+         "net_profit": -697.6259599999994
+        },
+        {
+         "symbol": "BKNG",
+         "trades": 2,
+         "net_profit": -754.0944000000013
+        },
+        {
+         "symbol": "UNH",
+         "trades": 3,
+         "net_profit": -799.677340000005
+        },
+        {
+         "symbol": "NFLX",
+         "trades": 2,
+         "net_profit": -806.1080310400004
+        },
+        {
+         "symbol": "MARA",
+         "trades": 1,
+         "net_profit": -903.88896
+        },
+        {
+         "symbol": "C",
+         "trades": 2,
+         "net_profit": -1101.8642975800003
+        },
+        {
+         "symbol": "AMGN",
+         "trades": 2,
+         "net_profit": -1155.7783466400015
+        },
+        {
+         "symbol": "AAPL",
+         "trades": 2,
+         "net_profit": -1310.6901176799981
+        },
+        {
+         "symbol": "MELI",
+         "trades": 3,
+         "net_profit": -1311.4495399000007
+        },
+        {
+         "symbol": "LLY",
+         "trades": 5,
+         "net_profit": -1397.8184574600014
+        },
+        {
+         "symbol": "IBM",
+         "trades": 3,
+         "net_profit": -1635.789073919997
+        }
+       ],
+       "signals": 3795,
+       "signals_skipped_no_free_slot": 3212,
+       "result_fingerprint": "eea16d4a4c802d23f54ab6512e92bee2ce80b19bcaabb81d5f36927e3e9ce040"
+      }
+     },
+     "delisting": [
+      {
+       "symbol": "TWTR",
+       "last_trading_session": "2022-10-27",
+       "exit_session": "2024-12-31",
+       "sessions_capital_tied_up": 546,
+       "capital_tied_up": 8269.800000000001,
+       "net_pnl": 521.7550800000017,
+       "signals_skipped_no_free_slot_meanwhile": 2391,
+       "indication_only_difference_at_recorded_exit_value": 77.0
+      }
+     ],
+     "rtx_trades": [],
+     "benchmarks": {
+      "equal_weight_same_members": {
+       "first_session": "2021-06-01",
+       "last_session": "2024-12-31",
+       "sessions": 903,
+       "total_return": 0.20950580158777732,
+       "annualised_return": 0.054465767911351604,
+       "annualised_volatility": 0.19410457089259234,
+       "sharpe": 0.3705714389236892,
+       "sortino": 0.5228026254553579,
+       "max_drawdown": 0.3599585210470257,
+       "max_drawdown_peak": "2021-11-08",
+       "max_drawdown_trough": "2022-09-30",
+       "time_with_a_position": 1.0,
+       "average_fraction_invested": 1.0,
+       "total_return_after_costs": 0.2082969002368651,
+       "symbols": 100
+      },
+      "SPY": {
+       "first_session": "2021-06-01",
+       "last_session": "2024-12-31",
+       "sessions": 903,
+       "total_return": 0.3869418084577705,
+       "annualised_return": 0.09548950928121536,
+       "annualised_volatility": 0.1677325096315238,
+       "sharpe": 0.6281884434768524,
+       "sortino": 0.8930541007781294,
+       "max_drawdown": 0.25360574407067044,
+       "max_drawdown_peak": "2022-01-03",
+       "max_drawdown_trough": "2022-10-12",
+       "time_with_a_position": 1.0,
+       "average_fraction_invested": 1.0,
+       "total_return_after_costs": 0.38555555977365463,
+       "symbols": 1
+      }
+     }
+    }
+   },
+   "outcome": "FAIL"
+  }
+ }
+}
