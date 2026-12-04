@@ -22,7 +22,11 @@ def test_captions_cover_full_audio():
     assert "00:00:02,000 --> 00:00:03,000\nSIX" in srt
 
 
-def test_render_vertical_with_audio():
+import pytest
+
+
+@pytest.mark.parametrize("w,h", [(1080, 1920), (1920, 1080)])
+def test_render_with_audio(w, h):
     work = Path(tempfile.mkdtemp())
     segments = []
     for i, (size, secs) in enumerate([("1920x1080", 1.2), ("720x1280", 0.8)]):
@@ -34,11 +38,11 @@ def test_render_vertical_with_audio():
                         f"sine=frequency=440:duration={secs}", str(audio)], check=True)
         segments.append((clip, audio, f"line number {i}"))
     out = work / "out.mp4"
-    render(segments, out, work)
+    render(segments, out, work, w, h)
     probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                             "stream=width,height", "-of", "csv=p=0", str(out)],
                            capture_output=True, text=True, check=True).stdout.strip()
-    assert probe == "1080,1920"
+    assert probe == f"{w},{h}"
     assert abs(duration(out) - 2.0) < 0.25
 
 
