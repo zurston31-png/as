@@ -37,9 +37,14 @@ Optional: under **Variables**, set `SHORTS_PER_DAY` (default 5, about the most t
 ### 5. Test it
 Repo → **Actions → Daily Shorts → Run workflow**, with privacy `none`. The finished video appears under the run's **Artifacts** without being uploaded. When you like it, run with `public`. After that it runs by itself every day.
 
+## Long videos
+`.github/workflows/long.yml` makes one 8-10 minute horizontal video every 3 days (`python autoshorts.py --long`),
+using trending 4-20 minute videos in your niche. Test it with Actions → Long Videos → Run workflow, privacy `none`.
+YouTube picks the thumbnail from a frame; custom thumbnails need a verified channel (youtube.com/verify).
+
 ## Limits you can't remove
 - **Google keeps uploads private at first.** Videos uploaded through a new, unaudited Google Cloud project are locked to private. Apply for the free audit at https://support.google.com/youtube/contact/yt_api_form. Until it's approved, switch each video to public in YouTube Studio.
-- **Daily quota:** 10,000 units a day by default. One run uses about 100 for research plus about 1,600 per upload, so roughly 5 uploads a day.
+- **Daily quota:** 10,000 units a day by default. One run uses about 100 for research plus about 1,600 per upload, so roughly 6 uploads a day: 5 Shorts plus a long video on long-video days.
 - **YouTube spam rules:** channels that post lots of near-identical AI videos can be demonetized or removed. Start with 1-3 a day and check the results.
 
 ## Run locally

@@ -10,6 +10,7 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 import anthropic
@@ -38,12 +39,12 @@ def yt_token():
     return r.json()["access_token"]
 
 
-def trending(token, niche, days=14):
-    """Recent Shorts in the niche, ranked by views relative to channel size (outlier score)."""
+def trending(token, niche, days=14, long=False):
+    """Recent Shorts (or 4-20 min videos if long) in the niche, ranked by views relative to channel size (outlier score)."""
     h = {"Authorization": f"Bearer {token}"}
     since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     found = requests.get(f"{YT}/search", headers=h, timeout=30, params={
-        "part": "snippet", "q": niche, "type": "video", "videoDuration": "short",
+        "part": "snippet", "q": niche, "type": "video", "videoDuration": "medium" if long else "short",
         "order": "viewCount", "publishedAfter": since, "maxResults": 25,
     })
     found.raise_for_status()
@@ -95,6 +96,14 @@ def upload(token, path, script, privacy):
 
 # ---------- Script (Claude) ----------
 
+SHORT_RULES = """- 100-120 spoken words in 8-12 lines. The first line is the hook: a concrete, surprising detail.
+- title under 70 characters; description of 1-2 sentences ending with 3-4 hashtags including #shorts; 5-10 tags."""
+LONG_RULES = """- 1200-1500 spoken words in 50-70 lines of 1-3 sentences each (one stock clip plays per line).
+- Open with a 20-second hook that promises a specific payoff, then 4-6 sections that build on each other,
+  and end by delivering that payoff. No "smash the like button" filler.
+- title under 70 characters, curiosity-driven but accurate; description of 3-5 sentences ending with 3-4 hashtags; 10-15 tags."""
+
+
 class Line(BaseModel):
     text: str
     footage_query: str
@@ -108,21 +117,22 @@ class Script(BaseModel):
     lines: list[Line]
 
 
-def write_script(niche, videos, used_ids, recent_titles=()):
+def write_script(niche, videos, used_ids, recent_titles=(), long=False):
     pool = [v for v in videos if v["id"] not in used_ids][:12]
     if not pool:
         return None
-    prompt = f"""You write ~45-second YouTube Shorts for a channel about {niche}.
-These Shorts are breaking out right now (score = views divided by channel subscribers):
+    kind = "8-10 minute YouTube videos" if long else "~45-second YouTube Shorts"
+    rules = LONG_RULES if long else SHORT_RULES
+    prompt = f"""You write {kind} for a channel about {niche}.
+These videos are breaking out right now (score = views divided by channel subscribers):
 {json.dumps(pool, indent=1)}
 
-Pick ONE and write an original Short on the same topic or angle, not a copy of its title.
+Pick ONE and write an original video on the same topic or angle, not a copy of its title.
 The channel already posted these. Pick a clearly DIFFERENT subject from all of them (not the same object, event or fact in new words):
 {json.dumps(list(recent_titles), indent=1)}
-- 100-120 spoken words in 8-12 lines. The first line is the hook: a concrete, surprising detail.
+{rules}
 - Only state facts that are well established. Use no numbers you are unsure of.
-- footage_query: 2-4 plain words that find matching vertical stock footage on Pixabay (e.g. "galaxy stars", "sun surface").
-- title under 70 characters; description of 1-2 sentences ending with 3-4 hashtags including #shorts; 5-10 tags.
+- footage_query: 2-4 plain words that find matching stock footage on Pixabay (e.g. "galaxy stars", "sun surface").
 - source_video_id: the id of the video you picked."""
     resp = anthropic.Anthropic().messages.parse(
         model="claude-opus-5-5",
@@ -155,13 +165,14 @@ def speak(lines, out_dir):
     return asyncio.run(run())
 
 
-def find_clip(query, out_path, skip):
+def find_clip(query, out_path, skip, vertical=True):
     r = requests.get("https://pixabay.com/api/videos/", timeout=30, params={
         "key": os.environ["PIXABAY_API_KEY"], "q": query, "per_page": 20, "safesearch": "true"})
     r.raise_for_status()
+    time.sleep(0.7)  # Pixabay allows 100 requests a minute; long videos need ~60+
     hits = [h for h in r.json()["hits"] if h["id"] not in skip and h["videos"]["large"]["url"]]
-    # Pixabay has no orientation filter: prefer vertical clips, render() crops the rest
-    hits.sort(key=lambda h: h["videos"]["large"]["height"] <= h["videos"]["large"]["width"])
+    # Pixabay has no orientation filter: prefer the wanted orientation, render() crops the rest
+    hits.sort(key=lambda h: (h["videos"]["large"]["height"] > h["videos"]["large"]["width"]) != vertical)
     if not hits:
         return None
     hit = hits[0]
@@ -198,14 +209,14 @@ def ff(*args):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
 
 
-def render(segments, out_path, work):
-    """segments: [(clip_path, audio_path, text)] -> vertical 1080x1920 mp4 with burned captions."""
+def render(segments, out_path, work, w=1080, h=1920):
+    """segments: [(clip_path, audio_path, text)] -> w x h mp4 with burned captions."""
     durs = [duration(a) for _, a, _ in segments]
     parts = []
     for i, ((clip, _, _), d) in enumerate(zip(segments, durs)):
         part = work / f"part{i}.mp4"
         ff("-stream_loop", "-1", "-i", str(clip), "-t", f"{d:.3f}", "-an",
-           "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1",
+           "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},fps=30,setsar=1",
            "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(part))
         parts.append(part)
     (work / "v.txt").write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
@@ -213,7 +224,8 @@ def render(segments, out_path, work):
     ff("-f", "concat", "-safe", "0", "-i", str(work / "v.txt"), "-c", "copy", str(work / "video.mp4"))
     ff("-f", "concat", "-safe", "0", "-i", str(work / "a.txt"), "-c:a", "aac", str(work / "audio.m4a"))
     (work / "subs.srt").write_text(captions([t for _, _, t in segments], durs))
-    style = "FontName=DejaVu Sans,FontSize=16,Bold=1,Outline=3,Shadow=0,Alignment=2,MarginV=40"
+    size = 16 if h > w else 11  # landscape: smaller subtitle-style captions
+    style = f"FontName=DejaVu Sans,FontSize={size},Bold=1,Outline=3,Shadow=0,Alignment=2,MarginV=25"
     ff("-i", str(work / "video.mp4"), "-i", str(work / "audio.m4a"),
        "-vf", f"subtitles={work / 'subs.srt'}:force_style='{style}'",
        "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac",
@@ -222,8 +234,8 @@ def render(segments, out_path, work):
 
 # ---------- Main ----------
 
-def make_one(token, niche, videos, state, privacy, out_dir):
-    script = write_script(niche, videos, {p["source"] for p in state}, [p["title"] for p in state[-60:]])
+def make_one(token, niche, videos, state, privacy, out_dir, long=False):
+    script = write_script(niche, videos, {p["source"] for p in state}, [p["title"] for p in state[-60:]], long)
     if not script:
         return None
     work = Path(tempfile.mkdtemp())
@@ -232,14 +244,15 @@ def make_one(token, niche, videos, state, privacy, out_dir):
     used, credits, segments = set(), set(), []
     for i, (line, audio) in enumerate(zip(script.lines, audios)):
         clip = work / f"clip{i}.mp4"
-        who = find_clip(line.footage_query, clip, used) or find_clip(niche, clip, used)
+        who = (find_clip(line.footage_query, clip, used, not long)
+               or find_clip(niche, clip, used, not long))
         if not who:
             raise RuntimeError(f"no footage for {line.footage_query!r}")
         credits.add(who)
         segments.append((clip, audio, line.text))
     script.description += f"\n\nFootage: Pixabay ({', '.join(sorted(credits))}). Voice: AI."
     out = out_dir / f"{dt.date.today()}-{script.source_video_id}.mp4"
-    render(segments, out, work)
+    render(segments, out, work, *((1920, 1080) if long else (1080, 1920)))
     video_id = upload(token, out, script, privacy) if privacy != "none" else None
     state.append({"date": str(dt.date.today()), "source": script.source_video_id,
                   "title": script.title, "youtube_id": video_id})
@@ -255,17 +268,18 @@ def main():
     ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private", "none"],
                     help="'none' renders without uploading")
     ap.add_argument("--out", default="out")
+    ap.add_argument("--long", action="store_true", help="8-10 minute landscape video instead of a Short")
     a = ap.parse_args()
     out_dir = Path(a.out)
     out_dir.mkdir(exist_ok=True)
     state = json.loads(STATE.read_text()) if STATE.exists() else []
     token = yt_token()
-    videos = trending(token, a.niche)
+    videos = trending(token, a.niche, long=a.long)
     print("trending:", *[f"  {v['score']:>6}x  {v['title']}" for v in videos[:8]], sep="\n")
     failures = 0
     for _ in range(a.count):
         try:
-            make_one(token, a.niche, videos, state, a.privacy, out_dir)
+            make_one(token, a.niche, videos, state, a.privacy, out_dir, a.long)
         except Exception as e:  # one bad video shouldn't stop the rest
             print("failed:", e)
             failures += 1
