@@ -8,8 +8,8 @@ and the split adjustment; any failure stops the run. Databases are opened read-o
     .venv/bin/python scripts/run_strategy_a_validation.py --validate-only   # checks only
     .venv/bin/python scripts/run_strategy_a_validation.py                   # checks, then runs
 
-Writes research/strategy_validation/results/<stamp>/ (report.md, run_log.json: metrics and
-fingerprints, no market data) and data/strategy_validation/<stamp>/ (trades, signals and equity
+Writes research/strategy_validation/results/<stamp>/run_log.json (metrics and fingerprints, no
+market data) and data/strategy_validation/<stamp>/ (trades, signals and equity
 CSVs; gitignored).
 """
 
