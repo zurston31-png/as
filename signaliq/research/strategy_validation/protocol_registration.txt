@@ -1,0 +1,5 @@
+# Strategy A validation protocol, version 1: registered 2026-12-04, approved by the owner on 2026-12-04.
+# sha256 and path from signaliq/. scripts/run_strategy_a_validation.py refuses to run if any line stops matching.
+a2b40a564a8e7d27fc55f2c41e981e0eaf371a6579cf960bf1ff58ebc67d35e3  research/strategy_validation/validation_protocol.md
+18d503aa5ef8469c7128d6bb8f0842d6521daf9d2ce73021c93592b3c238320e  research/strategy_validation/validation_protocol.json
+2295fc24c83d53c7c29bdbfcfced64caf7ce4b7d5a5ff313900a2ec8409fdb34  research/strategy_validation/strategy_a_freeze.json

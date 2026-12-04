@@ -1,0 +1,63 @@
+{
+  "protocol": "Strategy A validation",
+  "version": 1,
+  "registered_on": "2026-12-04",
+  "approved_by": "owner, 2026-12-04",
+  "freeze_record": "research/strategy_validation/strategy_a_freeze.json",
+  "datasets": {
+    "primary": {
+      "name": "hybrid dataset version 3",
+      "path": "data/stage_1_1_hybrid/universe_stage.db",
+      "sha256": "7357aa5f7fb9c4efab3ff71d00f7c6714029e6a5c73a232b5980a5c4e5d2b60c"
+    },
+    "sensitivity": {
+      "name": "Stage 1.1 (version 1)",
+      "path": "data/universe_stage.db",
+      "sha256": "aca7478991c5ebe7fb64d52a8af48a162126fff6dd5a050ed89b96646aedb65c"
+    }
+  },
+  "members_from": "primary",
+  "tests": {
+    "T1": {
+      "kind": "time out-of-sample (earlier dates)",
+      "decision": "2020-01-31",
+      "history_from": "2019-01-02",
+      "period_start": "2020-02-03",
+      "period_end": "2021-05-28",
+      "untouched_period_end": "2020-07-24"
+    },
+    "T2": {
+      "kind": "universe generalisation on the original dates (not a time out-of-sample test)",
+      "decision": "2021-05-28",
+      "history_from": "2020-07-27",
+      "period_start": "2021-06-01",
+      "period_end": "2024-12-31"
+    }
+  },
+  "original_symbols": ["AAPL", "MSFT", "NVDA", "AMD", "AMZN", "META", "TSLA", "GOOGL"],
+  "benchmark_symbol": "SPY",
+  "starting_equity": 100000.0,
+  "cost_scenarios": {"base": 5.0, "worse": 10.0, "severe": 20.0},
+  "gates": {
+    "min_trades": 100,
+    "max_drawdown": 0.20,
+    "max_single_stock_share_of_net_profit": 0.25,
+    "net_profit_positive_in": ["base", "worse"],
+    "drawdown_and_concentration_scenario": "base",
+    "trade_count_scenario": "base"
+  },
+  "split_validation": {
+    "vendor_ratio_tolerance": 0.002,
+    "event_ratio_tolerance": 0.001,
+    "max_move_at_event": 0.40,
+    "exceptions": {
+      "vendor_ratio": {
+        "574": "RTX (UTX): Alpaca's adjusted close applies a 0.5 factor on 2020-04-03 that the prices contradict (split_checks verdict 'contradicted'); split_factor is 1.0 throughout",
+        "795": "PARA: Alpaca's adjusted close is unusable (ratio to the close varies about 400-fold); no split in the data, split_factor is 1.0 throughout"
+      },
+      "move_at_event": {
+        "574|2020-04-03": "RTX (UTX): Carrier and Otis spin-off and Raytheon merger; not adjusted in split_factor, close falls 41.9 %"
+      }
+    }
+  }
+}
