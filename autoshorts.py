@@ -108,7 +108,7 @@ class Script(BaseModel):
     lines: list[Line]
 
 
-def write_script(niche, videos, used_ids):
+def write_script(niche, videos, used_ids, recent_titles=()):
     pool = [v for v in videos if v["id"] not in used_ids][:12]
     if not pool:
         return None
@@ -117,6 +117,8 @@ These Shorts are breaking out right now (score = views divided by channel subscr
 {json.dumps(pool, indent=1)}
 
 Pick ONE and write an original Short on the same topic or angle, not a copy of its title.
+The channel already posted these. Pick a clearly DIFFERENT subject from all of them (not the same object, event or fact in new words):
+{json.dumps(list(recent_titles), indent=1)}
 - 100-120 spoken words in 8-12 lines. The first line is the hook: a concrete, surprising detail.
 - Only state facts that are well established. Use no numbers you are unsure of.
 - footage_query: 2-4 plain words that find matching vertical stock footage on Pixabay (e.g. "galaxy stars", "sun surface").
@@ -221,7 +223,7 @@ def render(segments, out_path, work):
 # ---------- Main ----------
 
 def make_one(token, niche, videos, state, privacy, out_dir):
-    script = write_script(niche, videos, {p["source"] for p in state})
+    script = write_script(niche, videos, {p["source"] for p in state}, [p["title"] for p in state[-60:]])
     if not script:
         return None
     work = Path(tempfile.mkdtemp())
