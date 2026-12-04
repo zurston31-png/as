@@ -16,7 +16,10 @@ signed written terms for R14, count as evidence. Not a legal opinion.
 | **R12 unadjusted daily OHLCV** | only `closeunadj`; open/high/low/volume split-adjusted; raw OHLCV "requires full imputation" | not stated on readable pages | `adjusted=false` gives bars not adjusted for splits | open/high/low/close as traded; **volume split-adjusted** |
 | **R1 delisted coverage** | active and delisted, prices from Dec 1997; `isdelisted` flag; ACTIONS has delisting dates and reasons | "36,000 active and inactive securities"; delisting fields not readable | delisted kept, `active=false`, `delisted_utc`; history from Sept 2003 | delisted kept (`delisted=1`); before 2018 EOD prices only; **no delisting-date field** |
 | **R2-R4 identity** | `permaticker` per share class; ACTIONS has ticker changes and acquirer; ticker reuse not stated | PERMNO/PERMCO, "fixed for the life of a security"; share classes not stated | CIK, composite and share-class FIGI; point-in-time tickers (ticker reuse example L); ticker-change events | ISIN/CUSIP/FIGI/CIK mapping; rename history **only from 2022-07-22**; reuse and share classes not stated |
-| **Worth a written quote?** | **yes, first**: commercial derived-product rights, raw OHLCV | **yes, as benchmark**: expect high price and restrictive terms | **yes, first**: clarify s.6.1(f) for a paid signals product | **hold**: only if the others fail |
+| **Worth a written quote?** | **yes, second**: commercial derived-product rights, raw OHLCV | **on hold, benchmark only**: expect high price and restrictive terms | **yes, first**: clarify s.6.1(f) for a paid signals product | **parked**: only if the others fail |
+
+Order decided by the owner on 2026-12-04: Massive first, Sharadar second; CRSP on hold as a
+benchmark; EODHD parked. Written, non-binding inquiries only (`quote_requests_2026-12-04.md`).
 
 ## Questions for a written quote (only after your approval to contact)
 
