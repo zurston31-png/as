@@ -9,6 +9,15 @@ A vendor's "yes" in an email is not acceptance under rules 4.7: R14 needs signed
 Keep every reply and proposed licence **verbatim, outside this public repository** (for example in
 the gitignored `data/vendor_responses/`), because pricing and draft contracts may be confidential.
 
+Each reply is classified at one of three levels; only level 3 can satisfy R14, and only if its
+terms meet the standard:
+1. a sales representative says the use should be permitted;
+2. the vendor provides the exact licence language;
+3. an authorised written agreement actually grants the rights SignalIQ needs.
+
+A reply that offers or starts a trial, account or subscription is declined and brought back for
+review. Never send from a personal mailbox.
+
 Send from SignalIQ's business address, through the contact or sales route on each vendor's own
 site. Fill in the bracketed parts; nothing else needs changing.
 
