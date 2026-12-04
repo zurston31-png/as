@@ -1,0 +1,89 @@
+revision: 4.7
+commit: ebdb9d8fca84a6c4bfa48dba56e9bf15e392006f
+verifier: research/results/phase1m/scripts/verify_package_v8.py (sha256 7b9bef36ef1cc1396dbea5a47be7b34a2b81c4ca4904cc66131a97ae62f02fb5, as archived at that commit)
+run: 2026-12-04T03:54:26Z in a separate checkout of that commit
+exit code: 0
+
+OK   ledger lists revisions 2, 3, 4, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7                                                                         ['2', '3', '4', '4.1', '4.2', '4.3', '4.4', '4.5', '4.6', '4.7']
+OK   exactly one current row (the pointer)                                                                                                     ['4.7']
+OK   every ledger row has 8 columns; the current row names verify_package_v8.py as its verifier                                                
+OK   current rules: revision 4.7, preferred candidate (NOT ACTIVE)                                                                             
+OK   manifest checksums, rationale link and package link all consistent                                                                        
+OK   superseded revision 2: manifest still matches its files                                                                                   
+OK   superseded revision 3: manifest still matches its files                                                                                   
+OK   superseded revision 4: manifest still matches its files                                                                                   
+OK   superseded revision 4.1: manifest still matches its files                                                                                 
+OK   superseded revision 4.2: manifest still matches its files                                                                                 
+OK   superseded revision 4.3: manifest still matches its files                                                                                 
+OK   superseded revision 4.4: manifest still matches its files                                                                                 
+OK   superseded revision 4.5: manifest still matches its files                                                                                 
+OK   superseded revision 4.6: manifest still matches its files                                                                                 
+OK   Form 25 review v2 regenerates byte for byte                                                                                               
+OK   Form 25 securities v2 regenerates byte for byte                                                                                           
+OK   Form 25 evidence v3 (notices, securities) regenerates byte for byte; 0 effective dates missed                                             
+OK   ended audit v3 regenerates byte for byte                                                                                                  
+OK   test set v4 regenerates byte for byte                                                                                                     
+OK   evidence audit and test set v5 regenerate byte for byte; every FAIL-class row rests on established evidence                               
+OK   R1 outcomes per field regenerate byte for byte, consistent with every D row's text                                                        
+OK   R1 reconciliation regenerates byte for byte: only the 8 leave R1, each from every denominator it was in                                   
+OK   revision 4.1: audit v2 and test set v2 regenerate byte for byte, 371 FAIL / 315 CONDITIONAL                                               {'FAIL': 371, 'CONDITIONAL': 315}
+OK   100 sample bars identical to version 1 (12f70457...)                                                                                      
+OK   sample values not tracked by git                                                                                                          
+OK   test set v5 vs v4: only PASS / FAIL texts of A7 B17 C8 D144 F32 G7 I4 differ, as the audit lists                                          {('A', 'pass_if'): 7, ('A', 'if_failed'): 2, ('B', 'pass_if'): 17, ('B', 'if_failed'): 17, ('C', 'pass_if'): 8, ('C', 'if_failed'): 8, ('D', 'pass_if'): 144, ('D', 'if_failed'): 106, ('F', 'pass_if'): 32, ('F', 'if_failed'): 32, ('G', 'pass_if'): 7, ('G', 'if_failed'): 7, ('I', 'pass_if'): 4, ('I', 'if_failed'): 4}
+OK   every FAIL-class row of v5 is core and ESTABLISHED in the audit; every not-established core row is CONDITIONAL                            
+OK   test set v4 vs v3 (revision 4.4): only the 153 D PASS texts and the 100 G sample-file names differ                                        {('D', 'pass_if'): 153, ('G', 'our_record'): 100}
+OK   686 cases; same cases, order and securities as version 2                                                                                  
+OK   by category A44 B102 C36 D153 E1 F180 G107 H59 I4                                                                                         
+OK   304 FAIL-class / 382 CONDITIONAL-class, nothing else (4.4: 363 / 323)                                                                     304
+OK   every class change vs v2 (4.1) explained: 8 D (D9); then B 17 (D12), C 8 (D13), A 2 (D14), F 32 (D15), all FAIL->CONDITIONAL              {('A', 'FAIL', 'CONDITIONAL'): 2, ('B', 'FAIL', 'CONDITIONAL'): 17, ('C', 'FAIL', 'CONDITIONAL'): 8, ('D', 'FAIL', 'CONDITIONAL'): 8, ('F', 'FAIL', 'CONDITIONAL'): 32}
+OK   the 8 D changes are exactly the conditional Form 25 matches                                                                               
+OK   D: 106 FAIL-class                                                                                                                         
+OK   the 47 are exactly the R7 rows; FAIL-class exactly the 15 whose type is established                                                       
+OK   F rules: R7 47, R8 29, R10 16, R11 88                                                                                                     
+OK   rationale table defines R1-R16                                                                                                            16
+OK   every test row names a rule defined in the rationale                                                                                      
+OK   every package hard failure cites a defined rule                                                                                           
+OK   test set: 0 active references to withdrawn rules                                                                                          []
+OK   package: 0 active references to withdrawn rules                                                                                           []
+OK   rationale names the six date fields (1, 2, 3, 3a, 4, 5)                                                                                   
+OK   package question 7 asks about all six, including the suspension date                                                                      
+OK   test-set D rows cite only fields 1, 2, 3, 3a                                                                                              ['1', '2', '3', '3a']
+OK   D rows score field 2 for 84, field 3 for 10, field 3a for 7; the 8 conditional are recorded only                                          
+OK   rationale defines the five R1 outcomes                                                                                                    
+OK   package names the five R1 outcomes                                                                                                        
+OK   evidence files: notices 12 body stored / 50 stating nothing / 41 not stored                                                               {'stored, states nothing': 50, 'listed, NOT stored': 41, 'body stored': 12}
+OK   evidence files: securities 10 stated confirmed / 2 stated conditional / 43 no date / 37 not stored / 5 n/a                                {'calculated only': 80, 'stated in a confirmed own-class notice': 10, 'not applicable': 5, 'stated, but the class match is conditional': 2}
+OK   rationale states the same notice and security counts                                                                                      
+OK   package states the same notice and security counts                                                                                        
+OK   missing notice text never counts: every scored field 3 / 3a rests on a stored, confirmed notice body                                      []
+OK   the 37 securities with notice text not stored: field 3 UNAVAILABLE, field 3a UNAVAILABLE                                                  
+OK   rationale: ACCEPTED requires no open UNAVAILABLE; EVIDENCE INCOMPLETE defined as not accepted                                             
+OK   R1 outcomes: UNAVAILABLE blocks final acceptance and is never VERIFIED; NOT APPLICABLE covers optional fields not offered                 
+OK   package: UNAVAILABLE blocks; EVIDENCE INCOMPLETE named; no non-blocking wording                                                           
+OK   test set: no D row says 'not scored'; every D row with an R1 event says presence and field 1 are core and fields 2-4 optional             
+OK   rationale's per-field outcome table equals r1_outcomes_v4                                                                                 {'present': (106, 38, 0, 9), '1 last': (106, 38, 0, 9), '2 Form': (84, 8, 52, 9), '3 effective': (10, 2, 132, 9), '3a suspension': (7, 1, 136, 9)}
+OK   7a evidence audit: R1-R16, 9 columns each: sources, single-source, missing evidence, agreement-without-support                            
+OK   7b five outcomes: R1 (core and optional rows) and R2-R16, 8 columns each                                                                  
+OK   7c: core and optional listed; optional verdicts ESTABLISHED / NOT ESTABLISHED / REJECTED; optional never blocks                           
+OK   D17 flagged as a treatment change; 93 core cases stated as open under full agreement                                                      
+OK   rule 1 of 4.6 (Disclosure.) stated in rationale section 7c and in the package                                                             
+OK   rule 2 of 4.6 (No false validation claims.) stated in rationale section 7c and in the package                                             
+OK   rule 3 of 4.6 (Core requirements cannot be relabelled.) stated in rationale section 7c and in the package                                 
+OK   4.7 changes no criteria file: the other 23 files of the 4.6 manifest (test set v5, evidence audit, ...) carried with identical checksums  
+OK   thresholds unchanged from revision 4.4 (R1-R5, R16 100%; R7 0 errors; R9 1%; R10 3%; R13 0.5% / 2%)                                       []
+OK   4.7 changes no criteria: rationale sections 1-8 equal 4.6's apart from the section letters 0a -> 0b                                       
+OK   D4 test reproduces its 7 worked examples                                                                                                  
+OK   tamper test (preferred candidate (NOT ACTIVE)): the copy's single current row has this status                                             
+OK   tamper test (preferred candidate (NOT ACTIVE)): the untouched copy verifies                                                               []
+OK   tamper test (preferred candidate (NOT ACTIVE)): changing each covered file is caught (26 of 26)                                           
+OK   tamper test (preferred candidate (NOT ACTIVE)): a package pointing at another rationale is caught (the tampering changed it)              ['checksum differs: research/plans/provider_evaluation_plan_v8.md', "the package names ['acceptance_threshold_rationale_r4_6.md'], the pointer acceptance_threshold_rationale_r4_7.md"]
+OK   tamper test (preferred candidate (NOT ACTIVE)): two current rows in the ledger is caught (the tampering changed it)                       
+OK   tamper test (preferred candidate (NOT ACTIVE)): no current row in the ledger is caught (the tampering changed it)                         
+OK   tamper test (ACTIVE): the copy's single current row has this status                                                                       
+OK   tamper test (ACTIVE): the untouched copy verifies                                                                                         []
+OK   tamper test (ACTIVE): changing each covered file is caught (26 of 26)                                                                     
+OK   tamper test (ACTIVE): a package pointing at another rationale is caught (the tampering changed it)                                        ['checksum differs: research/plans/provider_evaluation_plan_v8.md', "the package names ['acceptance_threshold_rationale_r4_6.md'], the pointer acceptance_threshold_rationale_r4_7.md"]
+OK   tamper test (ACTIVE): two current rows in the ledger is caught (the tampering changed it)                                                 
+OK   tamper test (ACTIVE): no current row in the ledger is caught (the tampering changed it)                                                   
+
+81 of 81 checks passed
