@@ -250,11 +250,12 @@ def main() -> int:
             if run_name == "primary":
                 out[run_name]["original_8"] = group_profile(base, original)
                 out[run_name]["other_92"] = group_profile(base, set(everyone) - original)
-                sessions = [p.session for p in frozen["base"].equity]
-                ew = equal_weight_values(bars, sessions, equity)
-                check = harness.buy_and_hold(bars, sessions, equity, 0.0)["total_return"]
-                assert abs(ew[sessions[-1]] / equity - 1.0 - check) < 1e-9, "equal weight differs"
-                out[run_name]["regimes"] = regimes(frozen["base"], data.bars["SPY"], ew)
+            # Regimes for both universes; the equal-weight basket is the run's own stocks.
+            sessions = [p.session for p in frozen["base"].equity]
+            ew = equal_weight_values(bars, sessions, equity)
+            check = harness.buy_and_hold(bars, sessions, equity, 0.0)["total_return"]
+            assert abs(ew[sessions[-1]] / equity - 1.0 - check) < 1e-9, "equal weight differs"
+            out[run_name]["regimes"] = regimes(frozen["base"], data.bars["SPY"], ew)
         report["tests"][name] = out
 
     OUT.mkdir(parents=True, exist_ok=True)
