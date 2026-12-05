@@ -9,7 +9,8 @@ checks every fingerprint against the run log), then measures:
 3. TWTR delisting sensitivity (SEPARATELY LABELLED): a copy of the frozen simulator with one
    added rule, built by patching its source at one anchor, so the change is exactly that rule;
 4. what dividend data exists (accounting check only; nothing is added to either side);
-5. results by market regime (SPY above or below its 200-session average) and by calendar year.
+5. results by market regime (SPY above or below its 200-session average) and by calendar year,
+   against SPY, the equal-weight basket, and both held at Strategy A's own invested fraction.
 
     .venv/bin/python scripts/diagnose_strategy_a.py
 
@@ -101,28 +102,62 @@ def compound(returns: list[float]) -> float:
     return math.prod(1.0 + r for r in returns) - 1.0
 
 
-def regimes(result, spy: list) -> dict:
-    """Daily returns grouped by the SPY regime known at the previous close, and by year."""
+def equal_weight_values(bars: dict, sessions: list[date], equity: float) -> dict[date, float]:
+    """Daily value of the harness's equal-weight benchmark (same construction, no costs)."""
+    windows = {
+        s: [b for b in items if sessions[0] <= b.session <= sessions[-1]]
+        for s, items in bars.items()
+    }
+    windows = {s: w for s, w in windows.items() if w}
+    allocation = equity / len(windows)
+    close_on = {s: {b.session: b.close for b in w} for s, w in windows.items()}
+    last: dict[str, float] = {}
+    values = {}
+    for day in sessions:
+        for s in windows:
+            if day in close_on[s]:
+                last[s] = close_on[s][day]
+        held = math.fsum(allocation / windows[s][0].open * last[s] for s in last)
+        values[day] = held + allocation * sum(1 for w in windows.values() if w[0].session > day)
+    return values
+
+
+def regimes(result, spy: list, ew: dict[date, float]) -> dict:
+    """Daily returns grouped by the SPY regime known at the previous close, and by year.
+
+    "Exposure-matched" benchmarks hold SPY (or the equal-weight basket) at Strategy A's own
+    invested fraction from the previous close, the rest in cash: the return of the same exposure
+    without Strategy A's stock selection.
+    """
     closes = [b.close for b in spy]
     average = dict(zip((b.session for b in spy), sma(closes, 200), strict=True))
     spy_close = {b.session: b.close for b in spy}
-    curve = result.equity
+    names = (
+        "strategy",
+        "spy",
+        "equal_weight",
+        "spy_exposure_matched",
+        "equal_weight_exposure_matched",
+    )
     groups: dict[str, dict[str, list[float]]] = {}
-    for before, now in pairwise(curve):
+    for before, now in pairwise(result.equity):
         trend = average.get(before.session)
         regime = (
             "unknown" if trend is None else ("up" if spy_close[before.session] > trend else "down")
         )
-        for key in (f"spy_{regime}", f"year_{now.session.year}"):
-            group = groups.setdefault(key, {"strategy": [], "spy": [], "invested": []})
-            group["strategy"].append(now.equity / before.equity - 1.0)
-            group["spy"].append(spy_close[now.session] / spy_close[before.session] - 1.0)
-            group["invested"].append(before.positions_value / before.equity)
+        invested = before.positions_value / before.equity
+        spy_r = spy_close[now.session] / spy_close[before.session] - 1.0
+        ew_r = ew[now.session] / ew[before.session] - 1.0
+        daily = (now.equity / before.equity - 1.0, spy_r, ew_r, invested * spy_r, invested * ew_r)
+        for key in (f"spy_{regime}", f"year_{now.session.year}", "whole_period"):
+            group = groups.setdefault(key, {name: [] for name in (*names, "invested")})
+            for name, value in zip(names, daily, strict=True):
+                group[name].append(value)
+            group["invested"].append(invested)
     return {
         key: {
             "sessions": len(g["strategy"]),
-            "strategy_return": compound(g["strategy"]),
-            "spy_return": compound(g["spy"]),
+            **{f"{name}_return": compound(g[name]) for name in names},
             "average_invested": sum(g["invested"]) / len(g["invested"]),
         }
         for key, g in sorted(groups.items())
@@ -215,7 +250,11 @@ def main() -> int:
             if run_name == "primary":
                 out[run_name]["original_8"] = group_profile(base, original)
                 out[run_name]["other_92"] = group_profile(base, set(everyone) - original)
-                out[run_name]["regimes"] = regimes(frozen["base"], data.bars["SPY"])
+                sessions = [p.session for p in frozen["base"].equity]
+                ew = equal_weight_values(bars, sessions, equity)
+                check = harness.buy_and_hold(bars, sessions, equity, 0.0)["total_return"]
+                assert abs(ew[sessions[-1]] / equity - 1.0 - check) < 1e-9, "equal weight differs"
+                out[run_name]["regimes"] = regimes(frozen["base"], data.bars["SPY"], ew)
         report["tests"][name] = out
 
     OUT.mkdir(parents=True, exist_ok=True)
