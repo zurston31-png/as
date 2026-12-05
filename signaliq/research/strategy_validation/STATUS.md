@@ -22,6 +22,9 @@
 
 ## Project split
 
-- **SignalIQ Research:** trustworthy scanner, historical research, transparent reporting and
-  data-validation infrastructure. Customer discovery comes before heavy investment in building it.
+- **SignalIQ Research (primary project):** historical screening, transparent rankings, market and
+  sector research, reproducible performance analysis, honest risk and benchmark comparisons.
+  Demand is validated with potential users before more code is written.
+- **No new strategy ("Strategy B") without a registered method.** First a genuine research
+  question, then a hypothesis, then a registered evaluation method, and only then a test.
 - **Strategy A:** archived as above.
