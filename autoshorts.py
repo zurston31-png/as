@@ -98,15 +98,21 @@ def upload(token, path, script, privacy):
 
 SHORT_RULES = """- 100-120 spoken words in 8-12 lines. The first line is the hook: a concrete, surprising detail.
 - title under 70 characters; description of 1-2 sentences ending with 3-4 hashtags including #shorts; 5-10 tags."""
-LONG_RULES = """- 1200-1500 spoken words in 50-70 lines of 1-3 sentences each (one stock clip plays per line).
-- Open with a 20-second hook that promises a specific payoff, then 4-6 sections that build on each other,
-  and end by delivering that payoff. No "smash the like button" filler.
-- title under 70 characters, curiosity-driven but accurate; description of 3-5 sentences ending with 3-4 hashtags; 10-15 tags."""
+LONG_RULES = """- A deep-dive compilation, like "14 Minutes of Mind-Blowing Space Facts" or
+  "Everything You Want to Know About Planets": one broad theme told in 5-7 chapters.
+- 1900-2300 spoken words in 70-100 lines of 1-3 sentences each (one stock clip plays per line).
+- The first line opens a short "Intro" chapter with a hook; every chapter is a self-contained mystery or
+  fact that rewards watching; end on the most surprising one. No "smash the like button" filler.
+- chapter: on the FIRST line of each chapter set a short chapter name (e.g. "What Is a Black Hole?");
+  leave it "" on every other line. The first line's chapter must be "Intro".
+- title under 70 characters in that compilation style, accurate; description of 3-5 sentences ending
+  with 3-4 hashtags (chapter timestamps are added automatically); 10-15 tags."""
 
 
 class Line(BaseModel):
     text: str
     footage_query: str
+    chapter: str = ""
 
 
 class Script(BaseModel):
@@ -205,6 +211,16 @@ def captions(lines, durations, words_per_caption=4):
     return "\n".join(out)
 
 
+def chapter_list(lines, durations):
+    """YouTube chapter timestamps ("0:00 Intro") from each chapter's first line."""
+    out, t = [], 0.0
+    for line, d in zip(lines, durations):
+        if line.chapter:
+            out.append(f"{int(t // 60)}:{int(t % 60):02} {line.chapter}")
+        t += d
+    return "\n".join(out)
+
+
 def ff(*args):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
 
@@ -250,6 +266,8 @@ def make_one(token, niche, videos, state, privacy, out_dir, long=False):
             raise RuntimeError(f"no footage for {line.footage_query!r}")
         credits.add(who)
         segments.append((clip, audio, line.text))
+    if long:
+        script.description += "\n\n" + chapter_list(script.lines, [duration(a) for a in audios])
     script.description += f"\n\nFootage: Pixabay ({', '.join(sorted(credits))}). Voice: AI."
     out = out_dir / f"{dt.date.today()}-{script.source_video_id}.mp4"
     render(segments, out, work, *((1920, 1080) if long else (1080, 1920)))

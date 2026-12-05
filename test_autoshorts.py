@@ -62,3 +62,10 @@ def test_speak_falls_back_when_a_voice_returns_no_audio(monkeypatch):
     monkeypatch.setattr(edge_tts, "Communicate", FakeCommunicate)
     paths = autoshorts.speak(["hello"], Path(tempfile.mkdtemp()))
     assert paths[0].read_bytes() == b"mp3"
+
+
+def test_chapter_list_uses_audio_time():
+    from autoshorts import Line, chapter_list
+    lines = [Line(text="a", footage_query="x", chapter="Intro"), Line(text="b", footage_query="x"),
+             Line(text="c", footage_query="x", chapter="Black Holes")]
+    assert chapter_list(lines, [30, 45.5, 10]) == "0:00 Intro\n1:15 Black Holes"
