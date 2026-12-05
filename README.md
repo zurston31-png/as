@@ -38,7 +38,7 @@ Optional: under **Variables**, set `SHORTS_PER_DAY` (default 5, about the most t
 Repo → **Actions → Daily Shorts → Run workflow**, with privacy `none`. The finished video appears under the run's **Artifacts** without being uploaded. When you like it, run with `public`. After that it runs by itself every day.
 
 ## Long videos
-`.github/workflows/long.yml` makes one 8-10 minute horizontal video every 3 days (`python autoshorts.py --long`),
+`.github/workflows/long.yml` makes one 12-15 minute horizontal video every 2 days (`python autoshorts.py --long`),
 using trending 4-20 minute videos in your niche. Test it with Actions → Long Videos → Run workflow, privacy `none`.
 YouTube picks the thumbnail from a frame; custom thumbnails need a verified channel (youtube.com/verify).
 
