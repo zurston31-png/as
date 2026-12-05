@@ -40,15 +40,18 @@ def yt_token():
 
 
 def trending(token, niche, days=14, long=False):
-    """Recent Shorts (or 4-20 min videos if long) in the niche, ranked by views relative to channel size (outlier score)."""
+    """Recent Shorts (or 4 min+ videos if long) in the niche, ranked by views relative to channel size (outlier score)."""
     h = {"Authorization": f"Bearer {token}"}
     since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    found = requests.get(f"{YT}/search", headers=h, timeout=30, params={
-        "part": "snippet", "q": niche, "type": "video", "videoDuration": "medium" if long else "short",
-        "order": "viewCount", "publishedAfter": since, "maxResults": 25,
-    })
-    found.raise_for_status()
-    items = found.json()["items"]
+    items = []
+    # each search costs 100 quota units; long days also spend ~9,600 on uploads, so stay at 2 searches
+    for length in (["medium", "long"] if long else ["short"]):  # medium = 4-20 min, long = 20 min+
+        found = requests.get(f"{YT}/search", headers=h, timeout=30, params={
+            "part": "snippet", "q": niche, "type": "video", "videoDuration": length,
+            "order": "viewCount", "publishedAfter": since, "maxResults": 25,
+        })
+        found.raise_for_status()
+        items += found.json()["items"]
     if not items:
         return []
     ids = ",".join(i["id"]["videoId"] for i in items)
@@ -292,7 +295,7 @@ def main():
     out_dir.mkdir(exist_ok=True)
     state = json.loads(STATE.read_text()) if STATE.exists() else []
     token = yt_token()
-    videos = trending(token, a.niche, long=a.long)
+    videos = trending(token, a.niche, days=30 if a.long else 14, long=a.long)  # long videos trend slower
     print("trending:", *[f"  {v['score']:>6}x  {v['title']}" for v in videos[:8]], sep="\n")
     failures = 0
     for _ in range(a.count):
