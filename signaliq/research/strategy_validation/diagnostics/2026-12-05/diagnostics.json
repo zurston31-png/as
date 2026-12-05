@@ -6,7 +6,7 @@
    "freeze record: PASS (Strategy A 1.0, parameters 4860ad7f29baad04, code 5465885)",
    "self-test: PASS (14 tampers)"
   ],
-  "git_commit": "dc8dfed834ce998ecae52a4af3b65b88d20b4cce",
+  "git_commit": "6fd533d9faae75e522ec9d5461c604263ec15d05",
   "dataset_sha256": {
    "primary": "7357aa5f7fb9c4efab3ff71d00f7c6714029e6a5c73a232b5980a5c4e5d2b60c",
    "sensitivity": "aca7478991c5ebe7fb64d52a8af48a162126fff6dd5a050ed89b96646aedb65c"
@@ -781,24 +781,45 @@
       "sessions": 62,
       "strategy_return": -0.008868100417565805,
       "spy_return": 0.11500674873115169,
+      "equal_weight_return": 0.12250070251723466,
+      "spy_exposure_matched_return": 0.038785031923801006,
+      "equal_weight_exposure_matched_return": 0.04132991133822794,
       "average_invested": 0.1349715374838284
      },
      "spy_up": {
       "sessions": 271,
       "strategy_return": 0.08849965010349714,
       "spy_return": 0.16268584779937934,
+      "equal_weight_return": 0.2513079973546726,
+      "spy_exposure_matched_return": 0.07847124543662476,
+      "equal_weight_exposure_matched_return": 0.10083392787982914,
       "average_invested": 0.4214522631104052
+     },
+     "whole_period": {
+      "sessions": 333,
+      "strategy_return": 0.0788467259018959,
+      "spy_return": 0.29640256695051037,
+      "equal_weight_return": 0.40459410609605184,
+      "spy_exposure_matched_return": 0.1202997871197844,
+      "equal_weight_exposure_matched_return": 0.146331296517213,
+      "average_invested": 0.36811350939014165
      },
      "year_2020": {
       "sessions": 231,
       "strategy_return": 0.041982684897397204,
       "spy_return": 0.1546649389115129,
+      "equal_weight_return": 0.26989887311020344,
+      "spy_exposure_matched_return": 0.06892012048917695,
+      "equal_weight_exposure_matched_return": 0.10448965572361346,
       "average_invested": 0.3170312275154043
      },
      "year_2021": {
       "sessions": 102,
       "strategy_return": 0.035378746248676096,
       "spy_return": 0.12275217100868452,
+      "equal_weight_return": 0.10606768447314008,
+      "spy_exposure_matched_return": 0.04806689072996084,
+      "equal_weight_exposure_matched_return": 0.03788323464757837,
       "average_invested": 0.48379985363587036
      }
     }
@@ -1498,6 +1519,53 @@
         "passed": false
        }
       }
+     }
+    },
+    "regimes": {
+     "spy_down": {
+      "sessions": 62,
+      "strategy_return": -0.015453500869263115,
+      "spy_return": 0.11500674873115169,
+      "equal_weight_return": 0.10524178386967975,
+      "spy_exposure_matched_return": 0.036451976997239566,
+      "equal_weight_exposure_matched_return": 0.037834131066925236,
+      "average_invested": 0.12108529861490291
+     },
+     "spy_up": {
+      "sessions": 271,
+      "strategy_return": 0.10204341290242591,
+      "spy_return": 0.16268584779937934,
+      "equal_weight_return": 0.21739928900996963,
+      "spy_exposure_matched_return": 0.07808381848089141,
+      "equal_weight_exposure_matched_return": 0.09149058856606729,
+      "average_invested": 0.41789046175873135
+     },
+     "whole_period": {
+      "sessions": 333,
+      "strategy_return": 0.08501298406317281,
+      "spy_return": 0.29640256695051037,
+      "equal_weight_return": 0.3455205618670587,
+      "spy_exposure_matched_return": 0.11738210503325108,
+      "equal_weight_exposure_matched_return": 0.13278618655218888,
+      "average_invested": 0.3626294403926132
+     },
+     "year_2020": {
+      "sessions": 231,
+      "strategy_return": 0.04868758563129649,
+      "spy_return": 0.1546649389115129,
+      "equal_weight_return": 0.2032768742816926,
+      "spy_exposure_matched_return": 0.06301057271288601,
+      "equal_weight_exposure_matched_return": 0.08109703914822286,
+      "average_invested": 0.30971784060679963
+     },
+     "year_2021": {
+      "sessions": 102,
+      "strategy_return": 0.03463891337095193,
+      "spy_return": 0.12275217100868452,
+      "equal_weight_return": 0.11821359707447332,
+      "spy_exposure_matched_return": 0.05114862797799269,
+      "equal_weight_exposure_matched_return": 0.04781175558920259,
+      "average_invested": 0.4824586516722497
      }
     }
    }
@@ -2769,36 +2837,63 @@
       "sessions": 239,
       "strategy_return": 0.045806632599927566,
       "spy_return": 0.07852432446001067,
+      "equal_weight_return": 0.07257331837405201,
+      "spy_exposure_matched_return": 0.02359145106301952,
+      "equal_weight_exposure_matched_return": 0.012481462616995564,
       "average_invested": 0.391301376509629
      },
      "spy_up": {
       "sessions": 663,
       "strategy_return": 0.26357712301153846,
       "spy_return": 0.2948487206646866,
+      "equal_weight_return": 0.13428920415294,
+      "spy_exposure_matched_return": 0.084354864126446,
+      "equal_weight_exposure_matched_return": -0.009971278197818734,
       "average_invested": 0.4970084536207947
+     },
+     "whole_period": {
+      "sessions": 902,
+      "strategy_return": 0.3214573360469992,
+      "spy_return": 0.39652584173278993,
+      "equal_weight_return": 0.21660833569417837,
+      "spy_exposure_matched_return": 0.10993636883843139,
+      "equal_weight_exposure_matched_return": 0.0023857282831070137,
+      "average_invested": 0.4689995939427808
      },
      "year_2021": {
       "sessions": 149,
       "strategy_return": 0.05940485201231205,
       "spy_return": 0.13174637214954754,
+      "equal_weight_return": 0.038328291078225885,
+      "spy_exposure_matched_return": 0.06694137383598009,
+      "equal_weight_exposure_matched_return": 0.013289959900839365,
       "average_invested": 0.5394791108327882
      },
      "year_2022": {
       "sessions": 251,
       "strategy_return": -0.0027351841755022255,
       "spy_return": -0.1948164055920495,
+      "equal_weight_return": -0.2623873334037605,
+      "spy_exposure_matched_return": -0.1261979793486574,
+      "equal_weight_exposure_matched_return": -0.17636443235921484,
       "average_invested": 0.43012219413187147
      },
      "year_2023": {
       "sessions": 250,
       "strategy_return": 0.12660179344997302,
       "spy_return": 0.24286797583871556,
+      "equal_weight_return": 0.2801725637883896,
+      "spy_exposure_matched_return": 0.09201099430262372,
+      "equal_weight_exposure_matched_return": 0.10874220407914015,
       "average_invested": 0.45966116324934386
      },
      "year_2024": {
       "sessions": 252,
       "strategy_return": 0.11022308455410301,
       "spy_return": 0.23304790557741195,
+      "equal_weight_return": 0.24084981172736097,
+      "spy_exposure_matched_return": 0.09022834706884031,
+      "equal_weight_exposure_matched_return": 0.08326687505081831,
       "average_invested": 0.47531462175740913
      }
     }
@@ -4036,6 +4131,71 @@
         "passed": false
        }
       }
+     }
+    },
+    "regimes": {
+     "spy_down": {
+      "sessions": 239,
+      "strategy_return": 0.019187488787381968,
+      "spy_return": 0.07852432446001067,
+      "equal_weight_return": 0.07452170374713218,
+      "spy_exposure_matched_return": 0.02296447820231773,
+      "equal_weight_exposure_matched_return": 0.008122877796618022,
+      "average_invested": 0.3909081719927308
+     },
+     "spy_up": {
+      "sessions": 663,
+      "strategy_return": 0.09702992417830258,
+      "spy_return": 0.2948487206646866,
+      "equal_weight_return": 0.026510508036241553,
+      "spy_exposure_matched_return": 0.06553342023069186,
+      "equal_weight_exposure_matched_return": -0.07364111913818316,
+      "average_invested": 0.48557861679655456
+     },
+     "whole_period": {
+      "sessions": 902,
+      "strategy_return": 0.11807917354789432,
+      "spy_return": 0.39652584173278993,
+      "equal_weight_return": 0.10300782000943776,
+      "spy_exposure_matched_return": 0.09000283923342245,
+      "equal_weight_exposure_matched_return": -0.06611641915313105,
+      "average_invested": 0.4604940976079583
+     },
+     "year_2021": {
+      "sessions": 149,
+      "strategy_return": 0.034041090950148734,
+      "spy_return": 0.13174637214954754,
+      "equal_weight_return": 0.00524130093123909,
+      "spy_exposure_matched_return": 0.059423235393158746,
+      "equal_weight_exposure_matched_return": -0.009498795791084369,
+      "average_invested": 0.5237780015030497
+     },
+     "year_2022": {
+      "sessions": 251,
+      "strategy_return": -0.00971152770547612,
+      "spy_return": -0.1948164055920495,
+      "equal_weight_return": -0.23601887153081014,
+      "spy_exposure_matched_return": -0.12770577638679725,
+      "equal_weight_exposure_matched_return": -0.1665003114460195,
+      "average_invested": 0.43059336901216283
+     },
+     "year_2023": {
+      "sessions": 250,
+      "strategy_return": 0.03913972856596293,
+      "spy_return": 0.24286797583871556,
+      "equal_weight_return": 0.21307595134349033,
+      "spy_exposure_matched_return": 0.08108203100273892,
+      "equal_weight_exposure_matched_return": 0.06897821838244655,
+      "average_invested": 0.44700525428286064
+     },
+     "year_2024": {
+      "sessions": 252,
+      "strategy_return": 0.0507492484210621,
+      "spy_return": 0.23304790557741195,
+      "equal_weight_return": 0.18396167340392888,
+      "spy_exposure_matched_return": 0.09102949137227401,
+      "equal_weight_exposure_matched_return": 0.058189466319523486,
+      "average_invested": 0.46624009772085684
      }
     }
    }

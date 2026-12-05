@@ -88,26 +88,57 @@ hide an edge, and it does not explain the failure.
 - Correcting this needs dividend data that is not in the container (an external request, not
   authorised). Until then, read the benchmark comparisons as favouring Strategy A slightly.
 
-## 5. Market regimes (base costs; SPY regime known at the previous close)
+## 5. Market regimes: risk management or stock selection? (base costs)
 
-| Period | Sessions | Strategy A | SPY | Strategy A average invested |
-| --- | --- | --- | --- | --- |
-| T1, SPY below its 200-session average | 62 | −0.9 % | +11.5 % | 14 % |
-| T1, SPY above | 271 | +8.8 % | +16.3 % | 42 % |
-| T1, 2020 (from 3 Feb) | 231 | +4.2 % | +15.5 % | 32 % |
-| T1, 2021 (to 28 May) | 102 | +3.5 % | +12.3 % | 48 % |
-| T2, SPY below its 200-session average | 239 | +4.6 % | +7.9 % | 39 % |
-| T2, SPY above | 663 | +26.4 % | +29.5 % | 50 % |
-| T2, 2021 (from 1 Jun) | 149 | +5.9 % | +13.2 % | 54 % |
-| **T2, 2022** | 251 | **−0.3 %** | **−19.5 %** | 43 % |
-| T2, 2023 | 250 | +12.7 % | +24.3 % | 46 % |
-| T2, 2024 | 252 | +11.0 % | +23.3 % | 48 % |
+The regime is SPY above or below its 200-session average, as known at the previous close. Each
+row compares Strategy A with:
+
+- SPY and the equal-weight basket of the run's own stocks;
+- the same two benchmarks **exposure-matched**: held each day at Strategy A's own invested
+  fraction from the previous close, the rest in cash.
+
+The exposure-matched benchmarks show what the same amount of market exposure would have earned
+without Strategy A's stock selection.
+
+**T1, time out-of-sample (100 stocks)**
+
+| Period | Sessions | Strategy A | SPY | Equal weight | SPY, matched | Equal weight, matched | Invested |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| SPY below average | 62 | −0.9 % | +11.5 % | +12.3 % | +3.9 % | +4.1 % | 13 % |
+| SPY above average | 271 | +8.8 % | +16.3 % | +25.1 % | +7.8 % | +10.1 % | 42 % |
+| Whole test | 333 | +7.9 % | +29.6 % | +40.5 % | **+12.0 %** | +14.6 % | 37 % |
+
+**T2 without the 8 original stocks (92 stocks; the cleanest view of selection)**
+
+| Period | Sessions | Strategy A | SPY | Equal weight | SPY, matched | Equal weight, matched | Invested |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2021 (from 1 Jun) | 149 | +3.4 % | +13.2 % | +0.5 % | +5.9 % | −0.9 % | 52 % |
+| **2022** | 251 | **−1.0 %** | −19.5 % | −23.6 % | **−12.8 %** | −16.7 % | 43 % |
+| 2023 | 250 | +3.9 % | +24.3 % | +21.3 % | +8.1 % | +6.9 % | 45 % |
+| 2024 | 252 | +5.1 % | +23.3 % | +18.4 % | +9.1 % | +5.8 % | 47 % |
+| Whole test | 902 | +11.8 % | +39.7 % | +10.3 % | **+9.0 %** | −6.6 % | 46 % |
+
+**T2 with all 100 stocks:** Strategy A +32.1 % against exposure-matched SPY +11.0 % and
+exposure-matched equal weight +0.2 %. Against exposure-matched SPY, year by year:
+
+- 2021: +5.9 % against +6.7 %;
+- 2022: −0.3 % against −12.6 %;
+- 2023: +12.7 % against +9.2 %;
+- 2024: +11.0 % against +9.0 %.
+
+Those wins in 2023 and 2024 include the hand-picked stocks.
 
 **Finding:**
 
-- Strategy A trailed SPY in every period except 2022, when it stayed roughly flat while SPY fell
-  19.5 %.
-- Its one clear strength is avoiding a bear market. That comes mostly from being half in cash,
-  not from picking stocks.
-- In the 2020 crash and rebound it missed the recovery: −0.9 % against SPY's +11.5 % on the days
-  after SPY had fallen below its average.
+- **Correction to an earlier statement.** The 2022 result was **not** mainly from holding cash.
+  SPY held at Strategy A's own exposure lost 12.6 % (12.8 % for the 92-stock run), while Strategy A
+  was roughly flat. Its trend rules kept it in the few stocks that were still rising.
+- **Outside 2022, without the hand-picked stocks, its selection lost value.** Strategy A trailed
+  exposure-matched SPY in 2021, 2023 and 2024. Over the whole test it beat exposure-matched SPY by
+  only 2.8 points, all of it from 2022.
+- **In the time out-of-sample test (T1) it lost value throughout.** It made +7.9 % against +12.0 %
+  for exposure-matched SPY. In the 2020 crash and rebound it missed the recovery: −0.9 % against
+  +3.9 % for exposure-matched SPY on the days SPY was below its average.
+- Its possible value as risk management rests on **one** bear market (2022), and the other
+  downturn in the data (2020) does not confirm it. One episode is not evidence of a repeatable
+  effect. It would need its own pre-registered hypothesis and test.
