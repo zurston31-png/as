@@ -2,7 +2,7 @@ name: Long Videos
 
 on:
   schedule:
-    - cron: "43 19 */3 * *"  # every 3rd day 19:43 UTC
+    - cron: "43 19 */2 * *"  # every 2nd day 19:43 UTC
   workflow_dispatch:
     inputs:
       count:
