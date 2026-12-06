@@ -89,7 +89,8 @@ def upload(token, path, script, privacy):
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
                  "X-Upload-Content-Type": "video/mp4"},
         data=json.dumps(meta), timeout=60)
-    start.raise_for_status()
+    if not start.ok:  # YouTube's body names the reason (uploadLimitExceeded, quotaExceeded, invalid title...)
+        raise RuntimeError(f"YouTube rejected upload: {start.status_code} {start.text[:500]}")
     with open(path, "rb") as f:
         done = requests.put(start.headers["Location"], data=f, timeout=600,
                             headers={"Content-Type": "video/mp4"})
