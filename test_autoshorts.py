@@ -60,6 +60,7 @@ def test_speak_falls_back_when_a_voice_returns_no_audio(monkeypatch):
             Path(path).write_bytes(b"mp3")
 
     monkeypatch.setattr(edge_tts, "Communicate", FakeCommunicate)
+    monkeypatch.delenv("ELEVENLABS_API_KEY", raising=False)
     paths = autoshorts.speak(["hello"], Path(tempfile.mkdtemp()))
     assert paths[0].read_bytes() == b"mp3"
 
@@ -69,3 +70,11 @@ def test_chapter_list_uses_audio_time():
     lines = [Line(text="a", footage_query="x", chapter="Intro"), Line(text="b", footage_query="x"),
              Line(text="c", footage_query="x", chapter="Black Holes")]
     assert chapter_list(lines, [30, 45.5, 10]) == "0:00 Intro\n1:15 Black Holes"
+
+
+def test_speak_uses_free_voice_when_elevenlabs_fails(monkeypatch):
+    import autoshorts
+    monkeypatch.setenv("ELEVENLABS_API_KEY", "k")
+    monkeypatch.setattr(autoshorts, "speak_elevenlabs", lambda *a: (_ for _ in ()).throw(RuntimeError("401")))
+    monkeypatch.setattr(autoshorts, "speak_edge", lambda lines, d: ["edge"])
+    assert autoshorts.speak(["hi"], Path(".")) == ["edge"]

@@ -156,7 +156,35 @@ The channel already posted these. Pick a clearly DIFFERENT subject from all of t
 
 # ---------- Voice, footage, render ----------
 
+ELEVEN_VOICE = os.environ.get("ELEVENLABS_VOICE_ID", "").strip() or "fjnwTZkKtQOJaYzGLa6n"
+
+
 def speak(lines, out_dir):
+    """ElevenLabs when ELEVENLABS_API_KEY is set; free edge-tts for the whole video if it's missing or fails."""
+    if os.environ.get("ELEVENLABS_API_KEY", "").strip():
+        try:
+            return speak_elevenlabs(lines, out_dir)
+        except Exception as e:  # e.g. credits used up: keep making videos with the free voice
+            print("ElevenLabs failed, using free voice:", e)
+    return speak_edge(lines, out_dir)
+
+
+def speak_elevenlabs(lines, out_dir):
+    paths = []
+    for i, line in enumerate(lines):
+        r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVEN_VOICE}",
+                          params={"output_format": "mp3_44100_128"}, timeout=120,
+                          headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"].strip()},
+                          json={"text": line, "model_id": "eleven_multilingual_v2"})
+        if not r.ok:
+            raise RuntimeError(f"{r.status_code} {r.text[:300]}")
+        p = out_dir / f"line{i}.mp3"
+        p.write_bytes(r.content)
+        paths.append(p)
+    return paths
+
+
+def speak_edge(lines, out_dir):
     async def run():
         paths = []
         for i, line in enumerate(lines):
