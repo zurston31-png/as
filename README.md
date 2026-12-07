@@ -62,3 +62,7 @@ python tubeiq.py keyword "space facts"    # 0-100 demand vs competition score + 
 python tubeiq.py seo VIDEO_ID             # SEO checklist and score
 python tubeiq.py channel CHANNEL_ID       # channel stats + best recent uploads
 ```
+
+### TubeIQ website
+`docs/index.html` is the same tool as a web page. Host it free: repo **Settings → Pages → Deploy from branch → main, /docs**.
+Visitors paste their own YouTube Data API key (kept in their browser).

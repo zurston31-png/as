@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TubeIQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a creator's working tool, direct and quick.
+   IDEA: a video player's control deck: red record light, dark screen.
+   PICTURE: the live result board is the picture.
+   COLOUR and TYPE: near-black screen, white, YouTube-ish red accent; Inter Tight.
+   LAYOUT: brand bar, tool tabs, form, results board; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#5d5d5d,#a5a5a5);--card:light-dark(#f4f4f4,#1c1c1e);--red:#e62117;--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:auto}
+header{background:#0f0f10;color:#fff}
+header .band{display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+h1 i{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--red);margin-right:.25em;box-shadow:0 0 18px var(--red)}
+header p{margin:8px 0 0;color:#bbb;max-width:60ch}
+.key{display:flex;gap:8px;flex-wrap:wrap}
+input,select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid light-dark(#ccc,#3a3a3c);padding:0 14px;background:var(--bg);color:var(--ink)}
+header input{background:#1c1c1e;color:#fff;border-color:#3a3a3c;width:min(320px,100%)}
+button{background:var(--red);color:#fff;border:0;font-weight:700;cursor:pointer}
+button:focus-visible,input:focus-visible,.tabs a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.tabs a{padding:10px 16px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}
+.tabs a[aria-current]{background:var(--ink);color:var(--bg)}
+form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}form input{flex:1 1 260px}
+.hint{color:var(--mut);margin:-12px 0 20px;font-size:14px}
+.big{display:flex;gap:24px;flex-wrap:wrap;align-items:center;background:var(--card);border-radius:16px;padding:24px;margin-bottom:20px}
+.score{font-size:clamp(48px,10vw,88px);font-weight:800;line-height:1}
+.meter{height:12px;border-radius:6px;background:light-dark(#ddd,#333);flex:1 1 200px}.meter b{display:block;height:100%;border-radius:6px;background:var(--red)}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 8px;border-bottom:1px solid light-dark(#e5e5e5,#2c2c2e);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:400;font-size:14px}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+a{color:inherit}.chk li{list-style:none;padding:6px 0}.chk{padding:0}.y{color:var(--ok);font-weight:800}.x{color:var(--red);font-weight:800}
+.tags span{display:inline-block;background:var(--card);border-radius:999px;padding:4px 12px;margin:0 6px 8px 0;font-size:14px}
+.msg{color:var(--mut)}footer{color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header><div class="band">
+  <div><h1><i></i>TubeIQ</h1><p>Free YouTube research: find outlier videos, score keywords, check a video's SEO and size up any channel.</p></div>
+  <div class="key"><input id="key" type="password" placeholder="Your YouTube Data API key" aria-label="YouTube Data API key" autocomplete="off"><button id="save" type="button">Save key</button></div>
+</div></header>
+<main class="band">
+  <nav class="tabs" aria-label="Tools">
+    <a href="#keyword">Keyword score</a><a href="#outliers">Outliers</a><a href="#seo">Video SEO</a><a href="#channel">Channel</a>
+  </nav>
+  <form id="f"><input id="q" required aria-label="Search"><button>Analyze</button></form>
+  <p class="hint" id="hint"></p>
+  <section id="out" aria-live="polite"><p class="msg">Add your API key, pick a tool and press Analyze.</p></section>
+</main>
+<footer class="band">Your key stays in this browser and goes only to Google. Get one free: Google Cloud Console → enable YouTube Data API v3 → Credentials → API key. Scores are rules of thumb, not guarantees.</footer>
+<script>{
+const YT='https://www.googleapis.com/youtube/v3/';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fmt=n=>Number(n).toLocaleString();
+const TOOLS={
+  keyword:['e.g. space facts','How much demand a topic has against how big the competing channels are.'],
+  outliers:['e.g. space facts','Videos from the last 14 days getting far more views than their channel size.'],
+  seo:['Video URL or ID','A checklist of what YouTube search looks at. Add | keyword after the URL to test a keyword.'],
+  channel:['Channel URL, @handle or ID','Channel totals and its best recent uploads.']};
+let tool='keyword';
+try{$('key').value=localStorage.getItem('ytkey')||''}catch(e){}
+$('save').onclick=()=>{try{localStorage.setItem('ytkey',$('key').value.trim())}catch(e){}$('save').textContent='Saved'};
+
+async function api(path,params){
+  const u=new URL(YT+path);Object.entries({...params,key:$('key').value.trim()}).forEach(([k,v])=>u.searchParams.set(k,v));
+  const r=await fetch(u);const j=await r.json();
+  if(!r.ok)throw new Error(j.error?.message||r.status);return j.items||[];
+}
+async function chanSubs(ids){
+  const c=await api('channels',{part:'statistics',id:[...new Set(ids)].join(',')});
+  return Object.fromEntries(c.map(x=>[x.id,+(x.statistics.subscriberCount||0)]));
+}
+const keywordScore=(views,subs)=>{if(!views.length)return 0;const d=views.reduce((a,b)=>a+b)/views.length,c=Math.max(subs.reduce((a,b)=>a+b)/subs.length,1000);return Math.min(100,Math.round(20*Math.sqrt(d/c)))};
+const outlier=(v,s)=>Math.round(v/Math.max(s,1000)*10)/10;
+function seoChecks(sn,kw){
+  const t=sn.title,d=sn.description||'',tags=sn.tags||[];kw=(kw||tags[0]||t.split(' ')[0]).toLowerCase();
+  return [['Title 30–70 characters',t.length>=30&&t.length<=70],['Keyword "'+kw+'" in title',t.toLowerCase().includes(kw)],
+    ['Keyword in first 200 characters of description',d.slice(0,200).toLowerCase().includes(kw)],['Description 250+ characters',d.length>=250],
+    ['5+ tags',tags.length>=5],['Has hashtags',/#\w/.test(d)],['Has chapters (timestamps)',/\b\d{1,2}:\d{2}\b/.test(d)]];
+}
+const meter=(s,label)=>`<div class="big"><div class="score">${s}</div><div style="flex:1 1 200px"><b>${label}</b><div class="meter"><b style="width:${s}%"></b></div></div></div>`;
+const vidRows=vs=>`<table class="stack"><thead><tr><th>Video</th><th class="n">Views</th><th class="n">Subs</th><th class="n">Outlier</th></tr></thead><tbody>${vs.map(v=>`<tr><td><a href="https://youtu.be/${esc(v.id)}">${esc(v.title)}</a></td><td class="n">${fmt(v.views)}</td><td class="n">${fmt(v.subs)}</td><td class="n">${v.score}×</td></tr>`).join('')}</tbody></table>`;
+
+const RUN={
+  async keyword(q){
+    const found=await api('search',{part:'snippet',q,type:'video',maxResults:20});
+    const vids=await api('videos',{part:'statistics,snippet',id:found.map(i=>i.id.videoId).join(',')});
+    const subs=await chanSubs(vids.map(v=>v.snippet.channelId));
+    const rows=vids.map(v=>({id:v.id,title:v.snippet.title,views:+(v.statistics.viewCount||0),subs:subs[v.snippet.channelId]||0})).map(v=>({...v,score:outlier(v.views,v.subs)}));
+    const tags={};vids.forEach(v=>(v.snippet.tags||[]).forEach(t=>{t=t.toLowerCase();tags[t]=(tags[t]||0)+1}));
+    const s=keywordScore(rows.map(r=>r.views),rows.map(r=>r.subs));
+    return meter(s,s>=60?'Strong opportunity':s>=30?'Worth a try':'Crowded topic')+
+      `<h2>Related tags</h2><p class="tags">${Object.keys(tags).sort((a,b)=>tags[b]-tags[a]).slice(0,25).map(t=>`<span>${esc(t)}</span>`).join('')||'None found'}</p><h2>Top results</h2>`+vidRows(rows);
+  },
+  async outliers(q){
+    const since=new Date(Date.now()-14*864e5).toISOString().slice(0,19)+'Z';
+    const found=await api('search',{part:'snippet',q,type:'video',order:'viewCount',publishedAfter:since,maxResults:25});
+    if(!found.length)return '<p class="msg">No recent videos found.</p>';
+    const vids=await api('videos',{part:'statistics,snippet',id:found.map(i=>i.id.videoId).join(',')});
+    const subs=await chanSubs(vids.map(v=>v.snippet.channelId));
+    return vidRows(vids.map(v=>{const views=+(v.statistics.viewCount||0),s=subs[v.snippet.channelId]||0;return{id:v.id,title:v.snippet.title,views,subs:s,score:outlier(views,s)}}).sort((a,b)=>b.score-a.score));
+  },
+  async seo(q){
+    const [u,kw]=q.split('|').map(s=>s.trim());
+    const id=(u.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/)||[,u])[1];
+    const v=(await api('videos',{part:'snippet,statistics',id}))[0];if(!v)return '<p class="msg">Video not found.</p>';
+    const c=seoChecks(v.snippet,kw),s=Math.round(100*c.filter(x=>x[1]).length/c.length);
+    return `<h2>${esc(v.snippet.title)}</h2>`+meter(s,'SEO score')+`<ul class="chk">${c.map(([n,ok])=>`<li><span class="${ok?'y':'x'}">${ok?'✓':'✗'}</span> ${esc(n)}</li>`).join('')}</ul>`;
+  },
+  async channel(q){
+    const m=q.match(/(UC[\w-]{22})/),h=q.match(/@([\w.-]+)/);
+    const c=(await api('channels',{part:'snippet,statistics,contentDetails',...(m?{id:m[1]}:{forHandle:h?h[1]:q})}))[0];
+    if(!c)return '<p class="msg">Channel not found.</p>';
+    const st=c.statistics,subs=+(st.subscriberCount||0);
+    const items=await api('playlistItems',{part:'contentDetails',playlistId:c.contentDetails.relatedPlaylists.uploads,maxResults:25});
+    const vids=items.length?await api('videos',{part:'snippet,statistics',id:items.map(i=>i.contentDetails.videoId).join(',')}):[];
+    const rows=vids.map(v=>{const views=+(v.statistics.viewCount||0);return{id:v.id,title:v.snippet.title,views,subs,score:outlier(views,subs)}}).sort((a,b)=>b.views-a.views);
+    const avg=rows.length?Math.round(rows.reduce((a,r)=>a+r.views,0)/rows.length):0;
+    return `<h2>${esc(c.snippet.title)}</h2><table><tbody><tr><td>Subscribers</td><td class="n">${fmt(subs)}</td></tr><tr><td>Total views</td><td class="n">${fmt(st.viewCount)}</td></tr><tr><td>Videos</td><td class="n">${fmt(st.videoCount)}</td></tr><tr><td>Avg views, last ${rows.length} uploads</td><td class="n">${fmt(avg)}</td></tr></tbody></table><h2>Best recent uploads</h2>`+vidRows(rows.slice(0,10));
+  }};
+
+function show(){
+  tool=TOOLS[location.hash.slice(1)]?location.hash.slice(1):'keyword';
+  document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+tool));
+  $('q').placeholder=TOOLS[tool][0];$('hint').textContent=TOOLS[tool][1];
+}
+addEventListener('hashchange',show);show();
+$('f').onsubmit=async e=>{
+  e.preventDefault();
+  if(!$('key').value.trim()){$('out').innerHTML='<p class="msg">Paste your YouTube Data API key at the top first.</p>';return}
+  $('out').innerHTML='<p class="msg">Analyzing…</p>';
+  try{$('out').innerHTML=await RUN[tool]($('q').value.trim())}catch(err){$('out').innerHTML=`<p class="msg">YouTube said: ${esc(err.message)}</p>`}
+};
+}</script></body></html>
