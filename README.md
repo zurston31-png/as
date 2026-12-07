@@ -53,3 +53,12 @@ pip install -r requirements.txt
 python autoshorts.py --niche "space universe facts" --count 1 --privacy none
 python -m pytest -q
 ```
+
+## TubeIQ (vidIQ-style research)
+Uses the same `YT_*` secrets:
+```
+python tubeiq.py outliers "space facts"   # videos beating their channel size
+python tubeiq.py keyword "space facts"    # 0-100 demand vs competition score + related tags
+python tubeiq.py seo VIDEO_ID             # SEO checklist and score
+python tubeiq.py channel CHANNEL_ID       # channel stats + best recent uploads
+```
