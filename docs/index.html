@@ -10,7 +10,7 @@
    LAYOUT: brand bar, tool tabs, form, results board; stacks on phones. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#5d5d5d,#a5a5a5);--card:light-dark(#f4f4f4,#1c1c1e);--red:#e62117;--ok:#1f9d55}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:auto}
 header{background:#0f0f10;color:#fff}
@@ -44,10 +44,17 @@ a{color:inherit}.chk li{list-style:none;padding:6px 0}.chk{padding:0}.y{color:va
 </div></header>
 <main class="band">
   <nav class="tabs" aria-label="Tools">
-    <a href="#keyword">Keyword score</a><a href="#outliers">Outliers</a><a href="#seo">Video SEO</a><a href="#channel">Channel</a>
+    <a href="#keyword">Keyword score</a><a href="#outliers">Outliers</a><a href="#seo">Video SEO</a><a href="#channel">Channel</a><a href="#voice">Voice</a>
   </nav>
   <form id="f"><input id="q" required aria-label="Search"><button>Analyze</button></form>
   <p class="hint" id="hint"></p>
+  <section id="vx" hidden>
+    <div class="key" style="margin-bottom:12px"><input id="xi" type="password" placeholder="ElevenLabs API key (leave empty for free browser voice)" aria-label="ElevenLabs API key" autocomplete="off" style="flex:1 1 300px"><button id="lv" type="button">Load voices</button></div>
+    <select id="voices" aria-label="Voice" style="width:100%;margin-bottom:12px"></select>
+    <textarea id="vt" rows="8" aria-label="Script" placeholder="Paste your script here" style="width:100%;font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid light-dark(#ccc,#3a3a3c);background:var(--bg);color:var(--ink)"></textarea>
+    <p><button id="gen" type="button">Generate voice</button> <span id="vs" class="msg"></span></p>
+    <div id="vo"></div>
+  </section>
   <section id="out" aria-live="polite"><p class="msg">Add your API key, pick a tool and press Analyze.</p></section>
 </main>
 <footer class="band">Your key stays in this browser and goes only to Google. Get one free: Google Cloud Console → enable YouTube Data API v3 → Credentials → API key. Scores are rules of thumb, not guarantees.</footer>
@@ -60,7 +67,8 @@ const TOOLS={
   keyword:['e.g. space facts','How much demand a topic has against how big the competing channels are.'],
   outliers:['e.g. space facts','Videos from the last 14 days getting far more views than their channel size.'],
   seo:['Video URL or ID','A checklist of what YouTube search looks at. Add | keyword after the URL to test a keyword.'],
-  channel:['Channel URL, @handle or ID','Channel totals and its best recent uploads.']};
+  channel:['Channel URL, @handle or ID','Channel totals and its best recent uploads.'],
+  voice:['','Turn a script into a voiceover. With an ElevenLabs key you get an MP3 to download; without one, your browser reads it aloud for free (no file).']};
 let tool='keyword';
 try{$('key').value=localStorage.getItem('ytkey')||''}catch(e){}
 $('save').onclick=()=>{try{localStorage.setItem('ytkey',$('key').value.trim())}catch(e){}$('save').textContent='Saved'};
@@ -126,8 +134,31 @@ const RUN={
 function show(){
   tool=TOOLS[location.hash.slice(1)]?location.hash.slice(1):'keyword';
   document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+tool));
+  const v=tool==='voice';$('f').hidden=$('out').hidden=v;$('vx').hidden=!v;
   $('q').placeholder=TOOLS[tool][0];$('hint').textContent=TOOLS[tool][1];
 }
+const XI='https://api.elevenlabs.io/v1/';
+try{$('xi').value=localStorage.getItem('xikey')||''}catch(e){}
+function browserVoices(){$('voices').innerHTML=speechSynthesis.getVoices().map((v,i)=>`<option value="b${i}">${esc(v.name)} (free, browser)</option>`).join('')}
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{if(!$('xi').value.trim())browserVoices()};browserVoices()}
+$('lv').onclick=async()=>{
+  const k=$('xi').value.trim();try{localStorage.setItem('xikey',k)}catch(e){}
+  if(!k)return browserVoices();
+  $('vs').textContent='Loading voices…';
+  try{const r=await fetch(XI+'voices',{headers:{'xi-api-key':k}});const j=await r.json();if(!r.ok)throw new Error(j.detail?.message||r.status);
+    $('voices').innerHTML=j.voices.map(v=>`<option value="${esc(v.voice_id)}">${esc(v.name)}</option>`).join('');$('vs').textContent=j.voices.length+' voices loaded'}
+  catch(err){$('vs').textContent='ElevenLabs said: '+err.message}
+};
+$('gen').onclick=async()=>{
+  const text=$('vt').value.trim(),id=$('voices').value;if(!text||!id){$('vs').textContent='Add a script and pick a voice.';return}
+  if(id[0]==='b'&&id.length<6){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=speechSynthesis.getVoices()[+id.slice(1)];speechSynthesis.speak(u);$('vs').textContent='Playing in your browser.';return}
+  $('vs').textContent='Generating…';
+  try{const r=await fetch(XI+'text-to-speech/'+encodeURIComponent(id),{method:'POST',headers:{'xi-api-key':$('xi').value.trim(),'Content-Type':'application/json',Accept:'audio/mpeg'},body:JSON.stringify({text,model_id:'eleven_multilingual_v2'})});
+    if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.detail?.message||j.detail||r.status)}
+    const url=URL.createObjectURL(await r.blob());
+    $('vo').innerHTML=`<audio controls src="${url}" style="width:100%"></audio><p><a href="${url}" download="voiceover.mp3">Download MP3</a></p>`;$('vs').textContent='Done.'}
+  catch(err){$('vs').textContent='ElevenLabs said: '+err.message}
+};
 addEventListener('hashchange',show);show();
 $('f').onsubmit=async e=>{
   e.preventDefault();
