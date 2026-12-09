@@ -70,6 +70,19 @@ def trending(token, niche, days=14, long=False):
     } for i in items])
 
 
+def own_performance(token, state, min_age_days=2):
+    """Views of our own uploads that are old enough to judge, best first."""
+    cutoff = str(dt.date.today() - dt.timedelta(days=min_age_days))
+    posted = {p["youtube_id"]: p["title"] for p in state if p.get("youtube_id") and p["date"] <= cutoff}
+    ids, views = list(posted), {}
+    for i in range(0, len(ids), 50):  # 1 quota unit per 50 videos
+        r = requests.get(f"{YT}/videos", headers={"Authorization": f"Bearer {token}"}, timeout=30,
+                         params={"part": "statistics", "id": ",".join(ids[i:i + 50])})
+        r.raise_for_status()
+        views.update({v["id"]: int(v["statistics"].get("viewCount", 0)) for v in r.json()["items"]})
+    return sorted(({"title": posted[i], "views": views[i]} for i in views), key=lambda v: -v["views"])
+
+
 def rank(videos):
     for v in videos:
         v["score"] = round(v["views"] / max(v["subs"], 1000), 1)  # floor so tiny channels don't explode the score
@@ -127,11 +140,15 @@ class Script(BaseModel):
     lines: list[Line]
 
 
-def write_script(niche, videos, used_ids, recent_titles=(), long=False):
+def write_script(niche, videos, used_ids, recent_titles=(), long=False, performance=()):
     pool = [v for v in videos if v["id"] not in used_ids][:12]
     if not pool:
         return None
     kind = "8-10 minute YouTube videos" if long else "~45-second YouTube Shorts"
+    perf = list(performance)
+    perf_block = (f"- Our best videos so far (model new ones on these): {json.dumps(perf[:8])}\n"
+                  f"- Our worst (avoid these kinds of topics and titles): {json.dumps(perf[-8:])}\n"
+                  if len(perf) >= 10 else "")
     rules = LONG_RULES if long else SHORT_RULES
     prompt = f"""You write {kind} for a channel about {niche}.
 These videos are breaking out right now (score = views divided by channel subscribers):
@@ -141,7 +158,11 @@ Pick ONE and write an original video on the same topic or angle, not a copy of i
 The channel already posted these. Pick a clearly DIFFERENT subject from all of them (not the same object, event or fact in new words):
 {json.dumps(list(recent_titles), indent=1)}
 {rules}
-- Only state facts that are well established. Use no numbers you are unsure of.
+- WHAT WORKS ON THIS CHANNEL (from our own view counts): strange, extreme cosmic objects and unsolved
+  mysteries (rogue planets, vanishing stars, signals that never came back, mind-bending scale).
+  What flops: stories about people or history, astronaut body/life topics, and "how/why" explainers.
+  Titles: short, one surprising claim about an object; no person's name, no "How"/"Why" opener.
+{perf_block}- Only state facts that are well established. Use no numbers you are unsure of.
 - footage_query: 2-4 plain words that find matching stock footage on Pixabay (e.g. "galaxy stars", "sun surface").
 - source_video_id: the id of the video you picked."""
     resp = anthropic.Anthropic().messages.parse(
@@ -282,8 +303,9 @@ def render(segments, out_path, work, w=1080, h=1920):
 
 # ---------- Main ----------
 
-def make_one(token, niche, videos, state, privacy, out_dir, long=False):
-    script = write_script(niche, videos, {p["source"] for p in state}, [p["title"] for p in state[-60:]], long)
+def make_one(token, niche, videos, state, privacy, out_dir, long=False, performance=()):
+    script = write_script(niche, videos, {p["source"] for p in state}, [p["title"] for p in state[-60:]],
+                          long, performance)
     if not script:
         return None
     work = Path(tempfile.mkdtemp())
@@ -326,10 +348,16 @@ def main():
     token = yt_token()
     videos = trending(token, a.niche, days=30 if a.long else 14, long=a.long)  # long videos trend slower
     print("trending:", *[f"  {v['score']:>6}x  {v['title']}" for v in videos[:8]], sep="\n")
+    try:
+        performance = own_performance(token, state)
+        print("our best:", *[f"  {v['views']:>5}  {v['title']}" for v in performance[:5]], sep="\n")
+    except Exception as e:  # stats are a bonus; never block making videos
+        print("could not read our own stats:", e)
+        performance = []
     failures = 0
     for _ in range(a.count):
         try:
-            make_one(token, a.niche, videos, state, a.privacy, out_dir, a.long)
+            make_one(token, a.niche, videos, state, a.privacy, out_dir, a.long, performance)
         except Exception as e:  # one bad video shouldn't stop the rest
             print("failed:", e)
             failures += 1

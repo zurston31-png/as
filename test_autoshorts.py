@@ -78,3 +78,19 @@ def test_speak_uses_free_voice_when_elevenlabs_fails(monkeypatch):
     monkeypatch.setattr(autoshorts, "speak_elevenlabs", lambda *a: (_ for _ in ()).throw(RuntimeError("401")))
     monkeypatch.setattr(autoshorts, "speak_edge", lambda lines, d: ["edge"])
     assert autoshorts.speak(["hi"], Path(".")) == ["edge"]
+
+
+def test_own_performance_ranks_judged_uploads(monkeypatch):
+    import autoshorts
+
+    class R:
+        def raise_for_status(self): pass
+        def json(self): return {"items": [{"id": "a", "statistics": {"viewCount": "5"}},
+                                          {"id": "b", "statistics": {"viewCount": "130"}}]}
+
+    monkeypatch.setattr(autoshorts.requests, "get", lambda *a, **k: R())
+    state = [{"date": "2000-01-01", "youtube_id": "a", "title": "A"},
+             {"date": "2000-01-01", "youtube_id": "b", "title": "B"},
+             {"date": "2999-01-01", "youtube_id": "c", "title": "too new"},
+             {"date": "2000-01-01", "youtube_id": None, "title": "not uploaded"}]
+    assert autoshorts.own_performance("t", state) == [{"title": "B", "views": 130}, {"title": "A", "views": 5}]
