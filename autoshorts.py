@@ -166,7 +166,7 @@ The channel already posted these. Pick a clearly DIFFERENT subject from all of t
 - footage_query: 2-4 plain words that find matching stock footage on Pixabay (e.g. "galaxy stars", "sun surface").
 - source_video_id: the id of the video you picked."""
     resp = anthropic.Anthropic().messages.parse(
-        model="claude-opus-5-5",
+        model="claude-sonnet-5-5",  # ~half the cost of Opus, near-identical scripts,
         max_tokens=16000,
         messages=[{"role": "user", "content": prompt}],
         output_format=Script,
