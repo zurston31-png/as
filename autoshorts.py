@@ -9,6 +9,7 @@ import datetime as dt
 import functools
 import json
 import os
+import re
 import subprocess
 import tempfile
 import time
@@ -78,10 +79,18 @@ def own_performance(token, state, min_age_days=2):
     ids, views = list(posted), {}
     for i in range(0, len(ids), 50):  # 1 quota unit per 50 videos
         r = requests.get(f"{YT}/videos", headers={"Authorization": f"Bearer {token}"}, timeout=30,
-                         params={"part": "statistics", "id": ",".join(ids[i:i + 50])})
+                         params={"part": "statistics,contentDetails", "id": ",".join(ids[i:i + 50])})
         r.raise_for_status()
-        views.update({v["id"]: int(v["statistics"].get("viewCount", 0)) for v in r.json()["items"]})
-    return sorted(({"title": posted[i], "views": views[i]} for i in views), key=lambda v: -v["views"])
+        views.update({v["id"]: (int(v["statistics"].get("viewCount", 0)), is_long(v["contentDetails"]["duration"]))
+                      for v in r.json()["items"]})
+    return sorted(({"title": posted[i], "views": n, "long": lg} for i, (n, lg) in views.items()),
+                  key=lambda v: -v["views"])
+
+
+def is_long(iso_duration):
+    """True for videos of 3 minutes or more (Shorts are shorter), from YouTube's PT#H#M#S."""
+    m = re.fullmatch(r"P(?:\d+D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso_duration)
+    return bool(m) and int(m[1] or 0) * 60 + int(m[2] or 0) >= 3
 
 
 def rank(videos):
@@ -116,14 +125,17 @@ def upload(token, path, script, privacy):
 
 SHORT_RULES = """- 100-120 spoken words in 8-12 lines. The first line is the hook: a concrete, surprising detail.
 - title under 70 characters; description of 1-2 sentences ending with 3-4 hashtags including #shorts; 5-10 tags."""
-LONG_RULES = """- A deep-dive compilation, like "14 Minutes of Mind-Blowing Space Facts" or
-  "Everything You Want to Know About Planets": one broad theme told in 5-7 chapters.
+LONG_RULES = """- A deep dive on ONE specific subject our audience already loves (see the Shorts that did best
+  below: expand one of those into a full video), told in 5-7 chapters. Not a generic list of facts.
 - 1900-2300 spoken words in 70-100 lines of 1-3 sentences each (one stock clip plays per line).
 - The first line opens a short "Intro" chapter with a hook; every chapter is a self-contained mystery or
   fact that rewards watching; end on the most surprising one. No "smash the like button" filler.
 - chapter: on the FIRST line of each chapter set a short chapter name (e.g. "What Is a Black Hole?");
   leave it "" on every other line. The first line's chapter must be "Intro".
-- title under 70 characters in that compilation style, accurate; description of 3-5 sentences ending
+- title under 70 characters naming that one subject plus a specific, surprising promise
+  (e.g. "Pluto's Frozen Heart Is Alive, and We Still Don't Know Why"), never "N facts/mysteries" or
+  "Space Facts So Strange..."; thumbnail_text: 2-4 punchy words for the thumbnail, different from the
+  title (e.g. "IT'S MOVING"); description of 3-5 sentences ending
   with 3-4 hashtags (chapter timestamps are added automatically); 10-15 tags."""
 
 
@@ -136,6 +148,7 @@ class Line(BaseModel):
 class Script(BaseModel):
     source_video_id: str
     title: str
+    thumbnail_text: str = ""
     description: str
     tags: list[str]
     lines: list[Line]
@@ -146,10 +159,14 @@ def write_script(niche, videos, used_ids, recent_titles=(), long=False, performa
     if not pool:
         return None
     kind = "8-10 minute YouTube videos" if long else "~45-second YouTube Shorts"
-    perf = list(performance)
-    perf_block = (f"- Our best videos so far (model new ones on these): {json.dumps(perf[:8])}\n"
+    perf = [{"title": v["title"], "views": v["views"]} for v in performance if v.get("long", False) == long]
+    shorts_best = [v["title"] for v in performance if not v.get("long", False)][:10]
+    perf_block = (f"- Our best {'long videos' if long else 'Shorts'} so far (model new ones on these): "
+                  f"{json.dumps(perf[:8])}\n"
                   f"- Our worst (avoid these kinds of topics and titles): {json.dumps(perf[-8:])}\n"
                   if len(perf) >= 10 else "")
+    if long:
+        perf_block += f"- Shorts that did best (topics our audience already loves): {json.dumps(shorts_best)}\n"
     rules = LONG_RULES if long else SHORT_RULES
     prompt = f"""You write {kind} for a channel about {niche}.
 These videos are breaking out right now (score = views divided by channel subscribers):
@@ -280,6 +297,26 @@ def chapter_list(lines, durations):
     return "\n".join(out)
 
 
+def make_thumbnail(video, text, work):
+    """1280x720 JPEG: a vivid frame a third of the way in, with big outlined text."""
+    (work / "thumb.txt").write_text(text.upper())
+    out = work / "thumb.jpg"
+    font = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    ff("-ss", f"{duration(video) / 3:.2f}", "-i", str(video), "-frames:v", "1", "-vf",
+       "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,eq=saturation=1.4:contrast=1.15,"
+       f"drawtext=fontfile={font}:textfile={work / 'thumb.txt'}:fontcolor=yellow:fontsize=130:"
+       "borderw=10:bordercolor=black:x=(w-text_w)/2:y=h-text_h-70", "-q:v", "2", str(out))
+    return out
+
+
+def set_thumbnail(token, video_id, path):
+    r = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set",
+                      params={"videoId": video_id}, data=path.read_bytes(), timeout=60,
+                      headers={"Authorization": f"Bearer {token}", "Content-Type": "image/jpeg"})
+    if not r.ok:
+        raise RuntimeError(f"{r.status_code} {r.text[:300]}")
+
+
 def ff(*args):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
 
@@ -332,6 +369,13 @@ def make_one(token, niche, videos, state, privacy, out_dir, long=False, performa
     out = out_dir / f"{dt.date.today()}-{script.source_video_id}.mp4"
     render(segments, out, work, *((1920, 1080) if long else (1080, 1920)))
     video_id = upload(token, out, script, privacy) if privacy != "none" else None
+    if long:
+        thumb = make_thumbnail(out, script.thumbnail_text or " ".join(script.title.split()[:3]), work)
+        if video_id:
+            try:
+                set_thumbnail(token, video_id, thumb)
+            except Exception as e:  # custom thumbnails need a phone-verified channel
+                print("thumbnail not set:", e)
     state.append({"date": str(dt.date.today()), "source": script.source_video_id,
                   "title": script.title, "youtube_id": video_id})
     STATE.write_text(json.dumps(state, indent=1))
