@@ -83,12 +83,32 @@ def test_own_performance_ranks_judged_uploads(monkeypatch):
 
     class R:
         def raise_for_status(self): pass
-        def json(self): return {"items": [{"id": "a", "statistics": {"viewCount": "5"}},
-                                          {"id": "b", "statistics": {"viewCount": "130"}}]}
+        def json(self): return {"items": [
+            {"id": "a", "statistics": {"viewCount": "5"}, "contentDetails": {"duration": "PT45S"}},
+            {"id": "b", "statistics": {"viewCount": "130"}, "contentDetails": {"duration": "PT9M5S"}}]}
 
     monkeypatch.setattr(autoshorts.requests, "get", lambda *a, **k: R())
     state = [{"date": "2000-01-01", "youtube_id": "a", "title": "A"},
              {"date": "2000-01-01", "youtube_id": "b", "title": "B"},
              {"date": "2999-01-01", "youtube_id": "c", "title": "too new"},
              {"date": "2000-01-01", "youtube_id": None, "title": "not uploaded"}]
-    assert autoshorts.own_performance("t", state) == [{"title": "B", "views": 130}, {"title": "A", "views": 5}]
+    assert autoshorts.own_performance("t", state) == [{"title": "B", "views": 130, "long": True},
+                                                       {"title": "A", "views": 5, "long": False}]
+
+
+def test_is_long():
+    from autoshorts import is_long
+    assert is_long("PT9M21S") and is_long("PT1H2S") and is_long("PT3M")
+    assert not is_long("PT45S") and not is_long("PT2M59S")
+
+
+def test_make_thumbnail_is_1280x720():
+    from autoshorts import make_thumbnail
+    work = Path(tempfile.mkdtemp())
+    video = work / "v.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                    "testsrc=size=1920x1080:rate=25:duration=2", str(video)], check=True)
+    thumb = make_thumbnail(video, "it's moving", work)
+    size = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0",
+                           str(thumb)], capture_output=True, text=True, check=True).stdout.strip()
+    assert size == "1280,720"
