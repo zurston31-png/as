@@ -1,11 +1,12 @@
 """Daily trending YouTube Shorts: research -> script -> voice -> footage -> render -> upload.
 
-Free parts: YouTube Data API, Pixabay, edge-tts, ffmpeg. Paid part: one Claude call per video.
+Free parts: YouTube Data API, Pixabay, Kokoro voice, ffmpeg. Paid part: one Claude call per video.
 Env: ANTHROPIC_API_KEY, PIXABAY_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
 """
 import argparse
 import asyncio
 import datetime as dt
+import functools
 import json
 import os
 import subprocess
@@ -161,6 +162,9 @@ The channel already posted these. Pick a clearly DIFFERENT subject from all of t
 - WHAT WORKS ON THIS CHANNEL (from our own view counts): strange, extreme cosmic objects and unsolved
   mysteries (rogue planets, vanishing stars, signals that never came back, mind-bending scale).
   What flops: stories about people or history, astronaut body/life topics, and "how/why" explainers.
+  Best so far: strange planets and moons in our own solar system (Pluto's frozen heart, Saturn raining
+  its rings, Enceladus spraying its ocean) and sky events viewers can see soon (meteor showers).
+  Weaker: distant abstract cosmology (shape of the universe, oldest light).
   Titles: short, one surprising claim about an object; no person's name, no "How"/"Why" opener.
 {perf_block}- Only state facts that are well established. Use no numbers you are unsure of.
 - footage_query: 2-4 plain words that find matching stock footage on Pixabay (e.g. "galaxy stars", "sun surface").
@@ -178,30 +182,32 @@ The channel already posted these. Pick a clearly DIFFERENT subject from all of t
 
 # ---------- Voice, footage, render ----------
 
-ELEVEN_VOICE = os.environ.get("ELEVENLABS_VOICE_ID", "").strip() or "fjnwTZkKtQOJaYzGLa6n"
+KOKORO_VOICE = "bm_george"  # free British narrator, picked by the channel owner
 
 
 def speak(lines, out_dir):
-    """ElevenLabs when ELEVENLABS_API_KEY is set; free edge-tts for the whole video if it's missing or fails."""
-    if os.environ.get("ELEVENLABS_API_KEY", "").strip():
-        try:
-            return speak_elevenlabs(lines, out_dir)
-        except Exception as e:  # e.g. credits used up: keep making videos with the free voice
-            print("ElevenLabs failed, using free voice:", e)
-    return speak_edge(lines, out_dir)
+    """Kokoro (George) for the whole video; free edge-tts if Kokoro can't run."""
+    try:
+        return speak_kokoro(lines, out_dir)
+    except Exception as e:  # e.g. model download failed: keep making videos
+        print("Kokoro failed, using backup voice:", e)
+        return speak_edge(lines, out_dir)
 
 
-def speak_elevenlabs(lines, out_dir):
+@functools.cache
+def kokoro_pipeline():
+    from kokoro import KPipeline  # heavy import (torch), only when speaking
+    return KPipeline(lang_code="b", repo_id="hexgrad/Kokoro-82M")  # "b" = British English
+
+
+def speak_kokoro(lines, out_dir):
+    import numpy as np
+    import soundfile as sf
     paths = []
     for i, line in enumerate(lines):
-        r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVEN_VOICE}",
-                          params={"output_format": "mp3_44100_128"}, timeout=120,
-                          headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"].strip()},
-                          json={"text": line, "model_id": "eleven_multilingual_v2"})
-        if not r.ok:
-            raise RuntimeError(f"{r.status_code} {r.text[:300]}")
-        p = out_dir / f"line{i}.mp3"
-        p.write_bytes(r.content)
+        audio = np.concatenate([chunk[2] for chunk in kokoro_pipeline()(line, voice=KOKORO_VOICE, speed=1.05)])
+        p = out_dir / f"line{i}.wav"
+        sf.write(p, audio, 24000)
         paths.append(p)
     return paths
 
