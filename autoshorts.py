@@ -127,12 +127,16 @@ SHORT_RULES = """- 100-120 spoken words in 8-12 lines. The first line is the hoo
 - title under 70 characters; description of 1-2 sentences ending with 3-4 hashtags including #shorts; 5-10 tags."""
 LONG_RULES = """- A deep dive on ONE specific subject our audience already loves (see the Shorts that did best
   below: expand one of those into a full video), told in 5-7 chapters. Not a generic list of facts.
-- 1900-2300 spoken words in 70-100 lines of 1-3 sentences each (one stock clip plays per line).
-- The first line opens a short "Intro" chapter with a hook; every chapter is a self-contained mystery or
-  fact that rewards watching; end on the most surprising one. No "smash the like button" filler.
+- 900-1200 spoken words (6-8 minutes) in 45-65 lines of 1-3 sentences each (one stock clip plays per line).
+- COLD OPEN: half our viewers leave in the first 26 seconds, so the first 2-3 lines state the single most
+  shocking fact of the video immediately and promise something even stranger later. Never open with
+  "In this video", a greeting, background, or a slow build-up.
+- Every chapter is a self-contained surprise that rewards watching; save the strangest for last.
+  No "smash the like button" filler, no recap.
 - chapter: on the FIRST line of each chapter set a short chapter name (e.g. "What Is a Black Hole?");
-  leave it "" on every other line. The first line's chapter must be "Intro".
-- title under 70 characters naming that one subject plus a specific, surprising promise
+  leave it "" on every other line. The first line must have a chapter (name it after its fact, not "Intro").
+- title under 70 characters that STARTS with the searchable subject people type (e.g. "Pluto", "Saturn's
+  Rings", "Black Holes") followed by a specific, surprising promise
   (e.g. "Pluto's Frozen Heart Is Alive, and We Still Don't Know Why"), never "N facts/mysteries" or
   "Space Facts So Strange..."; thumbnail_text: 2-4 punchy words for the thumbnail, different from the
   title (e.g. "IT'S MOVING"); description of 3-5 sentences ending

@@ -12,6 +12,10 @@ on:
         description: "public, unlisted, private, or none (render only)"
         default: "public"
 
+concurrency:  # Shorts and long runs share posted.json; queue them so their saves never collide
+  group: autoshorts
+  cancel-in-progress: false
+
 permissions:
   contents: write  # to commit posted.json so topics aren't repeated
 
